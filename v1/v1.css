@@ -219,12 +219,12 @@
     .media-rail { background: url('../assets/opt/s2-machinery-960.webp') center / cover; }
     .media-auto { background: url('../assets/opt/s2-automotive-960.webp') center / cover; }
     .media-energy { background: url('../assets/opt/s2-energy-960.webp') center / cover; }
-    .media-oring { background: url('../assets/opt/p2-oring-960.webp') center / cover; }
-    .media-rubber-metal { background: url('../assets/opt/p2-rubber-metal-960.webp') center / cover; }
-    .media-vibration { background: url('../assets/opt/p2-vibration-960.webp') center / cover; }
-    .media-bellows { background: url('../assets/opt/p2-bellows-960.webp') center / cover; }
-    .media-extrusion { background: url('../assets/opt/p2-extrusion-960.webp') center / cover; }
-    .media-oil-seal { background: url('../assets/opt/p2-oil-seal-960.webp') center / cover; }
+    .media-oring { background: url('../assets/white-background/p2-oring-white.webp') center / cover; }
+    .media-rubber-metal { background: url('../assets/white-background/p2-rubber-metal-white.webp') center / cover; }
+    .media-vibration { background: url('../assets/white-background/p2-vibration-white.webp') center / cover; }
+    .media-bellows { background: url('../assets/white-background/p2-bellows-white.webp') center / cover; }
+    .media-extrusion { background: url('../assets/white-background/p2-extrusion-white.webp') center / cover; }
+    .media-oil-seal { background: url('../assets/white-background/p2-oil-seal-white.webp') center / cover; }
     .media-cable { background: url('../assets/opt/p-cable-960.webp') center / cover; }
     .media-defense { background: url('../assets/opt/s2-defense-960.webp') center / cover; }
     .media-machinery { background: url('../assets/opt/s2-machinery-960.webp') center / cover; }
