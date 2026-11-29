@@ -7,29 +7,29 @@
   ["ADIM 05 / 06", "Malzeme & Pres Üretimi", "Uygun elastomer reçetesi seçilir, metal insertler kumlama ve çift kat primerle hazırlanır, hidrolik pres hattında vulkanizasyon gerçekleştirilir.", "İlk numune ve proses kaydı", "İlk numune ve seri başlangıç onayı"],
   ["ADIM 06 / 06", "CMM Kontrol & Raporlu Teslim", "Mitutoyo CMM (MCOSMOS) boyutsal doğrulama, kalibreli Shore sertlik testi ve parti izlenebilirlik kaydıyla raporlu sevkiyat yapılır.", "CMM + Shore ölçüm raporu", "Son kalite ve sevk onayı"]
 ];
-      const tabs = Array.from(document.querySelectorAll('.p-tab'));
-      const pNo = document.getElementById('pNo');
-      const pTitle = document.getElementById('pTitle');
-      const pDesc = document.getElementById('pDesc');
-      const pOut = document.getElementById('pOut');
-      const pGate = document.getElementById('pGate');
-      const pCard = document.getElementById('pCard');
+      const btns = Array.from(document.querySelectorAll('.acc-btn'));
+      const svNo = document.getElementById('svNo');
+      const svTitle = document.getElementById('svTitle');
+      const svDesc = document.getElementById('svDesc');
+      const svOut = document.getElementById('svOut');
+      const svGate = document.getElementById('svGate');
+      const svCard = document.getElementById('svCard');
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-      function pick(idx, focus) {
+      function show(idx, focus) {
         const i = (idx + STEPS.length) % STEPS.length;
-        tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
-        [pNo.textContent, pTitle.textContent, pDesc.textContent, pOut.textContent, pGate.textContent] = STEPS[i];
+        btns.forEach((b, k) => { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
+        [svNo.textContent, svTitle.textContent, svDesc.textContent, svOut.textContent, svGate.textContent] = STEPS[i];
         if (window.gsap && !reduced.matches) {
-          window.gsap.fromTo(pCard, { autoAlpha: 0.45, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'power2.out', overwrite: true });
+          window.gsap.fromTo(svCard, { autoAlpha: 0.45, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'power2.out', overwrite: true });
         }
-        if (focus) tabs[i].focus();
+        if (focus) btns[i].focus();
       }
-      tabs.forEach((t, i) => {
-        t.addEventListener('click', () => pick(i, false));
-        t.addEventListener('keydown', (e) => {
-          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); pick(i + 1, true); }
-          if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); pick(i - 1, true); }
+      btns.forEach((b, i) => {
+        b.addEventListener('click', () => show(i, false));
+        b.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); show(i + 1, true); }
+          if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1, true); }
         });
       });
 
@@ -37,23 +37,28 @@
         if (!window.gsap) return;
         const mm = window.gsap.matchMedia();
         mm.add('(prefers-reduced-motion: no-preference)', () => {
-          window.gsap.fromTo('#heroPulse', { xPercent: -100 }, { xPercent: 285, duration: 3.2, repeat: -1, ease: 'power1.inOut' });
+          window.gsap.from('#heroCard', { y: 18, autoAlpha: 0, duration: 0.75, ease: 'power3.out' });
         });
       });
 
-      document.querySelectorAll('.lang-grp button').forEach((b) => {
+      document.querySelectorAll('.lang-pill button').forEach((b) => {
         b.addEventListener('click', () => {
-          document.querySelectorAll('.lang-grp button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+          document.querySelectorAll('.lang-pill button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
           b.setAttribute('aria-pressed', 'true');
         });
       });
       const menuBtn = document.getElementById('menuBtn');
       const navBar = document.getElementById('navBar');
+      const ribbon = document.querySelector('.top-ribbon');
       const header = document.querySelector('.site-header');
-      const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 0);
-      window.addEventListener('scroll', updateHeader, { passive: true });
-      window.addEventListener('resize', updateHeader);
-      updateHeader();
+      const updateHeroHeaderHeight = () => document.documentElement.style.setProperty('--hero-header-height', `${ribbon.offsetHeight + header.offsetHeight}px`);
+      window.addEventListener('resize', updateHeroHeaderHeight);
+      if ('ResizeObserver' in window) {
+        const headerObserver = new ResizeObserver(updateHeroHeaderHeight);
+        headerObserver.observe(ribbon);
+        headerObserver.observe(header);
+      }
+      updateHeroHeaderHeight();
       menuBtn.addEventListener('click', () => {
         const open = navBar.classList.toggle('open');
         menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');

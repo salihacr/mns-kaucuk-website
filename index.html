@@ -72,23 +72,41 @@
     .open { color: #fff; font-weight: 700; font-size: .88rem; }
     .open::after { content: ''; display: block; width: 28px; height: 2px; background: var(--accent); margin-top: 8px; transition: width .2s ease; }
     .version:hover .open::after { width: 64px; }
+
+    /* Alternatif Renk Paletleri */
+    .alt-palettes { margin-top: 72px; padding-top: 52px; border-top: 1px solid #2b3038; }
+    .alt-palettes h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin: 0 0 10px; letter-spacing: -.025em; }
+    .alt-palettes .sub { color: #9ea8b3; font-size: .95rem; line-height: 1.6; max-width: 64ch; margin: 0 0 32px; }
+    .pal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .pal-card {
+      background: #161b21; border: 1px solid #2c323b; border-radius: 12px;
+      padding: 20px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .pal-card__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .pal-card h3 { margin: 0; font-size: 1.04rem; line-height: 1.25; }
+    .pal-card__tag { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8c96a2; }
+    .pal-card p { margin: 0; font-size: .84rem; color: #9aa4af; line-height: 1.48; }
+    .pal-card .palette { margin: auto 0 0; }
+
     footer { border-top: 1px solid #30343a; padding: 23px 0; color: #929ca7; font-size: .85rem; }
-    @media (max-width: 1024px) { .versions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 600px) { .shell { width: calc(100% - 32px); } .header-note { font-size: .75rem; } main { padding: 48px 0 64px; } .versions { grid-template-columns: 1fr; gap: 16px; margin-top: 28px; } .preview { height: 150px; } }
+    @media (max-width: 1024px) { .versions, .pal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .shell { width: calc(100% - 32px); } .header-note { font-size: .75rem; } main { padding: 48px 0 64px; } .versions, .pal-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 28px; } .preview { height: 150px; } .alt-palettes { margin-top: 52px; padding-top: 36px; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
   </style>
 </head>
 <body>
-  <header><div class="shell header-inner"><div class="brand"><span class="mark" aria-hidden="true">M</span><span>MNS Kauçuk</span></div><span class="header-note">Tasarım önizlemeleri · 6 favori işaretli</span></div></header>
+  <header><div class="shell header-inner"><div class="brand"><span class="mark" aria-hidden="true">M</span><span>MNS Kauçuk</span></div><span class="header-note">Tasarım önizlemeleri · 4 favori işaretli</span></div></header>
   <main class="shell">
     <span class="eyebrow">Web sitesi tasarımları</span>
     <h1>Size en uygun tasarımı keşfedin.</h1>
-    <p class="lead">MNS Kauçuk için hazırlanan 9 aktif tasarımı ortak içerik yapısı ve renk paletleriyle karşılaştırabilirsiniz. Öne çıkan 6 favori tasarım (V2, V3, V5, V7, V8, V9) yıldızla işaretlenmiştir.</p>
+    <p class="lead">MNS Kauçuk için hazırlanan 6 aktif tasarımı ortak içerik yapısı ve renk paletleriyle karşılaştırabilirsiniz. Öne çıkan 4 favori tasarım (V1, V2, V3, V4) yıldızla işaretlenmiştir.</p>
 
     <div class="versions">
-      <!-- V1 -->
-      <a class="version" href="v1/index.html" style="--accent: #80501A;">
-        <div class="preview" aria-hidden="true"></div>
+      <!-- V1 (FAVORİ) -->
+      <a class="version is-fav" href="v1/index.html" style="--accent: #80501A;">
+        <div class="preview" aria-hidden="true">
+          <span class="fav-badge" aria-label="Favori tasarım"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.92 6.08 6.68.92-4.86 4.68 1.18 6.62L12 17.52 6.08 20.7l1.18-6.62L2.4 9.4l6.68-.92L12 2.4z"/></svg>Favori</span>
+        </div>
         <div class="details">
           <div class="top-row"><span class="label">Versiyon 01</span></div>
           <h2>Bronz Gold</h2>
@@ -108,35 +126,12 @@
       </a>
 
       <!-- V2 (FAVORİ) -->
-      <a class="version is-fav" href="v2/index.html" style="--accent: #CC1F26;">
-        <div class="preview" aria-hidden="true">
-          <span class="fav-badge" aria-label="Favori tasarım"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.92 6.08 6.68.92-4.86 4.68 1.18 6.62L12 17.52 6.08 20.7l1.18-6.62L2.4 9.4l6.68-.92L12 2.4z"/></svg>Favori</span>
-        </div>
-        <div class="details">
-          <div class="top-row"><span class="label">Versiyon 02</span></div>
-          <h2>Kurumsal Kırmızı</h2>
-          <p class="description">Koyu antrasit zemin ve keskin kırmızı vurgularla otoriter, endüstriyel yaklaşım.</p>
-          <div class="palette" aria-label="Renk paleti">
-            <div class="palette-head"><span>Renk Paleti</span></div>
-            <div class="swatches">
-              <div class="swatch" title="Antrasit #0D1014"><span class="chip" style="--c:#0D1014"></span><span class="hex">#0D1014</span></div>
-              <div class="swatch" title="Kurumsal Kırmızı #CC1F26"><span class="chip" style="--c:#CC1F26"></span><span class="hex">#CC1F26</span></div>
-              <div class="swatch" title="Koyu Kırmızı #A1151B"><span class="chip" style="--c:#A1151B"></span><span class="hex">#A1151B</span></div>
-              <div class="swatch" title="Açık Gri #F5F6F8"><span class="chip" style="--c:#F5F6F8"></span><span class="hex">#F5F6F8</span></div>
-              <div class="swatch" title="Beyaz #FFFFFF"><span class="chip" style="--c:#FFFFFF"></span><span class="hex">#FFFFFF</span></div>
-            </div>
-          </div>
-          <span class="open">Tasarımı incele</span>
-        </div>
-      </a>
-
-      <!-- V3 (FAVORİ) -->
-      <a class="version is-fav" href="v3/index.html" style="--accent: #C8102E;">
+      <a class="version is-fav" href="v2/index.html" style="--accent: #C8102E;">
         <div class="preview" aria-hidden="true" style="background-image: linear-gradient(115deg, rgba(15,17,21,.2), rgba(15,17,21,.35)), url('assets/opt/factory-1920.webp');">
           <span class="fav-badge" aria-label="Favori tasarım"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.92 6.08 6.68.92-4.86 4.68 1.18 6.62L12 17.52 6.08 20.7l1.18-6.62L2.4 9.4l6.68-.92L12 2.4z"/></svg>Favori</span>
         </div>
         <div class="details">
-          <div class="top-row"><span class="label">Versiyon 03</span></div>
+          <div class="top-row"><span class="label">Versiyon 02</span></div>
           <h2>Endüstriyel</h2>
           <p class="description">Açılı üst şerit, koyu antrasit hero ve dinamik kızıl vurgularla net fabrika dili.</p>
           <div class="palette" aria-label="Renk paleti">
@@ -153,11 +148,13 @@
         </div>
       </a>
 
-      <!-- V4 -->
-      <a class="version" href="v4/index.html" style="--accent: #C59B27;">
-        <div class="preview" aria-hidden="true" style="background-image: linear-gradient(115deg, rgba(14,21,31,.25), rgba(14,21,31,.5)), url('assets/opt/hero-atolye-1920.webp');"></div>
+      <!-- V3 (FAVORİ) -->
+      <a class="version is-fav" href="v3/index.html" style="--accent: #C59B27;">
+        <div class="preview" aria-hidden="true" style="background-image: linear-gradient(115deg, rgba(14,21,31,.25), rgba(14,21,31,.5)), url('assets/opt/hero-atolye-1920.webp');">
+          <span class="fav-badge" aria-label="Favori tasarım"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.92 6.08 6.68.92-4.86 4.68 1.18 6.62L12 17.52 6.08 20.7l1.18-6.62L2.4 9.4l6.68-.92L12 2.4z"/></svg>Favori</span>
+        </div>
         <div class="details">
-          <div class="top-row"><span class="label">Versiyon 04 · Aktaş Referansı</span></div>
+          <div class="top-row"><span class="label">Versiyon 03 · Aktaş Referansı</span></div>
           <h2>Aktaş Air Springs Rekonstrüksiyonu</h2>
           <p class="description">Şeffaf→beyaz sticky header, tam ekran slider, eğik kesim ürün vitrini ve koyu lacivert-altın denge.</p>
           <div class="palette" aria-label="Renk paleti">
@@ -174,13 +171,13 @@
         </div>
       </a>
 
-      <!-- V5 (FAVORİ) -->
-      <a class="version is-fav" href="v5/index.html" style="--accent: #C59B27;">
+      <!-- V4 (FAVORİ) -->
+      <a class="version is-fav" href="v4/index.html" style="--accent: #C59B27;">
         <div class="preview" aria-hidden="true" style="background-image: linear-gradient(115deg, rgba(20,29,45,.25), rgba(20,29,45,.5)), url('assets/opt/factory-1920.webp');">
           <span class="fav-badge" aria-label="Favori tasarım"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.92 6.08 6.68.92-4.86 4.68 1.18 6.62L12 17.52 6.08 20.7l1.18-6.62L2.4 9.4l6.68-.92L12 2.4z"/></svg>Favori</span>
         </div>
         <div class="details">
-          <div class="top-row"><span class="label">Versiyon 05 · Hutchinson Referansı</span></div>
+          <div class="top-row"><span class="label">Versiyon 04 · Hutchinson Referansı</span></div>
           <h2>Hutchinson Rekonstrüksiyonu</h2>
           <p class="description">Yüzen yuvarlak beyaz navbar, yuvarlatılmış koyu bloklar, çapraz kesim sektör kartları ve altın vurgular.</p>
           <div class="palette" aria-label="Renk paleti">
@@ -197,34 +194,11 @@
         </div>
       </a>
 
-      <!-- V6 -->
-      <a class="version" href="v6/index.html" style="--accent: #F5B700;">
-        <div class="preview" aria-hidden="true" style="background-image: linear-gradient(115deg, rgba(15,17,21,.2), rgba(15,17,21,.4)), url('assets/opt/s-aerospace-960.webp');"></div>
+      <!-- V5 -->
+      <a class="version" href="v5/index.html" style="--accent: #0A4D68;">
+        <div class="preview" aria-hidden="true" style="background-image: linear-gradient(115deg, rgba(15,17,21,.15), rgba(15,17,21,.35)), url('assets/opt/s2-aerospace-960.webp');"></div>
         <div class="details">
-          <div class="top-row"><span class="label">Versiyon 06 · Bal Peteği</span></div>
-          <h2>Industrial Honeycomb</h2>
-          <p class="description">Merkez sarı altıgen ve fotoğraflı sektör peteğiyle endüstriyel geometrik kurumsal tasarım.</p>
-          <div class="palette" aria-label="Renk paleti">
-            <div class="palette-head"><span>Renk Paleti</span></div>
-            <div class="swatches">
-              <div class="swatch" title="Koyu Petrol #05222F"><span class="chip" style="--c:#05222F"></span><span class="hex">#05222F</span></div>
-              <div class="swatch" title="Petrol Mavisi #0A4D68"><span class="chip" style="--c:#0A4D68"></span><span class="hex">#0A4D68</span></div>
-              <div class="swatch" title="Sanayi Sarısı #F5B700"><span class="chip" style="--c:#F5B700"></span><span class="hex">#F5B700</span></div>
-              <div class="swatch" title="Açık Zemin #F3F5F7"><span class="chip" style="--c:#F3F5F7"></span><span class="hex">#F3F5F7</span></div>
-              <div class="swatch" title="Beyaz #FFFFFF"><span class="chip" style="--c:#FFFFFF"></span><span class="hex">#FFFFFF</span></div>
-            </div>
-          </div>
-          <span class="open">Tasarımı incele</span>
-        </div>
-      </a>
-
-      <!-- V7 (FAVORİ) -->
-      <a class="version is-fav" href="v7/index.html" style="--accent: #0A4D68;">
-        <div class="preview" aria-hidden="true" style="background-image: linear-gradient(115deg, rgba(15,17,21,.15), rgba(15,17,21,.35)), url('assets/opt/s2-aerospace-960.webp');">
-          <span class="fav-badge" aria-label="Favori tasarım"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.92 6.08 6.68.92-4.86 4.68 1.18 6.62L12 17.52 6.08 20.7l1.18-6.62L2.4 9.4l6.68-.92L12 2.4z"/></svg>Favori</span>
-        </div>
-        <div class="details">
-          <div class="top-row"><span class="label">Versiyon 07 · Bal Peteği</span></div>
+          <div class="top-row"><span class="label">Versiyon 05 · Bal Peteği</span></div>
           <h2>Premium Photographic Honeycomb</h2>
           <p class="description">Açık kurumsal tema, fotoğraf ağırlıklı petek, rafine hover etkileşimi ve sekmeli sektör vitrini.</p>
           <div class="palette" aria-label="Renk paleti">
@@ -241,13 +215,11 @@
         </div>
       </a>
 
-      <!-- V8 (FAVORİ) -->
-      <a class="version is-fav" href="v8/index.html" style="--accent: #F5B700;">
-        <div class="preview" aria-hidden="true" style="background-image: linear-gradient(115deg, rgba(15,17,21,.3), rgba(15,17,21,.55)), url('assets/opt/factory-960.webp');">
-          <span class="fav-badge" aria-label="Favori tasarım"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.92 6.08 6.68.92-4.86 4.68 1.18 6.62L12 17.52 6.08 20.7l1.18-6.62L2.4 9.4l6.68-.92L12 2.4z"/></svg>Favori</span>
-        </div>
+      <!-- V6 -->
+      <a class="version" href="v6/index.html" style="--accent: #F5B700;">
+        <div class="preview" aria-hidden="true" style="background-image: linear-gradient(115deg, rgba(15,17,21,.3), rgba(15,17,21,.55)), url('assets/opt/factory-960.webp');"></div>
         <div class="details">
-          <div class="top-row"><span class="label">Versiyon 08 · Bal Peteği</span></div>
+          <div class="top-row"><span class="label">Versiyon 06 · Bal Peteği</span></div>
           <h2>Cinematic Honeycomb</h2>
           <p class="description">Antrasit tam ekran sinematik hero; ekran dışına taşan petek sektör navigasyonu ve iris geçişi.</p>
           <div class="palette" aria-label="Renk paleti">
@@ -263,30 +235,100 @@
           <span class="open">Tasarımı incele</span>
         </div>
       </a>
+    </div>
 
-      <!-- V9 (FAVORİ) -->
-      <a class="version is-fav" href="v9/index.html" style="--accent: #11698C;">
-        <div class="preview" aria-hidden="true" style="background-image: linear-gradient(115deg, rgba(15,17,21,.15), rgba(15,17,21,.35)), url('assets/opt/hero-pres-960.webp');">
-          <span class="fav-badge" aria-label="Favori tasarım"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.92 6.08 6.68.92-4.86 4.68 1.18 6.62L12 17.52 6.08 20.7l1.18-6.62L2.4 9.4l6.68-.92L12 2.4z"/></svg>Favori</span>
-        </div>
-        <div class="details">
-          <div class="top-row"><span class="label">Versiyon 09 · Bal Peteği</span></div>
-          <h2>Precision Engineering Honeycomb</h2>
-          <p class="description">Somun profilli altıgenlerle mühendislik ekosistemi: sektör seçilince kullanılan malzeme grupları bağlanır.</p>
-          <div class="palette" aria-label="Renk paleti">
-            <div class="palette-head"><span>Renk Paleti</span></div>
+    <!-- ALTERNATİF RENK PALETLERİ (SEÇİLEN TASARIMA UYGULANABİLİR OPSİYONLAR) -->
+    <section class="alt-palettes" aria-labelledby="altPalH2">
+      <span class="eyebrow">Opsiyonel Renk Sistemleri</span>
+      <h2 id="altPalH2">Alternatif Renk Paletleri</h2>
+      <p class="sub">Seçilen herhangi bir tasarım yapısına uygulanabilecek ek kurumsal renk paleti opsiyonları. Önceki çalışmalardan korunan paletler karşılaştırma için aşağıda yer alır.</p>
+
+      <div class="pal-grid">
+        <article class="pal-card">
+          <div class="pal-card__head"><h3>Kurumsal Kırmızı</h3><span class="pal-card__tag">Opsiyon A</span></div>
+          <p>Koyu antrasit zemin ve keskin kurumsal kırmızı vurgularla yüksek kontrastlı endüstriyel palet.</p>
+          <div class="palette" aria-label="Kurumsal Kırmızı paleti">
             <div class="swatches">
-              <div class="swatch" title="Teknik Lacivert #0E1A24"><span class="chip" style="--c:#0E1A24"></span><span class="hex">#0E1A24</span></div>
-              <div class="swatch" title="Mühendislik Mavisi #11698C"><span class="chip" style="--c:#11698C"></span><span class="hex">#11698C</span></div>
-              <div class="swatch" title="Sarı İşaret #F5B700"><span class="chip" style="--c:#F5B700"></span><span class="hex">#F5B700</span></div>
-              <div class="swatch" title="Teknik Kağıt #F3F4F2"><span class="chip" style="--c:#F3F4F2"></span><span class="hex">#F3F4F2</span></div>
-              <div class="swatch" title="Beyaz #FFFFFF"><span class="chip" style="--c:#FFFFFF"></span><span class="hex">#FFFFFF</span></div>
+              <div class="swatch" title="#0D1014"><span class="chip" style="--c:#0D1014"></span><span class="hex">#0D1014</span></div>
+              <div class="swatch" title="#CC1F26"><span class="chip" style="--c:#CC1F26"></span><span class="hex">#CC1F26</span></div>
+              <div class="swatch" title="#A1151B"><span class="chip" style="--c:#A1151B"></span><span class="hex">#A1151B</span></div>
+              <div class="swatch" title="#F5F6F8"><span class="chip" style="--c:#F5F6F8"></span><span class="hex">#F5F6F8</span></div>
+              <div class="swatch" title="#FFFFFF"><span class="chip" style="--c:#FFFFFF"></span><span class="hex">#FFFFFF</span></div>
             </div>
           </div>
-          <span class="open">Tasarımı incele</span>
-        </div>
-      </a>
-    </div>
+        </article>
+
+        <article class="pal-card">
+          <div class="pal-card__head"><h3>Klasik Gold</h3><span class="pal-card__tag">Opsiyon B</span></div>
+          <p>Koyu kömür tonları ve sıcak altın detaylarla rafine, prestijli kurumsal palet.</p>
+          <div class="palette" aria-label="Klasik Gold paleti">
+            <div class="swatches">
+              <div class="swatch" title="#161A20"><span class="chip" style="--c:#161A20"></span><span class="hex">#161A20</span></div>
+              <div class="swatch" title="#C9AA63"><span class="chip" style="--c:#C9AA63"></span><span class="hex">#C9AA63</span></div>
+              <div class="swatch" title="#E9CC86"><span class="chip" style="--c:#E9CC86"></span><span class="hex">#E9CC86</span></div>
+              <div class="swatch" title="#FAF6ED"><span class="chip" style="--c:#FAF6ED"></span><span class="hex">#FAF6ED</span></div>
+              <div class="swatch" title="#FFFFFF"><span class="chip" style="--c:#FFFFFF"></span><span class="hex">#FFFFFF</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="pal-card">
+          <div class="pal-card__head"><h3>Global Sanayi Laciverti</h3><span class="pal-card__tag">Opsiyon C</span></div>
+          <p>Uluslararası B2B sanayi otoritesi için lacivert, mühendislik mavisi ve bakır-turuncu aksan.</p>
+          <div class="palette" aria-label="Global Sanayi Laciverti paleti">
+            <div class="swatches">
+              <div class="swatch" title="#0D1B2A"><span class="chip" style="--c:#0D1B2A"></span><span class="hex">#0D1B2A</span></div>
+              <div class="swatch" title="#004C97"><span class="chip" style="--c:#004C97"></span><span class="hex">#004C97</span></div>
+              <div class="swatch" title="#D97A36"><span class="chip" style="--c:#D97A36"></span><span class="hex">#D97A36</span></div>
+              <div class="swatch" title="#F4F6F9"><span class="chip" style="--c:#F4F6F9"></span><span class="hex">#F4F6F9</span></div>
+              <div class="swatch" title="#FFFFFF"><span class="chip" style="--c:#FFFFFF"></span><span class="hex">#FFFFFF</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="pal-card">
+          <div class="pal-card__head"><h3>Petrol &amp; Sanayi Sarısı</h3><span class="pal-card__tag">Opsiyon D</span></div>
+          <p>Industrial Honeycomb paleti: derin petrol mavisi ile yüksek görünürlüklü sanayi sarısı.</p>
+          <div class="palette" aria-label="Petrol ve Sanayi Sarısı paleti">
+            <div class="swatches">
+              <div class="swatch" title="#05222F"><span class="chip" style="--c:#05222F"></span><span class="hex">#05222F</span></div>
+              <div class="swatch" title="#0A4D68"><span class="chip" style="--c:#0A4D68"></span><span class="hex">#0A4D68</span></div>
+              <div class="swatch" title="#F5B700"><span class="chip" style="--c:#F5B700"></span><span class="hex">#F5B700</span></div>
+              <div class="swatch" title="#F3F5F7"><span class="chip" style="--c:#F3F5F7"></span><span class="hex">#F3F5F7</span></div>
+              <div class="swatch" title="#FFFFFF"><span class="chip" style="--c:#FFFFFF"></span><span class="hex">#FFFFFF</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="pal-card">
+          <div class="pal-card__head"><h3>Precision Teknik Mavi</h3><span class="pal-card__tag">Opsiyon E</span></div>
+          <p>Mühendislik şeması estetiği: teknik lacivert, çelik mavisi, sarı işaret ve mat kağıt zemini.</p>
+          <div class="palette" aria-label="Precision Teknik Mavi paleti">
+            <div class="swatches">
+              <div class="swatch" title="#0E1A24"><span class="chip" style="--c:#0E1A24"></span><span class="hex">#0E1A24</span></div>
+              <div class="swatch" title="#11698C"><span class="chip" style="--c:#11698C"></span><span class="hex">#11698C</span></div>
+              <div class="swatch" title="#F5B700"><span class="chip" style="--c:#F5B700"></span><span class="hex">#F5B700</span></div>
+              <div class="swatch" title="#F3F4F2"><span class="chip" style="--c:#F3F4F2"></span><span class="hex">#F3F4F2</span></div>
+              <div class="swatch" title="#FFFFFF"><span class="chip" style="--c:#FFFFFF"></span><span class="hex">#FFFFFF</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="pal-card">
+          <div class="pal-card__head"><h3>Derin Petrol &amp; Sıcak Krem</h3><span class="pal-card__tag">Opsiyon F</span></div>
+          <p>Flagship paleti: derin petrol, koyu arduvaz, altın sarı vurgu ve sıcak krem editorial zemin.</p>
+          <div class="palette" aria-label="Derin Petrol ve Sıcak Krem paleti">
+            <div class="swatches">
+              <div class="swatch" title="#06303F"><span class="chip" style="--c:#06303F"></span><span class="hex">#06303F</span></div>
+              <div class="swatch" title="#0E1B22"><span class="chip" style="--c:#0E1B22"></span><span class="hex">#0E1B22</span></div>
+              <div class="swatch" title="#F5B700"><span class="chip" style="--c:#F5B700"></span><span class="hex">#F5B700</span></div>
+              <div class="swatch" title="#F6F4EE"><span class="chip" style="--c:#F6F4EE"></span><span class="hex">#F6F4EE</span></div>
+              <div class="swatch" title="#FFFFFF"><span class="chip" style="--c:#FFFFFF"></span><span class="hex">#FFFFFF</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
   <footer><div class="shell">MNS Kauçuk ve Makina · Tasarım önizleme sayfası</div></footer>
 </body>

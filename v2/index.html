@@ -3,22 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MNS Kauçuk — v2 Kurumsal Sanayi (Hasçelik Tarzı)</title>
+  <title>MNS Kauçuk — v3 Endüstriyel Fabrika (İnci Endüstri Tarzı)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Mulish:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Saira+Semi+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <link rel="stylesheet" href="v2.css">
 </head>
 <body>
   <a class="skip-link" href="#icerik">Ana içeriğe atla</a>
 
+  <div class="top-ribbon">
+    <div class="ribbon-left"></div>
+    <div class="ribbon-right mono">
+      <a href="tel:+905411482841">+90 541 148 28 41</a>
+      <a href="mailto:info@mnskaucuk.com">info@mnskaucuk.com</a>
+      <span>Tuzla / İstanbul · Gebze / Kocaeli</span>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="wrap">
       <div class="nav-bar" id="navBar">
         <a href="#ust" class="brand">
-          <span class="brand-blocks" aria-hidden="true"><span></span><span></span></span>
-          <span>MNS Kauçuk</span>
+          <span class="brand-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>MNS KAUÇUK</span>
         </a>
         <button type="button" class="menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Menüyü aç veya kapat"><span class="burger-lines" aria-hidden="true"><span></span><span></span><span></span></span></button>
         <nav aria-label="Ana menü">
@@ -31,12 +40,12 @@
           </ul>
         </nav>
         <div class="nav-right">
-          <div class="lang-grp" role="group" aria-label="Dil seçici">
+          <div class="lang-pill" role="group" aria-label="Dil seçici">
             <button type="button" aria-pressed="true">TR</button>
             <button type="button" aria-pressed="false">EN</button>
             <button type="button" aria-pressed="false">DE</button>
           </div>
-          <a href="#iletisim" class="btn-red">Teklif Alın</a>
+          <a href="#iletisim" class="btn-crimson">Teklif Alın</a>
         </div>
       </div>
     </div>
@@ -45,59 +54,55 @@
   <main id="icerik">
     <!-- HERO -->
     <section id="ust" class="hero" aria-labelledby="hero-h1">
-      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-bg-overlay" aria-hidden="true"></div>
       <div class="wrap">
         <div class="hero-grid">
           <div>
-            <div class="mono" style="font-size:0.75rem;font-weight:700;letter-spacing:0.04em;color:#FF8A8F;margin-bottom:20px;">KAUÇUK · POLİÜRETAN · KALIP · TALAŞLI İMALAT</div>
-            <h1 id="hero-h1">Kalıptan Seri Üretime. <strong>Özel Elastomerde Çözüm Ortağınız.</strong></h1>
+            <div class="mono" style="font-size:0.75rem;font-weight:700;letter-spacing:0.04em;color:#F3A5B2;margin-bottom:20px;">KAUÇUK · POLİÜRETAN · KALIP · TALAŞLI İMALAT</div>
+            <h1 id="hero-h1" class="sc">Kalıptan Seri Üretime. Özel Elastomerde Çözüm Ortağınız.</h1>
             <p class="hero-lead">
               Numune veya teknik resminizden başlayarak; kendi CNC kalıphanemiz, hidrolik pres parkurumuz ve Mitutoyo CMM ölçüm altyapımızla havacılık, savunma, denizcilik ve ağır sanayi için standart dışı kauçuk ve poliüretan parçaları tek çatı altında, ölçülebilir bir üretim disipliniyle üretiyoruz.
             </p>
-            <div class="hero-links">
-              <a href="#iletisim" class="btn-red">Projeniz İçin Teklif Alın</a>
-              <a href="#surec" class="hero-text-cta">Çalışma Sürecimiz</a>
+            <div class="hero-cta-row">
+              <a href="#iletisim" class="btn-crimson">Projeniz İçin Teklif Alın</a>
+              <a href="#surec" class="btn-outline" style="color:#FFFFFF;border-color:rgba(255,255,255,0.45);">Çalışma Sürecimiz</a>
             </div>
           </div>
 
-          <div class="factory-plate">
-            <div class="factory-photo">
-              <span class="mono" style="font-size:0.74rem;color:#FF8A8F;">EN 9100 (AS9100D) · AQAP 2110 · IATF 16949</span>
-              <span class="mono" style="font-size:0.78rem;color:#D8DCE3;">Hidrolik pres · kalıp</span>
-            </div>
-            <div class="hero-progress-bar" aria-hidden="true"><div class="hero-progress-fill" id="heroPulse"></div></div>
-            <div class="factory-meta mono">
-              <div><strong>8 Ürün Ailesi</strong>Kalıptan seri üretime</div>
-              <div><strong>7 Stratejik Sektör</strong>Havacılıktan tersaneye</div>
-              <div><strong>Mitutoyo CMM</strong>Ölçülebilir kalite disiplini</div>
-            </div>
-              <div><strong>10 Elastomer</strong>Laboratuvar reçeteli</div>
-              <div><strong>16 Belge</strong>Bağımsız denetimli</div>
+          <div class="hero-badge-panel" id="heroCard">
+            <div class="hero-badge-photo" role="img" aria-label="MNS Kauçuk üretim tesisi"></div>
+            <div class="hero-accent-strip">
+              <div>
+                <div class="mono" style="font-size:0.72rem;opacity:0.9;">KALİTE &amp; İZLENEBİLİRLİK</div>
+                <strong>EN 9100 · AQAP 2110 · 16 Belge</strong>
+              </div>
+              <span class="mono" style="font-size:0.8rem;font-weight:700;">CoC / FAI</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+
     <!-- ÜRÜN PORTFÖYÜ -->
-    <section id="urunler" class="sec" aria-labelledby="cap-h2">
+    <section id="urunler" class="sec sec-gray" aria-labelledby="cap-h2">
       <div class="wrap">
-        <div class="sec-head">
-          <h2 id="cap-h2" class="sec-h2">Ürün <strong>Portföyü</strong></h2>
-          <p class="sec-p">Sekiz ana ürün ailesinde, bünyemizde işlenen çelik kalıplar ve sekiz elastomer malzeme grubuyla numuneden seri üretime özel imalat.</p>
+        <div class="sec-title-block">
+          <h2 id="cap-h2" class="sc sec-h2">Ürün Portföyü</h2>
+          <p class="sec-sub">Sekiz ana ürün ailesinde, bünyemizde işlenen çelik kalıplar ve sekiz elastomer malzeme grubuyla numuneden seri üretime özel imalat.</p>
         </div>
-        <div class="cap-grid">
-          <article class="cap-card"><div class="corp-ph media-oring" role="img" aria-label="Kelebek Vana Contası"></div><div class="cap-body"><h3>Kelebek Vana Contası</h3><p>DN40–DN1200 arası proses ve denizcilik vanaları için yüksek sıkıştırma geri kazanımlı EPDM, NBR ve FKM contalar.</p><span class="mono cap-meta">EPDM · NBR · FKM</span></div></article>
-          <article class="cap-card"><div class="corp-ph media-vibration" role="img" aria-label="Konik Takoz"></div><div class="cap-body"><h3>Konik Takoz</h3><p>İş makinaları, jeneratörler ve gemi motorları için eksenel ve radyal şok emici vulkanize metal-kauçuk takozlar.</p><span class="mono cap-meta">NR · CR · SBR</span></div></article>
-          <article class="cap-card"><div class="corp-ph media-bellows" role="img" aria-label="Kort Bezli & Silikon Diyafram"></div><div class="cap-body"><h3>Kort Bezli & Silikon Diyafram</h3><p>Havacılık, regülatör ve endüstriyel valf sistemleri için Nomex veya polyester kort bez takviyeli diyaframlar.</p><span class="mono cap-meta">VMQ · FKM</span></div></article>
-          <article class="cap-card"><div class="corp-ph media-rubber-metal" role="img" aria-label="Pimli Kaplin & Burç"></div><div class="cap-body"><h3>Pimli Kaplin & Burç</h3><p>Pompa, kompresör ve ağır tahrik gruplarında tork aktarımını koruyan aşınmaya dayanıklı kaplin lastikleri ve burçlar.</p><span class="mono cap-meta">NBR · PU · NR</span></div></article>
-          <article class="cap-card"><div class="corp-ph media-oil-seal" role="img" aria-label="Poliüretan Keçe & O-Ring"></div><div class="cap-body"><h3>Poliüretan Keçe & O-Ring</h3><p>Yüksek basınçlı hidrolik silindirler için yırtılma direnci yüksek döküm poliüretan keçeler ve özel O-ringler.</p><span class="mono cap-meta">PU · FKM · NBR</span></div></article>
-          <article class="cap-card"><div class="corp-ph media-extrusion" role="img" aria-label="Körük & Koruma Elemanları"></div><div class="cap-body"><h3>Körük & Koruma Elemanları</h3><p>Hareketli milleri toz, su ve agresif ortamdan koruyan çok boğumlu elastomer körükler ve mafsal burçları.</p><span class="mono cap-meta">EPDM · CR · VMQ</span></div></article>
-          <article class="cap-card"><div class="corp-ph media-cable" role="img" aria-label="Metal-Kauçuk Yapıştırma"></div><div class="cap-body"><h3>Metal-Kauçuk Yapıştırma</h3><p>Çelik, paslanmaz veya alüminyum insertlerin kumlama ve çift kat primer sonrası elastomerle tek parça vulkanizasyonu.</p><span class="mono cap-meta">Çelik / Al · Elastomer</span></div></article>
-          <article class="cap-card" style="background: var(--red-tint); border-color: #EAB4B6;"><div class="cap-body" style="justify-content:space-between;"><div><h3>Özel Proje & Tersine Mühendislik</h3><p style="margin-top:8px;">Katalogda olmayan parçalar için mevcut numunenizden CMM taramasıyla kalıp tasarımı, ilk parça onayı ve seri imalat.</p><span class="mono cap-meta">8 Malzeme · Numune / CAD</span></div><a href="#iletisim" class="btn-red" style="margin-top:16px;">Projeniz İçin Teklif Alın</a></div></article>
+        <div class="port-grid">
+          <article class="port-card"><div class="ph-card media-oring" role="img" aria-label="Kelebek Vana Contası"></div><div class="port-body"><h3>Kelebek Vana Contası</h3><p>DN40–DN1200 arası proses ve denizcilik vanaları için yüksek sıkıştırma geri kazanımlı EPDM, NBR ve FKM contalar.</p><span class="mono cap-meta">EPDM · NBR · FKM</span></div></article>
+          <article class="port-card"><div class="ph-card media-vibration" role="img" aria-label="Konik Takoz"></div><div class="port-body"><h3>Konik Takoz</h3><p>İş makinaları, jeneratörler ve gemi motorları için eksenel ve radyal şok emici vulkanize metal-kauçuk takozlar.</p><span class="mono cap-meta">NR · CR · SBR</span></div></article>
+          <article class="port-card"><div class="ph-card media-bellows" role="img" aria-label="Kort Bezli & Silikon Diyafram"></div><div class="port-body"><h3>Kort Bezli & Silikon Diyafram</h3><p>Havacılık, regülatör ve endüstriyel valf sistemleri için Nomex veya polyester kort bez takviyeli diyaframlar.</p><span class="mono cap-meta">VMQ · FKM</span></div></article>
+          <article class="port-card"><div class="ph-card media-rubber-metal" role="img" aria-label="Pimli Kaplin & Burç"></div><div class="port-body"><h3>Pimli Kaplin & Burç</h3><p>Pompa, kompresör ve ağır tahrik gruplarında tork aktarımını koruyan aşınmaya dayanıklı kaplin lastikleri ve burçlar.</p><span class="mono cap-meta">NBR · PU · NR</span></div></article>
+          <article class="port-card"><div class="ph-card media-oil-seal" role="img" aria-label="Poliüretan Keçe & O-Ring"></div><div class="port-body"><h3>Poliüretan Keçe & O-Ring</h3><p>Yüksek basınçlı hidrolik silindirler için yırtılma direnci yüksek döküm poliüretan keçeler ve özel O-ringler.</p><span class="mono cap-meta">PU · FKM · NBR</span></div></article>
+          <article class="port-card"><div class="ph-card media-extrusion" role="img" aria-label="Körük & Koruma Elemanları"></div><div class="port-body"><h3>Körük & Koruma Elemanları</h3><p>Hareketli milleri toz, su ve agresif ortamdan koruyan çok boğumlu elastomer körükler ve mafsal burçları.</p><span class="mono cap-meta">EPDM · CR · VMQ</span></div></article>
+          <article class="port-card"><div class="ph-card media-cable" role="img" aria-label="Metal-Kauçuk Yapıştırma"></div><div class="port-body"><h3>Metal-Kauçuk Yapıştırma</h3><p>Çelik, paslanmaz veya alüminyum insertlerin kumlama ve çift kat primer sonrası elastomerle tek parça vulkanizasyonu.</p><span class="mono cap-meta">Çelik / Al · Elastomer</span></div></article>
+          <article class="port-card" style="background: var(--crimson-soft); border-color: var(--crimson);"><div class="port-body" style="justify-content:space-between;height:100%;"><div><h3>Özel Proje & Tersine Mühendislik</h3><p style="margin-top:8px;">Katalogda olmayan parçalar için mevcut numunenizden CMM taramasıyla kalıp tasarımı, ilk parça onayı ve seri imalat.</p><span class="mono cap-meta">8 Malzeme · Numune / CAD</span></div><a href="#iletisim" class="btn-crimson" style="margin-top:16px;">Projeniz İçin Teklif Alın</a></div></article>
         </div>
-        <div class="mat-strip">
-          <strong style="font-size:1.05rem;">8 Elastomer Malzeme Grubu</strong>
+        <div class="mat-bar">
+          <strong class="sc" style="font-size:1.3rem;">8 Elastomer Malzeme Grubu</strong>
           <ul class="mono">
             <li>EPDM</li><li>NBR</li><li>NR</li><li>SBR</li>
             <li>Silikon (VMQ)</li><li>Viton (FKM)</li><li>Neopren (CR)</li><li>Poliüretan (PU)</li>
@@ -107,28 +112,28 @@
     </section>
 
     <!-- ÇALIŞMA SÜRECİ -->
-    <section id="surec" class="sec sec-soft" aria-labelledby="proc-h2">
+    <section id="surec" class="sec" aria-labelledby="proc-h2">
       <div class="wrap">
-        <div class="sec-head">
-          <h2 id="proc-h2" class="sec-h2">Çalışma <strong>Süreci</strong></h2>
-          <p class="sec-p">Her özel elastomer projesi, CNC kalıphanemizden Mitutoyo CMM ölçüm laboratuvarımıza kadar altı kontrollü adım ve onay noktasıyla ilerler.</p>
+        <div class="sec-title-block">
+          <h2 id="proc-h2" class="sc sec-h2">Çalışma Süreci</h2>
+          <p class="sec-sub">Her özel elastomer projesi, CNC kalıphanemizden Mitutoyo CMM ölçüm laboratuvarımıza kadar altı kontrollü adım ve onay noktasıyla ilerler.</p>
         </div>
-        <div class="proc-wrap">
-          <div class="proc-tabs" role="tablist" aria-label="6 adımlık çalışma süreci">
-            <button type="button" class="p-tab" role="tab" aria-selected="true" data-i="0"><span class="mono p-no">01</span><span class="p-name">Teknik Resim / Numune İnceleme</span><span class="mono p-gate-mini">Kapsam & termin onayı</span></button>
-            <button type="button" class="p-tab" role="tab" aria-selected="false" data-i="1" tabindex="-1"><span class="mono p-no">02</span><span class="p-name">Tersine Mühendislik</span><span class="mono p-gate-mini">Ölçü & geometri onayı</span></button>
-            <button type="button" class="p-tab" role="tab" aria-selected="false" data-i="2" tabindex="-1"><span class="mono p-no">03</span><span class="p-name">Kalıp Tasarımı</span><span class="mono p-gate-mini">Ayrım hattı onayı</span></button>
-            <button type="button" class="p-tab" role="tab" aria-selected="false" data-i="3" tabindex="-1"><span class="mono p-no">04</span><span class="p-name">CNC Kalıp İmalatı</span><span class="mono p-gate-mini">Kalıp boşluğu kontrolü</span></button>
-            <button type="button" class="p-tab" role="tab" aria-selected="false" data-i="4" tabindex="-1"><span class="mono p-no">05</span><span class="p-name">Malzeme & Pres Üretimi</span><span class="mono p-gate-mini">İlk numune onayı</span></button>
-            <button type="button" class="p-tab" role="tab" aria-selected="false" data-i="5" tabindex="-1"><span class="mono p-no">06</span><span class="p-name">CMM Kontrol & Raporlu Teslim</span><span class="mono p-gate-mini">Son kalite & sevk onayı</span></button>
+        <div class="step-grid">
+          <div class="step-acc" role="tablist" aria-label="6 adımlık çalışma süreci">
+            <button type="button" class="acc-btn" role="tab" aria-selected="true" data-i="0"><span class="acc-no">01</span><span class="acc-name">Teknik Resim / Numune İnceleme</span><span class="mono" style="font-size:0.74rem;color:var(--ink-muted);">Kapsam & termin onayı</span></button>
+            <button type="button" class="acc-btn" role="tab" aria-selected="false" data-i="1" tabindex="-1"><span class="acc-no">02</span><span class="acc-name">Tersine Mühendislik</span><span class="mono" style="font-size:0.74rem;color:var(--ink-muted);">Ölçü & geometri onayı</span></button>
+            <button type="button" class="acc-btn" role="tab" aria-selected="false" data-i="2" tabindex="-1"><span class="acc-no">03</span><span class="acc-name">Kalıp Tasarımı</span><span class="mono" style="font-size:0.74rem;color:var(--ink-muted);">Ayrım hattı onayı</span></button>
+            <button type="button" class="acc-btn" role="tab" aria-selected="false" data-i="3" tabindex="-1"><span class="acc-no">04</span><span class="acc-name">CNC Kalıp İmalatı</span><span class="mono" style="font-size:0.74rem;color:var(--ink-muted);">Kalıp boşluğu kontrolü</span></button>
+            <button type="button" class="acc-btn" role="tab" aria-selected="false" data-i="4" tabindex="-1"><span class="acc-no">05</span><span class="acc-name">Malzeme & Pres Üretimi</span><span class="mono" style="font-size:0.74rem;color:var(--ink-muted);">İlk numune onayı</span></button>
+            <button type="button" class="acc-btn" role="tab" aria-selected="false" data-i="5" tabindex="-1"><span class="acc-no">06</span><span class="acc-name">CMM Kontrol & Raporlu Teslim</span><span class="mono" style="font-size:0.74rem;color:var(--ink-muted);">Son kalite & sevk onayı</span></button>
           </div>
-          <div class="proc-card" role="tabpanel" id="pCard" tabindex="0">
-            <span class="mono proc-card-no" id="pNo">ADIM 01 / 06</span>
-            <h3 id="pTitle">Teknik Resim / Numune İnceleme</h3>
-            <p id="pDesc">Çalışma sıcaklığı, akışkan teması, tolerans ve üretilebilirlik gereksinimleri mühendislik ekibimizce incelenir; fizibilite ve termin planı oluşturulur.</p>
-            <div class="proc-gates">
-              <div class="g-box"><span class="mono">ADIM ÇIKTISI</span><strong id="pOut">Teknik fizibilite raporu</strong></div>
-              <div class="g-box ok"><span class="mono">ONAY NOKTASI</span><strong id="pGate">Teknik kapsam ve termin onayı</strong></div>
+          <div class="step-view" role="tabpanel" id="svCard" tabindex="0">
+            <span class="mono" style="font-size:0.78rem;color:#FF8C9E;" id="svNo">ADIM 01 / 06</span>
+            <h3 id="svTitle">Teknik Resim / Numune İnceleme</h3>
+            <p id="svDesc">Çalışma sıcaklığı, akışkan teması, tolerans ve üretilebilirlik gereksinimleri mühendislik ekibimizce incelenir; fizibilite ve termin planı oluşturulur.</p>
+            <div class="sv-gates">
+              <div class="sv-box"><span class="mono">ADIM ÇIKTISI</span><strong id="svOut">Teknik fizibilite raporu</strong></div>
+              <div class="sv-box red"><span class="mono">ONAY NOKTASI</span><strong id="svGate">Teknik kapsam ve termin onayı</strong></div>
             </div>
           </div>
         </div>
@@ -136,29 +141,29 @@
     </section>
 
     <!-- SEKTÖRLER -->
-    <section id="sektorler" class="sectors-dark" aria-labelledby="sec-h2">
+    <section id="sektorler" class="sec sec-gray" aria-labelledby="sec-h2">
       <div class="wrap">
-        <div class="sec-head">
-          <h2 id="sec-h2" class="sec-h2">Altı Stratejik <strong>Sektör</strong></h2>
-          <p class="sec-p">Her sektörün sıcaklık, yük, akışkan ve doğrulama gereksinimine göre elastomer reçetesi ve kalıp kararı veriyoruz.</p>
+        <div class="sec-title-block">
+          <h2 id="sec-h2" class="sc sec-h2">Altı Stratejik Sektör</h2>
+          <p class="sec-sub">Her sektörün sıcaklık, yük, akışkan ve doğrulama gereksinimine göre elastomer reçetesi ve kalıp kararı veriyoruz.</p>
         </div>
-        <div class="sec-grid">
-          <article class="sec-card"><div class="corp-ph media-aerospace" role="img" aria-label="Havacılık uygulaması"></div><div class="sec-card-body"><h3>Havacılık</h3><p>Geniş sıcaklık aralığında kararlı VMQ silikon aksamlar, dar toleranslı diyaframlar ve CMM doğrulamalı ilk parça teslimatı.</p></div></article>
-          <article class="sec-card"><div class="corp-ph media-defense" role="img" aria-label="Savunma Sanayi uygulaması"></div><div class="sec-card-body"><h3>Savunma Sanayi</h3><p>Zorlu iklim, yakıt ve titreşim koşullarına dayanıklı kapak contaları, şok izolatörleri ve gizlilik odaklı kalıp yönetimi.</p></div></article>
-          <article class="sec-card"><div class="corp-ph media-marine" role="img" aria-label="Denizcilik & Tersane uygulaması"></div><div class="sec-card-body"><h3>Denizcilik & Tersane</h3><p>Tuzla ve Yalova tersaneleri için usturmaça, varagele arabası ve deniz suyuna dayanıklı EPDM/neopren sızdırmazlık elemanları.</p></div></article>
-          <article class="sec-card"><div class="corp-ph media-auto" role="img" aria-label="Otomotiv uygulaması"></div><div class="sec-card-body"><h3>Otomotiv</h3><p>Süspansiyon burçları, koruma körükleri ve kumlama-primer kontrollü metal-kauçuk birleşimlerde tekrarlanabilir seri üretim.</p></div></article>
-          <article class="sec-card"><div class="corp-ph media-energy" role="img" aria-label="Enerji & Proses uygulaması"></div><div class="sec-card-body"><h3>Enerji & Proses</h3><p>DN40–DN1200 kelebek vana contaları, sıcak su/buhar ve kimyasal proses hatları için FKM, EPDM ve VMQ çözümler.</p></div></article>
-          <article class="sec-card"><div class="corp-ph media-machinery" role="img" aria-label="İş Makinaları uygulaması"></div><div class="sec-card-body"><h3>İş Makinaları</h3><p>Yüksek basınçlı döküm poliüretan hidrolik keçeler, ağır şasi konik takozları ve toz/çamur korumalı çok boğumlu körükler.</p></div></article>
+        <div class="sectors-6">
+          <article class="s-card"><div class="ph-card media-aerospace" role="img" aria-label="Havacılık uygulaması"></div><div class="s-card-in"><h3>Havacılık</h3><p>Geniş sıcaklık aralığında kararlı VMQ silikon aksamlar, dar toleranslı diyaframlar ve CMM doğrulamalı ilk parça teslimatı.</p></div></article>
+          <article class="s-card"><div class="ph-card media-defense" role="img" aria-label="Savunma Sanayi uygulaması"></div><div class="s-card-in"><h3>Savunma Sanayi</h3><p>Zorlu iklim, yakıt ve titreşim koşullarına dayanıklı kapak contaları, şok izolatörleri ve gizlilik odaklı kalıp yönetimi.</p></div></article>
+          <article class="s-card"><div class="ph-card media-marine" role="img" aria-label="Denizcilik & Tersane uygulaması"></div><div class="s-card-in"><h3>Denizcilik & Tersane</h3><p>Tuzla ve Yalova tersaneleri için usturmaça, varagele arabası ve deniz suyuna dayanıklı EPDM/neopren sızdırmazlık elemanları.</p></div></article>
+          <article class="s-card"><div class="ph-card media-auto" role="img" aria-label="Otomotiv uygulaması"></div><div class="s-card-in"><h3>Otomotiv</h3><p>Süspansiyon burçları, koruma körükleri ve kumlama-primer kontrollü metal-kauçuk birleşimlerde tekrarlanabilir seri üretim.</p></div></article>
+          <article class="s-card"><div class="ph-card media-energy" role="img" aria-label="Enerji & Proses uygulaması"></div><div class="s-card-in"><h3>Enerji & Proses</h3><p>DN40–DN1200 kelebek vana contaları, sıcak su/buhar ve kimyasal proses hatları için FKM, EPDM ve VMQ çözümler.</p></div></article>
+          <article class="s-card"><div class="ph-card media-machinery" role="img" aria-label="İş Makinaları uygulaması"></div><div class="s-card-in"><h3>İş Makinaları</h3><p>Yüksek basınçlı döküm poliüretan hidrolik keçeler, ağır şasi konik takozları ve toz/çamur korumalı çok boğumlu körükler.</p></div></article>
         </div>
       </div>
     </section>
 
     <!-- KAYAN REFERANSLAR (SEKTÖRLERİN HEMEN ALTINDA — 3 SATIR İLERİ GERİ) -->
-    <section id="referanslar" class="marquee-section" aria-labelledby="ref-h2">
-      <div class="wrap marquee-head">
-        <div class="sec-head" style="margin-bottom:0;">
-          <h2 id="ref-h2" class="sec-h2"><strong>Referanslar</strong> ve İş Ortaklıkları</h2>
-          <p class="sec-p">Havacılıktan tersanelere Türkiye’nin önde gelen sanayi kuruluşları için özel elastomer ve kalıp tedarik ortağı.</p>
+    <section id="referanslar" class="ref-marquee" aria-labelledby="ref-h2">
+      <div class="wrap">
+        <div class="sec-title-block" style="margin-bottom:0;">
+          <h2 id="ref-h2" class="sc sec-h2">Referanslarımız</h2>
+          <p class="sec-sub">Gebze, Kocaeli ve Türkiye sanayisinin önde gelen büyük fabrikaları ve savunma ana yüklenicileri.</p>
         </div>
       </div>
       
@@ -167,36 +172,36 @@
 
 
     <!-- MAKALELER VE TEKNİK NOTLAR -->
-    <section id="makaleler" class="sec sec-soft" aria-labelledby="blog-h2">
+    <section id="makaleler" class="sec sec-gray" aria-labelledby="blog-h2">
       <div class="wrap">
-        <div class="sec-head">
-          <h2 id="blog-h2" class="sec-h2">Makaleler ve <strong>Teknik Notlar</strong></h2>
-          <p class="sec-p">Malzeme seçimi, tersine mühendislik, kalıp toleransı ve ölçüm doğrulaması üzerine sahadan teknik paylaşımlar.</p>
+        <div class="sec-title-block">
+          <h2 id="blog-h2" class="sc sec-h2">Makaleler ve Teknik Notlar</h2>
+          <p class="sec-sub">Malzeme seçimi, tersine mühendislik, kalıp toleransı ve ölçüm doğrulaması üzerine sahadan teknik paylaşımlar.</p>
         </div>
-        <div class="blog-grid">
-          <article class="blog-card"><div><span class="mono" style="font-size:0.74rem;color:var(--red-dark);font-weight:700;">MALZEME SEÇİMİ · TEKNİK NOT 01</span><h3>Elastomer seçiminde çalışma koşulu nasıl okunur?</h3><p>Sıcaklık çevrimi, akışkan teması, basınç ve dinamik yük verilerini birlikte değerlendirerek EPDM, NBR, FKM, VMQ ve PU arasında doğru polimeri seçme rehberi.</p></div><a href="#iletisim">Teknik bilgi isteyin →</a></article>
-          <article class="blog-card"><div><span class="mono" style="font-size:0.74rem;color:var(--red-dark);font-weight:700;">METROLJİ &amp; CAD · TEKNİK NOT 02</span><h3>Tersine mühendislikte CMM ile ölçülebilirlik</h3><p>Teknik resmi bulunmayan veya aşınmış bir numuneden Mitutoyo CMM taramasıyla 3D CAD geometrisine ve ilk parça onayına giden doğrulama adımları.</p></div><a href="#iletisim">Teknik bilgi isteyin →</a></article>
-          <article class="blog-card"><div><span class="mono" style="font-size:0.74rem;color:var(--red-dark);font-weight:700;">KALIP &amp; PROSES · TEKNİK NOT 03</span><h3>Kalıp tasarımı ve seri üretim arasında tolerans yönetimi</h3><p>Elastomer çekme payı hesabı, ayrım hattı konumu, çapak kontrolü ve hidrolik pres parametrelerinin tekrarlanabilir parça kalitesine etkisi.</p></div><a href="#iletisim">Teknik bilgi isteyin →</a></article>
+        <div class="blog-3">
+          <article class="bl-card"><div><span class="mono" style="font-size:0.74rem;color:var(--crimson);font-weight:700;">MALZEME SEÇİMİ · TEKNİK NOT 01</span><h3>Elastomer seçiminde çalışma koşulu nasıl okunur?</h3><p>Sıcaklık çevrimi, akışkan teması, basınç ve dinamik yük verilerini birlikte değerlendirerek EPDM, NBR, FKM, VMQ ve PU arasında doğru polimeri seçme rehberi.</p></div><a href="#iletisim">Teknik bilgi isteyin »</a></article>
+          <article class="bl-card"><div><span class="mono" style="font-size:0.74rem;color:var(--crimson);font-weight:700;">METROLJİ &amp; CAD · TEKNİK NOT 02</span><h3>Tersine mühendislikte CMM ile ölçülebilirlik</h3><p>Teknik resmi bulunmayan veya aşınmış bir numuneden Mitutoyo CMM taramasıyla 3D CAD geometrisine ve ilk parça onayına giden doğrulama adımları.</p></div><a href="#iletisim">Teknik bilgi isteyin »</a></article>
+          <article class="bl-card"><div><span class="mono" style="font-size:0.74rem;color:var(--crimson);font-weight:700;">KALIP &amp; PROSES · TEKNİK NOT 03</span><h3>Kalıp tasarımı ve seri üretim arasında tolerans yönetimi</h3><p>Elastomer çekme payı hesabı, ayrım hattı konumu, çapak kontrolü ve hidrolik pres parametrelerinin tekrarlanabilir parça kalitesine etkisi.</p></div><a href="#iletisim">Teknik bilgi isteyin »</a></article>
         </div>
       </div>
     </section>
 
     <!-- PROJENİZİ HAYATA GEÇİRELİM VE FOOTER -->
     <div class="closing-screen">
-      <section id="iletisim" class="cta-red-band" aria-labelledby="cta-h2">
+      <section id="iletisim" class="cta-bar" aria-labelledby="cta-h2">
         <div class="wrap">
-          <div class="cta-flex">
+          <div class="cta-in">
             <div>
-              <span class="mono" style="display:block;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;opacity:0.85;margin-bottom:10px;">PROJENİZİ HAYATA GEÇİRELİM</span>
-              <h2 id="cta-h2">Projenizi Hayata Geçirelim.</h2>
-              <p>Teknik resminizi (PDF, STEP, DXF) veya fiziksel numunenizi çalışma koşullarıyla paylaşın; mühendislik ekibimiz ön değerlendirme ve teklif çalışmasını başlatsın.</p>
-              <div class="cta-contact-strip mono">
+              <span class="mono" style="display:block;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:#FFD3DA;margin-bottom:8px;">PROJENİZİ HAYATA GEÇİRELİM</span>
+              <h2 id="cta-h2" class="sc">Projenizi Hayata Geçirelim</h2>
+              <p style="margin:8px 0 0;color:#F6DDE1;">Teknik resminizi (PDF, STEP, DXF) veya fiziksel numunenizi çalışma koşullarıyla paylaşın; mühendislik ekibimiz ön değerlendirme ve teklif çalışmasını başlatsın.</p>
+              <div class="cta-contact-strip mono" style="color:#FFFFFF;">
                 <a href="tel:+905411482841">+90 541 148 28 41</a>
                 <a href="tel:+902622630278">+90 262 263 02 78</a>
                 <a href="mailto:info@mnskaucuk.com">info@mnskaucuk.com</a>
               </div>
             </div>
-            <a href="mailto:info@mnskaucuk.com?subject=Teklif%20Talebi" class="btn-white">Projeniz İçin Teklif Alın</a>
+            <a href="mailto:info@mnskaucuk.com?subject=Teklif%20Talebi" class="btn-dark-pill">Projeniz İçin Teklif Alın</a>
           </div>
         </div>
       </section>
