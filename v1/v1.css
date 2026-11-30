@@ -1102,3 +1102,57 @@
     @media (prefers-reduced-motion: reduce) { .top-ribbon { transition: none; } }
     /* Şerit yüksekliği kadar hero içeriğini aşağı al (kısa ekranlarda menüye yapışmasın) */
     @media (min-width: 1081px) { .hero { padding-top: 34px; } }
+
+
+    /* RENK PALETİ SEÇİCİ — sağ altta sabit buton */
+    .pal-fab { position: fixed; right: 24px; bottom: 24px; z-index: 1400; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+    .pal-btn {
+      width: 56px; height: 56px; border-radius: 50%; border: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--gold-metal); color: var(--dark-deep);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+      transition: transform .2s ease, filter .2s ease;
+    }
+    .pal-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .pal-btn svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+    .pal-btn svg circle { fill: currentColor; stroke: none; }
+    .pal-fab.is-open .pal-btn { transform: rotate(-20deg); }
+    .pal-panel {
+      width: 300px; padding: 10px;
+      background: var(--dark-surface); color: var(--white);
+      border: 1px solid var(--steel); border-top: 3px solid var(--gold);
+      border-radius: var(--r-md);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+    }
+    .pal-panel[hidden] { display: none; }
+    .pal-panel__head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      padding: 6px 8px 10px;
+      font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .pal-panel__head small { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.1em; color: var(--fog); }
+    .pal-list { display: grid; gap: 2px; }
+    .pal-opt {
+      width: 100%; border: 0; background: transparent; color: var(--mist);
+      display: grid; grid-template-columns: auto minmax(0, 1fr) 16px; align-items: center; gap: 12px;
+      padding: 9px 8px; border-radius: var(--r-sm); text-align: left;
+      font-size: 0.86rem; font-weight: 500; line-height: 1.3;
+      transition: background .15s ease, color .15s ease;
+    }
+    .pal-opt:hover { background: rgba(255, 255, 255, 0.06); color: var(--white); }
+    .pal-opt.is-active { background: rgba(var(--gold-rgb), 0.14); color: var(--white); }
+    .pal-opt__dots { display: inline-flex; }
+    .pal-opt__dots i {
+      width: 16px; height: 16px; border-radius: 50%; display: block;
+      border: 1.5px solid var(--dark-surface); margin-left: -5px;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28);
+    }
+    .pal-opt__dots i:first-child { margin-left: 0; }
+    .pal-opt__name em { font-style: normal; font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.08em; color: var(--gold); margin-left: 4px; text-transform: uppercase; }
+    .pal-opt__check { width: 16px; height: 16px; fill: none; stroke: var(--gold); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+    .pal-opt.is-active .pal-opt__check { opacity: 1; }
+    @media (max-width: 520px) {
+      .pal-fab { right: 16px; bottom: 16px; }
+      .pal-btn { width: 50px; height: 50px; }
+      .pal-panel { width: min(300px, calc(100vw - 32px)); }
+    }
