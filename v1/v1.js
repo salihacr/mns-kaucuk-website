@@ -756,8 +756,8 @@
     const m = ph && getComputedStyle(ph).backgroundImage.match(/url\(["']?(.*?)["']?\)/);
     return m ? m[1].replace(/-960\.webp$/, '-1920.webp') : '';
   };
-  const show = (i) => {
-    idx = (i + cards.length) % cards.length;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fill = () => {
     const card = cards[idx];
     $('smImg').src = imgOf(card);
     $('smImg').alt = card.querySelector('.corp-ph')?.getAttribute('aria-label') || '';
@@ -766,14 +766,34 @@
     $('smCount').textContent = `${String(idx + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
     $('smCta').textContent = document.getElementById('navCta')?.textContent || 'Teklif Alın';
   };
+  let swapT = 0;
+  const show = (i, animate) => {
+    idx = (i + cards.length) % cards.length;
+    if (!animate || reduceMotion) { fill(); return; }
+    // sektörler arası geçiş: içerik yumuşakça kaybolup yenisi belirir
+    bg.classList.add('is-swapping');
+    clearTimeout(swapT);
+    swapT = setTimeout(() => {
+      fill();
+      const img = $('smImg');
+      const done = () => bg.classList.remove('is-swapping');
+      if (img.complete) requestAnimationFrame(done); else { img.onload = done; img.onerror = done; setTimeout(done, 600); }
+    }, 220);
+  };
+  let closeT = 0;
   const open = (i, card) => {
-    lastCard = card; show(i); bg.hidden = false;
+    clearTimeout(closeT);
+    lastCard = card; show(i, false); bg.hidden = false;
     document.body.style.overflow = 'hidden';
-    $('smClose').focus();
+    void bg.offsetWidth; // geçişin başlaması için yeniden çizim
+    bg.classList.add('is-open');
+    $('smClose').focus({ preventScroll: true });
   };
   const close = () => {
-    bg.hidden = true; document.body.style.overflow = '';
+    bg.classList.remove('is-open');
+    document.body.style.overflow = '';
     if (lastCard) lastCard.focus({ preventScroll: true });
+    closeT = setTimeout(() => { bg.hidden = true; }, reduceMotion ? 0 : 380);
   };
   cards.forEach((card, i) => {
     card.setAttribute('tabindex', '0');
@@ -783,15 +803,15 @@
     card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i, card); } });
   });
   $('smClose').addEventListener('click', close);
-  $('smPrev').addEventListener('click', () => show(idx - 1));
-  $('smNext').addEventListener('click', () => show(idx + 1));
+  $('smPrev').addEventListener('click', () => show(idx - 1, true));
+  $('smNext').addEventListener('click', () => show(idx + 1, true));
   $('smCta').addEventListener('click', close);
   bg.addEventListener('click', (e) => { if (e.target === bg) close(); });
   document.addEventListener('keydown', (e) => {
-    if (bg.hidden) return;
+    if (bg.hidden || !bg.classList.contains('is-open')) return;
     if (e.key === 'Escape') close();
-    else if (e.key === 'ArrowLeft') show(idx - 1);
-    else if (e.key === 'ArrowRight') show(idx + 1);
+    else if (e.key === 'ArrowLeft') show(idx - 1, true);
+    else if (e.key === 'ArrowRight') show(idx + 1, true);
   });
 })();
 

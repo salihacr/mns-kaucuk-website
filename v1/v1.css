@@ -1667,3 +1667,23 @@
       .nav-bar.open .social-links--menu .social-link svg { width: 20px; height: 20px; }
     }
     .mns-footer a.social-link { color: var(--gold); }
+
+    /* Sektör penceresi: yumuşak açılış / kapanış ve sektörler arası geçiş */
+    .sm-bg { opacity: 0; transition: opacity 0.38s ease; }
+    .sm-bg.is-open { opacity: 1; }
+    .sm-box {
+      opacity: 0; transform: translateY(28px) scale(0.965);
+      transition: transform 0.5s cubic-bezier(.16, 1, .3, 1), opacity 0.38s ease;
+    }
+    .sm-bg.is-open .sm-box { opacity: 1; transform: none; }
+    .sm-media img { transform: scale(1.06); transition: transform 1.1s cubic-bezier(.16, 1, .3, 1), opacity 0.22s ease; }
+    .sm-bg.is-open .sm-media img { transform: scale(1); }
+    .sm-title, .sm-body p { transition: opacity 0.22s ease, transform 0.35s cubic-bezier(.16, 1, .3, 1); }
+    .sm-title { transition-delay: 0.08s; }
+    .sm-bg:not(.is-open) .sm-title { opacity: 0; transform: translateY(10px); }
+    .sm-bg.is-swapping .sm-media img { opacity: 0.3; }
+    .sm-bg.is-swapping .sm-title, .sm-bg.is-swapping .sm-body p { opacity: 0; }
+    .sm-bg.is-swapping .sm-title { transform: translateY(8px); transition-delay: 0s; }
+    @media (prefers-reduced-motion: reduce) {
+      .sm-bg, .sm-box, .sm-media img, .sm-title, .sm-body p { transition: none !important; transform: none !important; }
+    }
