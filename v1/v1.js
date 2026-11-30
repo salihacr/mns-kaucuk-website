@@ -666,14 +666,14 @@
   window.addEventListener('scroll', updateHeader, { passive: true });
   window.addEventListener('resize', updateHeader);
   updateHeader();
-  menuBtn.addEventListener('click', () => {
-    const open = navBar.classList.toggle('open');
+  const setNav = (open) => {
+    navBar.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => {
-    navBar.classList.remove('open');
-    menuBtn.setAttribute('aria-expanded', 'false');
-  }));
+    document.body.classList.toggle('nav-open', open);
+  };
+  menuBtn.addEventListener('click', () => setNav(!navBar.classList.contains('open')));
+  document.querySelectorAll('#navLinks a, #navCta').forEach(a => a.addEventListener('click', () => setNav(false)));
+  window.addEventListener('resize', () => { if (window.innerWidth > 820 && navBar.classList.contains('open')) setNav(false); });
   document.addEventListener('keydown', e => {
     if (prodModal && !prodModal.hidden) {
       if (e.key === 'ArrowLeft') { e.preventDefault(); renderProdModal(pmIdx - 1); return; }
@@ -686,8 +686,7 @@
         langBtn?.focus();
       }
       if (navBar.classList.contains('open')) {
-        navBar.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
+        setNav(false);
         menuBtn.focus();
       }
     }
@@ -794,4 +793,35 @@
     else if (e.key === 'ArrowLeft') show(idx - 1);
     else if (e.key === 'ArrowRight') show(idx + 1);
   });
+})();
+
+;
+// Mobil: hero aksiyonları + alt iletişim çubuğu (metinler dil ile senkron, çubuk hero'dan sonra görünür)
+(() => {
+  const TXT = {
+    tr: { quote: 'Teklif Alın', call: 'Hemen Ara', barCall: 'Ara', barMail: 'E-posta', barQuote: 'Teklif Al' },
+    en: { quote: 'Get a Quote', call: 'Call Now', barCall: 'Call', barMail: 'Email', barQuote: 'Get a Quote' },
+    de: { quote: 'Angebot anfordern', call: 'Jetzt anrufen', barCall: 'Anrufen', barMail: 'E-Mail', barQuote: 'Angebot' }
+  };
+  const root = document.documentElement;
+  const paint = () => {
+    const t = TXT[root.lang] || TXT.tr;
+    document.querySelectorAll('[data-mx]').forEach((el) => { if (t[el.dataset.mx]) el.textContent = t[el.dataset.mx]; });
+  };
+  new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  paint();
+
+  const bar = document.querySelector('.m-bar');
+  const hero = document.querySelector('.hero');
+  const contact = document.getElementById('iletisim');
+  if (!bar || !hero || !('IntersectionObserver' in window)) return;
+  let heroVisible = true, contactVisible = false;
+  const update = () => {
+    const on = !heroVisible && !contactVisible && !document.body.classList.contains('nav-open');
+    bar.classList.toggle('is-visible', on);
+    document.body.classList.toggle('mbar-on', on);
+  };
+  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; update(); }, { threshold: 0.15 }).observe(hero);
+  if (contact) new IntersectionObserver(([e]) => { contactVisible = e.isIntersecting; update(); }, { threshold: 0.2 }).observe(contact);
+  new MutationObserver(update).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 })();
