@@ -104,8 +104,8 @@
       width: 38px; height: 54px; flex-shrink: 0;
       display: block;
       background: var(--gold-metal);
-      -webkit-mask: url('../logos/mns-amblem-beyaz.svg') center / contain no-repeat;
-      mask: url('../logos/mns-amblem-beyaz.svg') center / contain no-repeat;
+      -webkit-mask: url('../assets/logos/mns/mns-emblem-white.svg') center / contain no-repeat;
+      mask: url('../assets/logos/mns/mns-emblem-white.svg') center / contain no-repeat;
     }
     .brand-text {
       display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center;
@@ -570,22 +570,18 @@
       display: flex; align-items: flex-end;
       font-size: 0.75rem; color: var(--ink-body);
     }
-    .media-products { background: url('../assets/opt/elastomer-960.webp') center / cover; }
-    .media-team { background: url('../assets/opt/lab-1920.webp') center / cover; }
-    .media-aerospace { background: url('../assets/opt/s-aerospace-960.webp') center / cover; }
-    .media-rail { background: url('../assets/opt/s-machinery-960.webp') center / cover; }
-    .media-auto { background: url('../assets/opt/s-automotive-960.webp') center / cover; }
-    .media-energy { background: url('../assets/opt/s-energy-960.webp') center / cover; }
-    .media-oring { background: url('../assets/white-background/p2-oring-white.webp') center / cover; }
-    .media-rubber-metal { background: url('../assets/white-background/p2-rubber-metal-white.webp') center / cover; }
-    .media-vibration { background: url('../assets/white-background/p2-vibration-white.webp') center / cover; }
-    .media-bellows { background: url('../assets/white-background/p2-bellows-white.webp') center / cover; }
-    .media-extrusion { background: url('../assets/white-background/p2-extrusion-white.webp') center / cover; }
-    .media-oil-seal { background: url('../assets/white-background/p2-oil-seal-white.webp') center / cover; }
-    .media-cable { background: url('../assets/white-background/p2-rubber-metal-white-2.webp') center / cover; }
-    .media-defense { background: url('../assets/opt/s-defense-960.webp') center / cover; }
-    .media-machinery { background: url('../assets/opt/s-machinery-960.webp') center / cover; }
-    .media-steel { background: url('../assets/opt/factory-960.webp') center / cover; }
+    .media-aerospace { background: url('../assets/sectors/aerospace-960.webp') center / cover; }
+    .media-auto { background: url('../assets/sectors/automotive-960.webp') center / cover; }
+    .media-energy { background: url('../assets/sectors/energy-960.webp') center / cover; }
+    .media-oring { background: url('../assets/products/white-background/oring.webp') center / cover; }
+    .media-rubber-metal { background: url('../assets/products/white-background/rubber-metal.webp') center / cover; }
+    .media-vibration { background: url('../assets/products/white-background/vibration.webp') center / cover; }
+    .media-bellows { background: url('../assets/products/white-background/bellows.webp') center / cover; }
+    .media-extrusion { background: url('../assets/products/white-background/extrusion.webp') center / cover; }
+    .media-oil-seal { background: url('../assets/products/white-background/oil-seal.webp') center / cover; }
+    .media-cable { background: url('../assets/products/white-background/rubber-metal-2.webp') center / cover; }
+    .media-defense { background: url('../assets/sectors/defense-960.webp') center / cover; }
+    .media-machinery { background: url('../assets/sectors/heavy-industry-960.webp') center / cover; }
     .corp-ph[class*="media-"] { color: transparent; }
     .cap-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .cap-body h3 { margin: 0; font-size: 1.2rem; line-height: 1.22; color: var(--ink); }
@@ -1034,8 +1030,7 @@
     .menu-toggle[aria-expanded="true"] .burger-lines span:nth-child(2) { opacity: 0; transform: scaleX(0); }
     .menu-toggle[aria-expanded="true"] .burger-lines span:nth-child(3) { top: 6px; transform: rotate(-45deg); }
 
-    .media-marine { background-image: url("../assets/opt/s2-marine-interior-960.webp") !important; background-size: cover; background-position: center; }
-    .media-industrial { background-image: url("../assets/opt/hero-atolye-gri-960.webp") !important; background-size: cover; background-position: center; }
+    .media-marine { background-image: url("../assets/sectors/marine-960.webp") !important; background-size: cover; background-position: center; }
 
     .sec-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .cap-meta { display: block; margin-top: 10px; font-size: 0.74rem; color: var(--gold-text); font-weight: 600; }

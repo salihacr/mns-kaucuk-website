@@ -520,13 +520,13 @@
 
   // Swiss-Industrial Product Gallery Lightbox
   const PROD_MEDIA = [
-    { img: '../assets/white-background/p2-oring-white.webp', mat: 'EPDM · NBR · FKM' },
-    { img: '../assets/white-background/p2-vibration-white.webp', mat: 'NR · CR · SBR' },
-    { img: '../assets/white-background/p2-bellows-white.webp', mat: 'VMQ · FKM' },
-    { img: '../assets/white-background/p2-rubber-metal-white.webp', mat: 'NBR · PU · NR' },
-    { img: '../assets/white-background/p2-oil-seal-white.webp', mat: 'PU · FKM · NBR' },
-    { img: '../assets/white-background/p2-extrusion-white.webp', mat: 'EPDM · CR · VMQ' },
-    { img: '../assets/white-background/p2-rubber-metal-white-2.webp', mat: 'Çelik / Al · Elastomer' }
+    { img: '../assets/products/white-background/oring.webp', mat: 'EPDM · NBR · FKM' },
+    { img: '../assets/products/white-background/vibration.webp', mat: 'NR · CR · SBR' },
+    { img: '../assets/products/white-background/bellows.webp', mat: 'VMQ · FKM' },
+    { img: '../assets/products/white-background/rubber-metal.webp', mat: 'NBR · PU · NR' },
+    { img: '../assets/products/white-background/oil-seal.webp', mat: 'PU · FKM · NBR' },
+    { img: '../assets/products/white-background/extrusion.webp', mat: 'EPDM · CR · VMQ' },
+    { img: '../assets/products/white-background/rubber-metal-2.webp', mat: 'Çelik / Al · Elastomer' }
   ];
   const PM_UI = {
     tr: { k: 'ÜRÜN PORTFÖYÜ', matLbl: 'ELASTOMER GRUBU', procLbl: 'ÜRETİM KAPSAMI', proc: 'Numune / CAD · CNC Kalıp · CMM Onayı' },
