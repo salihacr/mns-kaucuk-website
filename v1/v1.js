@@ -825,3 +825,73 @@
   if (contact) new IntersectionObserver(([e]) => { contactVisible = e.isIntersecting; update(); }, { threshold: 0.2 }).observe(contact);
   new MutationObserver(update).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 })();
+
+;
+// Mobil: yatay vitrinlere nokta göstergesi + çalışma sürecine ileri/geri butonları
+(() => {
+  const mq = window.matchMedia('(max-width: 820px)');
+
+  // --- Vitrin göstergesi ---
+  const setupDots = (track, theme) => {
+    if (!track) return;
+    const items = Array.from(track.children);
+    if (items.length < 2) return;
+    const dots = document.createElement('div');
+    dots.className = 'car-dots' + (theme ? ` car-dots--${theme}` : '');
+    dots.setAttribute('aria-hidden', 'true');
+    items.forEach((item) => {
+      const d = document.createElement('button');
+      d.type = 'button'; d.tabIndex = -1;
+      d.addEventListener('click', () => {
+        track.scrollTo({ left: track.scrollLeft + item.getBoundingClientRect().left - track.getBoundingClientRect().left - 20, behavior: 'smooth' });
+      });
+      dots.appendChild(d);
+    });
+    track.after(dots);
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const start = track.getBoundingClientRect().left + 20;
+      let best = 0, bestDist = Infinity;
+      items.forEach((it, i) => {
+        const dist = Math.abs(it.getBoundingClientRect().left - start);
+        if (dist < bestDist) { bestDist = dist; best = i; }
+      });
+      // sona gelindiyse son noktayı seç
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) best = items.length - 1;
+      dots.querySelectorAll('button').forEach((b, i) => b.classList.toggle('is-active', i === best));
+    };
+    track.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  };
+  setupDots(document.querySelector('#urunler .cap-grid'));
+  setupDots(document.querySelector('#sektorler .sec-grid'), 'dark');
+
+  // --- Çalışma süreci ileri/geri ---
+  const tabs = Array.from(document.querySelectorAll('.p-tab'));
+  const card = document.getElementById('pCard');
+  if (!tabs.length || !card) return;
+  const nav = document.createElement('div');
+  nav.className = 'proc-nav';
+  nav.innerHTML = `
+    <button type="button" class="proc-nav__btn" data-dir="-1" aria-label="Önceki adım"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <span class="proc-nav__count mono" aria-live="polite"></span>
+    <button type="button" class="proc-nav__btn proc-nav__btn--next" data-dir="1" aria-label="Sonraki adım"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
+  card.after(nav);
+  const cur = () => Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
+  const paint = () => {
+    const i = cur();
+    nav.querySelector('.proc-nav__count').textContent = `${String(i + 1).padStart(2, '0')} / ${String(tabs.length).padStart(2, '0')}`;
+    nav.querySelector('[data-dir="-1"]').disabled = i === 0;
+    nav.querySelector('[data-dir="1"]').disabled = i === tabs.length - 1;
+  };
+  nav.addEventListener('click', (e) => {
+    const b = e.target.closest('.proc-nav__btn');
+    if (!b || b.disabled) return;
+    const n = cur() + Number(b.dataset.dir);
+    if (tabs[n]) tabs[n].click();
+  });
+  new MutationObserver(paint).observe(tabs[0].parentElement, { attributes: true, subtree: true, attributeFilter: ['aria-selected'] });
+  paint();
+})();
