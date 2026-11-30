@@ -233,7 +233,7 @@
     }
     .bg {
       position: absolute; inset: 0; opacity: 0;
-      transition: opacity 0.65s cubic-bezier(.2, .7, .2, 1);
+      transition: opacity 1.8s cubic-bezier(.4, 0, .2, 1);
     }
     .bg.is-on { opacity: 1; }
     .bg.is-top { opacity: 1; z-index: 2; }
@@ -1281,4 +1281,26 @@
     @media (max-width: 900px) {
       .cta-flex { grid-template-columns: 1fr; gap: 28px; }
       .cta-main .btn-gold-lg { width: 100%; }
+    }
+
+    /* Kullanıcı petekten seçince de yumuşak geçiş (otomatikten biraz daha çabuk) */
+    .hero__bg.is-fast .bg { transition-duration: 1.2s; }
+
+    /* İLETİŞİM — arka planda soluk teknik resim (dişliler, burç kesiti, ölçüler); palet rengine uyar */
+    .cta-band { position: relative; overflow: hidden; isolation: isolate; }
+    .cta-band > .wrap { position: relative; z-index: 1; }
+    .cta-band::after {
+      content: ""; position: absolute; z-index: 0; pointer-events: none;
+      top: 50%; right: -3%;
+      height: 112%; max-width: 72vw; aspect-ratio: 1000 / 640;
+      transform: translateY(-50%);
+      background: var(--gold);
+      opacity: 0.16;
+      -webkit-mask: url('../assets/illustrations/cta-blueprint.svg') center / contain no-repeat, linear-gradient(90deg, transparent 0%, #000 42%);
+      -webkit-mask-composite: source-in;
+      mask: url('../assets/illustrations/cta-blueprint.svg') center / contain no-repeat, linear-gradient(90deg, transparent 0%, #000 42%);
+      mask-composite: intersect;
+    }
+    @media (max-width: 900px) {
+      .cta-band::after { width: 150vw; right: -45vw; top: auto; bottom: -6%; transform: none; opacity: 0.1; }
     }

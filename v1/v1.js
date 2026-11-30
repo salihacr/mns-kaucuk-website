@@ -464,6 +464,48 @@
     });
   });
 
+  // Hero otomatik geçiş: sektör görselleri sırayla, yavaş ve yumuşak geçişle; ilgili petek hücresi seçili olur
+  (() => {
+    const heroEl = document.querySelector('.hero');
+    const bgWrap = document.querySelector('.hero__bg');
+    const comb = document.querySelector('.comb');
+    if (!heroEl || !combCells.length || !heroBgs.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const INTERVAL = 7000;      // her sektör ekranda ~7 sn
+    const FIRST_DELAY = 4500;   // açılışta önce genel atölye görseli
+    const RESUME_AFTER = 15000; // kullanıcı seçim yaparsa 15 sn bekle
+    let i = -1, timer = null, hovering = false, inView = true, pausedUntil = 0;
+    const next = () => {
+      i = (i + 1) % combCells.length;
+      selectCombCell(combCells[i].dataset.s, false);
+    };
+    const canRun = () => !hovering && inView && !document.hidden && Date.now() >= pausedUntil;
+    const schedule = (delay) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { if (canRun()) { next(); schedule(INTERVAL); } else schedule(1000); }, delay);
+    };
+    const userPicked = (cell) => {
+      i = combCells.indexOf(cell);
+      pausedUntil = Date.now() + RESUME_AFTER;
+      bgWrap?.classList.add('is-fast');
+      setTimeout(() => bgWrap?.classList.remove('is-fast'), 1300);
+      schedule(RESUME_AFTER);
+    };
+    combCells.forEach((c) => {
+      c.addEventListener('click', () => userPicked(c));
+      c.addEventListener('keydown', (ev) => ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(ev.key) && setTimeout(() => {
+        const sel = combCells.find((x) => x.getAttribute('aria-selected') === 'true');
+        if (sel) userPicked(sel);
+      }, 0));
+    });
+    comb?.addEventListener('mouseenter', () => { hovering = true; });
+    comb?.addEventListener('mouseleave', () => { hovering = false; });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => { inView = entries[0].isIntersecting; }, { threshold: 0.25 }).observe(heroEl);
+    }
+    schedule(FIRST_DELAY);
+  })();
+
   // Professional Language Dropdown
   const langDd = document.getElementById('langDd');
   const langBtn = document.getElementById('langBtn');
