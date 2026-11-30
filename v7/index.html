@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MNS Kauçuk — v7 Kurumsal Sanayi (V6 Renk Paleti)</title>
+  <link rel="icon" type="image/png" href="../assets/logo/mns-emblem-light.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <link rel="stylesheet" href="v7.css">
+</head>
+<body>
+  <a class="skip-link" href="#icerik">Ana içeriğe atla</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="nav-bar" id="navBar">
+        <a href="#ust" class="brand" aria-label="MNS Kauçuk — Havacılık, Savunma Sanayii, Gemi Parçaları">
+          <img class="brand-logo brand-logo--dark" src="../assets/logo/mns-logo-dark.png" alt="MNS Kauçuk" width="210" height="50" />
+          <img class="brand-logo brand-logo--light" src="../assets/logo/mns-logo-light.png" alt="MNS Kauçuk" width="210" height="50" />
+        </a>
+        <button type="button" class="menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Menüyü aç veya kapat"><span class="burger-lines" aria-hidden="true"><span></span><span></span><span></span></span></button>
+        <nav aria-label="Ana menü">
+          <ul class="nav-links" id="navLinks">
+            <li><a href="#urunler">Ürün Portföyü</a></li>
+            <li><a href="#surec">Çalışma Süreci</a></li>
+            <li><a href="#sektorler">Sektörler</a></li>
+            <li><a href="#referanslar">Referanslar</a></li>
+            <li><a href="#makaleler">Makaleler</a></li>
+          </ul>
+        </nav>
+        <div class="nav-right">
+          <div class="lang-dd" id="langDd">
+            <button type="button" class="lang-trigger" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Dil seçimi">
+              <svg class="lang-globe" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span class="mono lang-code" id="langCode">TR</span>
+              <svg class="lang-chev" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+            </button>
+            <div class="lang-menu" id="langMenu" role="menu" aria-label="Dil seçenekleri">
+              <button type="button" class="lang-opt is-active" role="menuitemradio" aria-checked="true" data-lang="tr">
+                <span class="lang-opt__name">Türkçe</span>
+                <span class="mono lang-opt__code">TR</span>
+              </button>
+              <button type="button" class="lang-opt" role="menuitemradio" aria-checked="false" data-lang="en">
+                <span class="lang-opt__name">English</span>
+                <span class="mono lang-opt__code">EN</span>
+              </button>
+              <button type="button" class="lang-opt" role="menuitemradio" aria-checked="false" data-lang="de">
+                <span class="lang-opt__name">Deutsch</span>
+                <span class="mono lang-opt__code">DE</span>
+              </button>
+            </div>
+          </div>
+          <a href="#iletisim" class="btn-red" id="navCta">Teklif Alın</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <!-- HERO -->
+    <section id="ust" class="hero" aria-labelledby="hero-h1">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="mono hero-eyebrow">KAUÇUK · POLİÜRETAN · KALIP · TALAŞLI İMALAT</div>
+            <h1 id="hero-h1">Kalıptan Seri Üretime. <strong>Özel Elastomerde Çözüm Ortağınız.</strong></h1>
+            <p class="hero-lead">
+              Numune veya teknik resminizden başlayarak; kendi CNC kalıphanemiz, hidrolik pres parkurumuz ve Mitutoyo CMM ölçüm altyapımızla havacılık, savunma, denizcilik ve ağır sanayi için standart dışı kauçuk ve poliüretan parçaları tek çatı altında, ölçülebilir bir üretim disipliniyle üretiyoruz.
+            </p>
+            <div class="hero-links">
+              <a href="#iletisim" class="btn-red">Projeniz İçin Teklif Alın</a>
+              <a href="#surec" class="hero-text-cta">Çalışma Sürecimiz</a>
+            </div>
+            <div class="hero-metrics-wrap">
+              <div class="hero-progress-bar" aria-hidden="true"><div class="hero-progress-fill" id="heroPulse"></div></div>
+              <div class="factory-meta mono">
+                <div><strong>8 Ürün Ailesi</strong>Kalıptan seri üretime</div>
+                <div><strong>6 Stratejik Sektör</strong>Havacılıktan tersaneye</div>
+                <div><strong>Mitutoyo CMM</strong>ISO 9001 · 14001 · 45001</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÜRÜN PORTFÖYÜ -->
+    <section id="urunler" class="sec" aria-labelledby="cap-h2">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="cap-h2" class="sec-h2">Ürün <strong>Portföyü</strong></h2>
+          <p class="sec-p">Sekiz ana ürün ailesinde, bünyemizde işlenen çelik kalıplar ve sekiz elastomer malzeme grubuyla numuneden seri üretime özel imalat.</p>
+        </div>
+        <div class="cap-grid">
+          <article class="cap-card"><div class="corp-ph media-oring" role="img" aria-label="Kelebek Vana Contası"></div><div class="cap-body"><h3>Kelebek Vana Contası</h3><p>DN40–DN1200 arası proses ve denizcilik vanaları için yüksek sıkıştırma geri kazanımlı EPDM, NBR ve FKM contalar.</p><span class="mono cap-meta">EPDM · NBR · FKM</span></div></article>
+          <article class="cap-card"><div class="corp-ph media-vibration" role="img" aria-label="Konik Takoz"></div><div class="cap-body"><h3>Konik Takoz</h3><p>İş makinaları, jeneratörler ve gemi motorları için eksenel ve radyal şok emici vulkanize metal-kauçuk takozlar.</p><span class="mono cap-meta">NR · CR · SBR</span></div></article>
+          <article class="cap-card"><div class="corp-ph media-bellows" role="img" aria-label="Kort Bezli & Silikon Diyafram"></div><div class="cap-body"><h3>Kort Bezli &amp; Silikon Diyafram</h3><p>Havacılık, regülatör ve endüstriyel valf sistemleri için Nomex veya polyester kort bez takviyeli diyaframlar.</p><span class="mono cap-meta">VMQ · FKM</span></div></article>
+          <article class="cap-card"><div class="corp-ph media-rubber-metal" role="img" aria-label="Pimli Kaplin & Burç"></div><div class="cap-body"><h3>Pimli Kaplin &amp; Burç</h3><p>Pompa, kompresör ve ağır tahrik gruplarında tork aktarımını koruyan aşınmaya dayanıklı kaplin lastikleri ve burçlar.</p><span class="mono cap-meta">NBR · PU · NR</span></div></article>
+          <article class="cap-card"><div class="corp-ph media-oil-seal" role="img" aria-label="Poliüretan Keçe & O-Ring"></div><div class="cap-body"><h3>Poliüretan Keçe &amp; O-Ring</h3><p>Yüksek basınçlı hidrolik silindirler için yırtılma direnci yüksek döküm poliüretan keçeler ve özel O-ringler.</p><span class="mono cap-meta">PU · FKM · NBR</span></div></article>
+          <article class="cap-card"><div class="corp-ph media-extrusion" role="img" aria-label="Körük & Koruma Elemanları"></div><div class="cap-body"><h3>Körük &amp; Koruma Elemanları</h3><p>Hareketli milleri toz, su ve agresif ortamdan koruyan çok boğumlu elastomer körükler ve mafsal burçları.</p><span class="mono cap-meta">EPDM · CR · VMQ</span></div></article>
+          <article class="cap-card"><div class="corp-ph media-cable" role="img" aria-label="Metal-Kauçuk Yapıştırma"></div><div class="cap-body"><h3>Metal-Kauçuk Yapıştırma</h3><p>Çelik, paslanmaz veya alüminyum insertlerin kumlama ve çift kat primer sonrası elastomerle tek parça vulkanizasyonu.</p><span class="mono cap-meta">Çelik / Al · Elastomer</span></div></article>
+          <article class="cap-card cap-card--accent"><div class="cap-body" style="justify-content:space-between;"><div><h3>Özel Proje &amp; Tersine Mühendislik</h3><p style="margin-top:8px;">Katalogda olmayan parçalar için mevcut numunenizden CMM taramasıyla kalıp tasarımı, ilk parça onayı ve seri imalat.</p><span class="mono cap-meta">8 Malzeme · Numune / CAD</span></div><a href="#iletisim" class="btn-red" style="margin-top:16px;">Projeniz İçin Teklif Alın</a></div></article>
+        </div>
+        <div class="mat-strip">
+          <strong style="font-size:1.05rem;">8 Elastomer Malzeme Grubu</strong>
+          <ul class="mono">
+            <li>EPDM</li><li>NBR</li><li>NR</li><li>SBR</li>
+            <li>Silikon (VMQ)</li><li>Viton (FKM)</li><li>Neopren (CR)</li><li>Poliüretan (PU)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÇALIŞMA SÜRECİ -->
+    <section id="surec" class="sec sec-soft" aria-labelledby="proc-h2">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="proc-h2" class="sec-h2">Çalışma <strong>Süreci</strong></h2>
+          <p class="sec-p">Her özel elastomer projesi, CNC kalıphanemizden Mitutoyo CMM ölçüm laboratuvarımıza kadar altı kontrollü adım ve onay noktasıyla ilerler.</p>
+        </div>
+        <div class="proc-wrap">
+          <div class="proc-tabs" role="tablist" aria-label="6 adımlık çalışma süreci">
+            <button type="button" class="p-tab" role="tab" aria-selected="true" data-i="0"><span class="mono p-no">01</span><span class="p-name">Teknik Resim / Numune İnceleme</span><span class="mono p-gate-mini">Kapsam &amp; termin onayı</span></button>
+            <button type="button" class="p-tab" role="tab" aria-selected="false" data-i="1" tabindex="-1"><span class="mono p-no">02</span><span class="p-name">Tersine Mühendislik</span><span class="mono p-gate-mini">Ölçü &amp; geometri onayı</span></button>
+            <button type="button" class="p-tab" role="tab" aria-selected="false" data-i="2" tabindex="-1"><span class="mono p-no">03</span><span class="p-name">Kalıp Tasarımı</span><span class="mono p-gate-mini">Ayrım hattı onayı</span></button>
+            <button type="button" class="p-tab" role="tab" aria-selected="false" data-i="3" tabindex="-1"><span class="mono p-no">04</span><span class="p-name">CNC Kalıp İmalatı</span><span class="mono p-gate-mini">Kalıp boşluğu kontrolü</span></button>
+            <button type="button" class="p-tab" role="tab" aria-selected="false" data-i="4" tabindex="-1"><span class="mono p-no">05</span><span class="p-name">Malzeme &amp; Pres Üretimi</span><span class="mono p-gate-mini">İlk numune onayı</span></button>
+            <button type="button" class="p-tab" role="tab" aria-selected="false" data-i="5" tabindex="-1"><span class="mono p-no">06</span><span class="p-name">CMM Kontrol &amp; Raporlu Teslim</span><span class="mono p-gate-mini">Son kalite &amp; sevk onayı</span></button>
+          </div>
+          <div class="proc-card" role="tabpanel" id="pCard" tabindex="0">
+            <span class="mono proc-card-no" id="pNo">ADIM 01 / 06</span>
+            <h3 id="pTitle">Teknik Resim / Numune İnceleme</h3>
+            <p id="pDesc">Çalışma sıcaklığı, akışkan teması, tolerans ve üretilebilirlik gereksinimleri mühendislik ekibimizce incelenir; fizibilite ve termin planı oluşturulur.</p>
+            <div class="proc-gates">
+              <div class="g-box"><span class="mono">ADIM ÇIKTISI</span><strong id="pOut">Teknik fizibilite raporu</strong></div>
+              <div class="g-box ok"><span class="mono">ONAY NOKTASI</span><strong id="pGate">Teknik kapsam ve termin onayı</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKTÖRLER -->
+    <section id="sektorler" class="sectors-dark" aria-labelledby="sec-h2">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="sec-h2" class="sec-h2">Altı Stratejik <strong>Sektör</strong></h2>
+          <p class="sec-p">Her sektörün sıcaklık, yük, akışkan ve doğrulama gereksinimine göre elastomer reçetesi ve kalıp kararı veriyoruz.</p>
+        </div>
+        <div class="sec-grid">
+          <article class="sec-card"><div class="corp-ph media-aerospace" role="img" aria-label="Havacılık uygulaması"></div><div class="sec-card-body"><h3>Havacılık</h3><p>Geniş sıcaklık aralığında kararlı VMQ silikon aksamlar, dar toleranslı diyaframlar ve CMM doğrulamalı ilk parça teslimatı.</p></div></article>
+          <article class="sec-card"><div class="corp-ph media-defense" role="img" aria-label="Savunma Sanayi uygulaması"></div><div class="sec-card-body"><h3>Savunma Sanayi</h3><p>Zorlu iklim, yakıt ve titreşim koşullarına dayanıklı kapak contaları, şok izolatörleri ve gizlilik odaklı kalıp yönetimi.</p></div></article>
+          <article class="sec-card"><div class="corp-ph media-marine" role="img" aria-label="Denizcilik ve Gemi İnşa uygulaması"></div><div class="sec-card-body"><h3>Denizcilik &amp; Gemi İnşa</h3><p>Tuzla ve Yalova tersaneleri için usturmaça, varagele arabası ve deniz suyuna dayanıklı EPDM/neopren sızdırmazlık elemanları.</p></div></article>
+          <article class="sec-card"><div class="corp-ph media-auto" role="img" aria-label="Otomotiv uygulaması"></div><div class="sec-card-body"><h3>Otomotiv</h3><p>Süspansiyon burçları, koruma körükleri ve kumlama-primer kontrollü metal-kauçuk birleşimlerde tekrarlanabilir seri üretim.</p></div></article>
+          <article class="sec-card"><div class="corp-ph media-energy" role="img" aria-label="Enerji & Proses uygulaması"></div><div class="sec-card-body"><h3>Enerji &amp; Proses</h3><p>DN40–DN1200 kelebek vana contaları, sıcak su/buhar ve kimyasal proses hatları için FKM, EPDM ve VMQ çözümler.</p></div></article>
+          <article class="sec-card"><div class="corp-ph media-machinery" role="img" aria-label="Ağır Sanayi ve Makina İmalatı uygulaması"></div><div class="sec-card-body"><h3>Ağır Sanayi &amp; Makina İmalatı</h3><p>Yüksek basınçlı döküm poliüretan hidrolik keçeler, ağır şasi konik takozları ve toz/çamur korumalı çok boğumlu körükler.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- KAYAN REFERANSLAR -->
+    <section id="referanslar" class="marquee-section" aria-labelledby="ref-h2">
+      <div class="wrap marquee-head">
+        <div class="sec-head" style="margin-bottom:0;">
+          <h2 id="ref-h2" class="sec-h2"><strong>Referanslar</strong> ve İş Ortaklıkları</h2>
+          <p class="sec-p">Havacılıktan tersanelere Türkiye’nin önde gelen sanayi kuruluşları için özel elastomer ve kalıp tedarik ortağı.</p>
+        </div>
+      </div>
+
+      <div class="co-ref-stack" aria-label="Referans şirketler"><div class="co-ref-row dir-l"><div class="co-ref-track"><div class="co-ref-group"><div class="co-logo-tile"><img src="../assets/references/thyssenkrupp.svg" alt="thyssenkrupp" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/sarkuysan.png" alt="Sarkuysan" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/netlog.png" alt="Netlog Lojistik" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/sedef.png" alt="Sedef Shipyard" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/tersan.svg" alt="Tersan" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/ulker.webp" alt="Ülker" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/taac.svg" alt="TAAC" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/sima.png" alt="Sima Alüminyum" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/mauser.png" alt="Mauser Packaging Solutions" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/toyotetsu.webp" alt="Toyotetsu" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/inci.png" alt="İnci Endüstri" loading="lazy"></div></div><div class="co-ref-group" aria-hidden="true"><div class="co-logo-tile"><img src="../assets/references/thyssenkrupp.svg" alt="thyssenkrupp" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/sarkuysan.png" alt="Sarkuysan" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/netlog.png" alt="Netlog Lojistik" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/sedef.png" alt="Sedef Shipyard" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/tersan.svg" alt="Tersan" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/ulker.webp" alt="Ülker" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/taac.svg" alt="TAAC" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/sima.png" alt="Sima Alüminyum" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/mauser.png" alt="Mauser Packaging Solutions" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/toyotetsu.webp" alt="Toyotetsu" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/inci.png" alt="İnci Endüstri" loading="lazy"></div></div><div class="co-ref-group" aria-hidden="true"><div class="co-logo-tile"><img src="../assets/references/thyssenkrupp.svg" alt="thyssenkrupp" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/sarkuysan.png" alt="Sarkuysan" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/netlog.png" alt="Netlog Lojistik" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/sedef.png" alt="Sedef Shipyard" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/tersan.svg" alt="Tersan" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/ulker.webp" alt="Ülker" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/taac.svg" alt="TAAC" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/sima.png" alt="Sima Alüminyum" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/mauser.png" alt="Mauser Packaging Solutions" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/toyotetsu.webp" alt="Toyotetsu" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/inci.png" alt="İnci Endüstri" loading="lazy"></div></div><div class="co-ref-group" aria-hidden="true"><div class="co-logo-tile"><img src="../assets/references/thyssenkrupp.svg" alt="thyssenkrupp" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/sarkuysan.png" alt="Sarkuysan" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/netlog.png" alt="Netlog Lojistik" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/sedef.png" alt="Sedef Shipyard" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/tersan.svg" alt="Tersan" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/ulker.webp" alt="Ülker" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/taac.svg" alt="TAAC" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/sima.png" alt="Sima Alüminyum" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/mauser.png" alt="Mauser Packaging Solutions" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/toyotetsu.webp" alt="Toyotetsu" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/inci.png" alt="İnci Endüstri" loading="lazy"></div></div></div></div><div class="co-ref-row dir-r"><div class="co-ref-track"><div class="co-ref-group"><div class="co-logo-tile"><img src="../assets/references/trelloborg.png" alt="Trelleborg" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/aygaz.webp" alt="Aygaz" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/sefine.svg" alt="Sefine Shipyard" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/anadolu.png" alt="Anadolu Shipyard" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/eae.png" alt="EAE Elektrik" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/kale.png" alt="Kale Balata" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/altinay.svg" alt="Altınay Savunma" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/saritas.svg" alt="Sarıtaş" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/hascelik.svg" alt="Hasçelik" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/astim.png" alt="Astim" loading="lazy"></div></div><div class="co-ref-group" aria-hidden="true"><div class="co-logo-tile"><img src="../assets/references/trelloborg.png" alt="Trelleborg" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/aygaz.webp" alt="Aygaz" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/sefine.svg" alt="Sefine Shipyard" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/anadolu.png" alt="Anadolu Shipyard" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/eae.png" alt="EAE Elektrik" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/kale.png" alt="Kale Balata" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/altinay.svg" alt="Altınay Savunma" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/saritas.svg" alt="Sarıtaş" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/hascelik.svg" alt="Hasçelik" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/astim.png" alt="Astim" loading="lazy"></div></div><div class="co-ref-group" aria-hidden="true"><div class="co-logo-tile"><img src="../assets/references/trelloborg.png" alt="Trelleborg" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/aygaz.webp" alt="Aygaz" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/sefine.svg" alt="Sefine Shipyard" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/anadolu.png" alt="Anadolu Shipyard" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/eae.png" alt="EAE Elektrik" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/kale.png" alt="Kale Balata" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/altinay.svg" alt="Altınay Savunma" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/saritas.svg" alt="Sarıtaş" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/hascelik.svg" alt="Hasçelik" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/astim.png" alt="Astim" loading="lazy"></div></div><div class="co-ref-group" aria-hidden="true"><div class="co-logo-tile"><img src="../assets/references/trelloborg.png" alt="Trelleborg" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/aygaz.webp" alt="Aygaz" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/sefine.svg" alt="Sefine Shipyard" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/anadolu.png" alt="Anadolu Shipyard" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/eae.png" alt="EAE Elektrik" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/kale.png" alt="Kale Balata" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/altinay.svg" alt="Altınay Savunma" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/saritas.svg" alt="Sarıtaş" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/hascelik.svg" alt="Hasçelik" loading="lazy"></div><div class="co-logo-tile"><img src="../assets/references/astim.png" alt="Astim" loading="lazy"></div></div></div></div></div>
+    </section>
+
+    <!-- MAKALELER VE TEKNİK NOTLAR -->
+    <section id="makaleler" class="sec" aria-labelledby="blog-h2">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="blog-h2" class="sec-h2">Makaleler ve <strong>Teknik Notlar</strong></h2>
+          <p class="sec-p">Malzeme seçimi, tersine mühendislik, kalıp toleransı ve ölçüm doğrulaması üzerine sahadan teknik paylaşımlar.</p>
+        </div>
+        <div class="blog-grid">
+          <article class="blog-card"><div><span class="mono blog-meta">MALZEME SEÇİMİ · TEKNİK NOT 01</span><h3>Elastomer seçiminde çalışma koşulu nasıl okunur?</h3><p>Sıcaklık çevrimi, akışkan teması, basınç ve dinamik yük verilerini birlikte değerlendirerek EPDM, NBR, FKM, VMQ ve PU arasında doğru polimeri seçme rehberi.</p></div><a href="#iletisim">Teknik bilgi isteyin →</a></article>
+          <article class="blog-card"><div><span class="mono blog-meta">METROLJİ &amp; CAD · TEKNİK NOT 02</span><h3>Tersine mühendislikte CMM ile ölçülebilirlik</h3><p>Teknik resmi bulunmayan veya aşınmış bir numuneden Mitutoyo CMM taramasıyla 3D CAD geometrisine ve ilk parça onayına giden doğrulama adımları.</p></div><a href="#iletisim">Teknik bilgi isteyin →</a></article>
+          <article class="blog-card"><div><span class="mono blog-meta">KALIP &amp; PROSES · TEKNİK NOT 03</span><h3>Kalıp tasarımı ve seri üretim arasında tolerans yönetimi</h3><p>Elastomer çekme payı hesabı, ayrım hattı konumu, çapak kontrolü ve hidrolik pres parametrelerinin tekrarlanabilir parça kalitesine etkisi.</p></div><a href="#iletisim">Teknik bilgi isteyin →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJENİZİ HAYATA GEÇİRELİM VE FOOTER -->
+    <div class="closing-screen">
+      <section id="iletisim" class="cta-red-band" aria-labelledby="cta-h2">
+        <div class="wrap">
+          <div class="cta-flex">
+            <div>
+              <span class="mono cta-eyebrow">PROJENİZİ HAYATA GEÇİRELİM</span>
+              <h2 id="cta-h2">Projenizi Hayata Geçirelim.</h2>
+              <p>Teknik resminizi (PDF, STEP, DXF) veya fiziksel numunenizi çalışma koşullarıyla paylaşın; mühendislik ekibimiz ön değerlendirme ve teklif çalışmasını başlatsın.</p>
+              <div class="cta-contact-strip mono">
+                <a href="tel:+905411482841">+90 541 148 28 41</a>
+                <a href="tel:+902622630278">+90 262 263 02 78</a>
+                <a href="mailto:info@mnskaucuk.com">info@mnskaucuk.com</a>
+              </div>
+            </div>
+            <a href="mailto:info@mnskaucuk.com?subject=Teklif%20Talebi" class="btn-white">Projeniz İçin Teklif Alın</a>
+          </div>
+        </div>
+      </section>
+      <footer class="mns-footer">
+        <div class="mns-footer__inner">
+          <div class="mns-footer__grid">
+            <div>
+              <a href="#ust" class="mns-footer__brand-link" aria-label="MNS Kauçuk"><img src="../assets/logo/mns-logo-dark.png" alt="MNS Kauçuk" height="42" /></a>
+              <p class="mns-footer__intro">Kauçuk, poliüretan, CNC kalıp ve talaşlı imalat alanlarında tek çatı altında mühendislik çözümleri.</p>
+            </div>
+            <nav aria-label="Alt menü">
+              <h3>Hızlı bağlantılar</h3>
+              <div class="mns-footer__links">
+                <a href="#urunler">Ürün Portföyü</a>
+                <a href="#surec">Çalışma Süreci</a>
+                <a href="#sektorler">Sektörler</a>
+                <a href="#referanslar">Referanslar</a>
+                <a href="#makaleler">Makaleler</a>
+              </div>
+            </nav>
+            <div>
+              <h3>İletişim</h3>
+              <div class="mns-footer__contact">
+                <address>Merkez: Evliya Çelebi Mh. Cömert Sk. Tuzla Gemi Yan. San. Sit. F-Blok No: 32, Tuzla / İstanbul</address>
+                <address>Tesis: Hasköy Sanayi Sitesi, Gebze / Kocaeli</address>
+                <a href="tel:+905411482841">+90 541 148 28 41</a>
+                <a href="mailto:info@mnskaucuk.com">info@mnskaucuk.com</a>
+              </div>
+            </div>
+          </div>
+          <div class="mns-footer__bottom">
+            <span>© 2026 MNS Kauçuk ve Makina · Tüm hakları saklıdır.</span>
+            <a href="../index.html">Tasarım seçimine dön</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script src="v7.js"></script>
+</body>
+</html>
