@@ -465,16 +465,28 @@
     });
   });
 
-  // 5-second crossfade rotation between the 3 logo color variations
-  const brandLogos = Array.from(document.querySelectorAll('.brand-logo--cycle'));
-  if (brandLogos.length > 1) {
-    let logoIdx = 0;
-    setInterval(() => {
-      brandLogos[logoIdx].classList.remove('is-on');
-      logoIdx = (logoIdx + 1) % brandLogos.length;
-      brandLogos[logoIdx].classList.add('is-on');
-    }, 5000);
-  }
+  // Precision flush-align .brand-sub letter-spacing to exact .brand-title width
+  const fitBrandSubs = () => {
+    document.querySelectorAll('.brand-text').forEach((box) => {
+      const title = box.querySelector('.brand-title');
+      const sub = box.querySelector('.brand-sub');
+      if (!title || !sub) return;
+      sub.style.letterSpacing = '0px';
+      sub.style.marginRight = '0px';
+      const titleW = title.getBoundingClientRect().width - 3.5;
+      const subW = sub.getBoundingClientRect().width;
+      const gaps = Math.max(1, sub.textContent.trim().length - 1);
+      const ls = (titleW - subW) / gaps;
+      if (ls > 0 && ls < 16) {
+        sub.style.letterSpacing = `${ls.toFixed(3)}px`;
+        sub.style.marginRight = `-${ls.toFixed(3)}px`;
+      }
+    });
+  };
+  fitBrandSubs();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBrandSubs);
+  window.addEventListener('load', fitBrandSubs);
+  window.addEventListener('resize', fitBrandSubs);
 
   // Certificates Modal opened from nested honeycomb cell
   const certModal = document.getElementById('certModal');

@@ -82,12 +82,28 @@
       height: 82px; gap: 24px;
     }
     .brand {
-      display: inline-flex; align-items: center; flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; text-decoration: none;
     }
     .brand-logo {
       height: 46px; width: auto; display: block; object-fit: contain;
     }
     .brand-logo--light { display: none; }
+    .brand-text { display: flex; flex-direction: column; justify-content: center; line-height: 1; }
+    .brand-title {
+      font-family: var(--font-display); font-size: 1.92rem; font-weight: 800;
+      letter-spacing: 0.03em; line-height: 0.92; text-transform: uppercase; white-space: nowrap;
+    }
+    .brand-mns { color: var(--gold); }
+    .brand-kaucuk { color: #FFFFFF; }
+    .brand-sub {
+      margin-top: 4px; font-family: var(--font-display); font-size: 0.56rem; font-weight: 600;
+      letter-spacing: 0.095em; color: rgba(255, 255, 255, 0.72); white-space: nowrap;
+    }
+    .site-header.is-scrolled .brand-kaucuk { color: var(--ink); }
+    .site-header.is-scrolled .brand-sub { color: var(--ink-muted); }
+    .mns-footer__brand-link .brand-logo { height: 42px; }
+    .mns-footer__brand-link .brand-title { font-size: 1.74rem; }
+    .mns-footer__brand-link .brand-sub { font-size: 0.51rem; }
 
     .nav-links {
       display: flex; gap: 26px; list-style: none; margin: 0; padding: 0;

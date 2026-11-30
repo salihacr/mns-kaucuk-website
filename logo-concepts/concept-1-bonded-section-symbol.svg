@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="400" height="400">
-  
-    <g id="symbol-bonded-section">
-      <path d="M 22,10 L 76,10 L 60,26 L 26,26 L 26,60 L 10,76 L 10,22 Z" fill="#25292B"/>
-      <path d="M 78,90 L 24,90 L 40,74 L 74,74 L 74,40 L 90,24 L 90,78 Z" fill="#25292B"/>
-      <path d="M 81,19 C 60,19 52,32 50,50 C 48,68 40,81 19,81" fill="none" stroke="#B08D57" stroke-width="14.5" stroke-linecap="round"/>
-    </g>
-    
-</svg>

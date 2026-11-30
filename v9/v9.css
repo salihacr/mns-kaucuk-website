@@ -14,26 +14,27 @@
 :root {
       --white: #FFFFFF;
       --paper: #FFFFFF;
-      --bg-soft: #F3F5F7;
-      --bg-line: #E2E6EA;
-      --ink: #11171B;
+      --bg-soft: #F3F4F1;
+      --bg-line: #DFE1DC;
+      --ink: #1A2026;
       --ink-body: #3A454C;
       --ink-muted: #6B757B;
-      --dark: #0C1013;
-      --dark-deep: #080B0D;
-      --dark-surface: #13191D;
-      --dark-panel: #1B2328;
-      --steel: #2B353B;
+      --dark: #1A2026;
+      --dark-deep: #12171B;
+      --dark-surface: #1A2026;
+      --dark-panel: #222931;
+      --steel: #313B45;
       --fog: #8F9BA2;
       --mist: #C7D0D4;
-      --gold: #F5B700;
-      --gold-hover: #FFC93A;
-      --gold-deep: #8C6200;
-      --gold-tint: #FBF4DC;
-      --gold-line: #E6D28E;
+      --gold: #C19743;
+      --gold-hover: #C59A47;
+      --gold-deep: #BE9540;
+      --gold-tint: #F8F3E6;
+      --gold-line: #E3D3AE;
       --red: var(--gold);
       --red-dark: var(--gold-deep);
       --red-tint: var(--gold-tint);
+      --font-logo: 'Agency FB', 'Teko', 'Saira Condensed', 'Barlow Condensed', sans-serif;
       --font-display: 'Saira Condensed', 'Barlow Condensed', 'Arial Narrow', sans-serif;
       --font-sans: 'Barlow', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -82,20 +83,43 @@
       height: 82px; gap: 24px;
     }
     .brand {
-      position: relative;
-      display: inline-flex; align-items: center; flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0;
+      text-decoration: none;
     }
-    .brand-logo {
-      height: 46px; width: auto; display: block; object-fit: contain;
+    .brand-emblem {
+      width: 32px; height: 46px; flex-shrink: 0;
+      display: block;
+      background: linear-gradient(140deg, #95702D 0%, #C19743 25%, #E1C17A 50%, #C19743 75%, #A57D36 100%);
+      -webkit-mask: url('../logos/mns-amblem-beyaz.svg') center / contain no-repeat;
+      mask: url('../logos/mns-amblem-beyaz.svg') center / contain no-repeat;
     }
-    .brand-logo--cycle {
-      opacity: 0;
-      transition: opacity 0.65s ease;
+    .brand-text {
+      display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center;
+      line-height: 1;
     }
-    .brand-logo--cycle.is-on { opacity: 1; }
-    .brand-logo--over {
-      position: absolute; left: 0; top: 0; pointer-events: none;
+    .brand-title {
+      font-family: var(--font-logo);
+      font-size: 2.38rem; font-weight: 400; letter-spacing: 0.04em;
+      line-height: 0.78; text-transform: uppercase;
+      white-space: nowrap;
+      padding-top: 3px;
+      background: linear-gradient(140deg, #95702D 0%, #C19743 25%, #E1C17A 50%, #C19743 75%, #A57D36 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
+    .brand-sub {
+      margin-top: 3px;
+      margin-left: 2px;
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.5rem; font-weight: 500; letter-spacing: 0.145em;
+      color: rgba(255, 255, 255, 0.78);
+      white-space: nowrap;
+    }
+    .mns-footer__brand-link .brand-emblem { width: 29px; height: 42px; }
+    .mns-footer__brand-link .brand-title { font-size: 2.14rem; }
+    .mns-footer__brand-link .brand-sub { font-size: 0.44rem; }
 
     .nav-links {
       display: flex; gap: 26px; list-style: none; margin: 0; padding: 0;
@@ -152,7 +176,7 @@
       color: var(--fog);
     }
     .lang-opt.is-active {
-      background: rgba(245, 183, 0, 0.14);
+      background: rgba(193, 151, 67, 0.14);
       color: var(--gold);
       font-weight: 700;
     }
@@ -161,12 +185,13 @@
     .btn-red {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       min-height: 46px; padding: 0 24px;
-      background: var(--gold); color: var(--dark-deep); border: 0; border-radius: 3px;
+      background: linear-gradient(140deg, #95702D 0%, #C19743 25%, #E1C17A 50%, #C19743 75%, #A57D36 100%);
+      color: var(--dark-deep); border: 0; border-radius: 3px;
       font-family: var(--font-display); font-weight: 700; font-size: 1.08rem;
       letter-spacing: 0.06em; text-transform: uppercase;
-      transition: background 0.18s ease;
+      transition: filter 0.2s ease, transform 0.2s ease;
     }
-    .btn-red:hover { background: var(--gold-hover); }
+    .btn-red:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
     .menu-toggle {
       display: none; min-height: 42px; padding: 0 14px;
@@ -204,9 +229,9 @@
     .hero__shade {
       position: absolute; inset: 0; z-index: 1; pointer-events: none;
       background:
-        linear-gradient(90deg, rgba(12, 16, 19, 0.96) 0%, rgba(12, 16, 19, 0.92) 44%, rgba(12, 16, 19, 0.68) 64%, rgba(12, 16, 19, 0.52) 100%),
-        linear-gradient(180deg, rgba(12, 16, 19, 0.78) 0%, rgba(12, 16, 19, 0) 24%),
-        linear-gradient(0deg, rgba(12, 16, 19, 0.88) 0%, rgba(12, 16, 19, 0) 30%);
+        linear-gradient(90deg, rgba(26, 32, 38, 0.96) 0%, rgba(26, 32, 38, 0.92) 44%, rgba(26, 32, 38, 0.68) 64%, rgba(26, 32, 38, 0.52) 100%),
+        linear-gradient(180deg, rgba(26, 32, 38, 0.78) 0%, rgba(26, 32, 38, 0) 24%),
+        linear-gradient(0deg, rgba(26, 32, 38, 0.88) 0%, rgba(26, 32, 38, 0) 30%);
     }
     /* V6 Honeycomb matrix on the right — cleanly separated from hero text */
     .comb {
@@ -238,7 +263,7 @@
     }
     .cell__shade {
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(12, 16, 19, .15) 25%, rgba(12, 16, 19, .86) 100%);
+      background: linear-gradient(180deg, rgba(26, 32, 38, .15) 25%, rgba(26, 32, 38, .86) 100%);
     }
     .cell__ic {
       position: absolute; left: 50%; top: 17%; transform: translateX(-50%);
@@ -246,9 +271,9 @@
       display: inline-flex; align-items: center; justify-content: center;
       color: var(--gold);
       filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.7));
-      transition: transform 0.35s ease, color 0.35s ease;
+      transition: transform 0.35s ease, filter 0.35s ease;
     }
-    .cell__ic svg { width: 100%; height: 100%; display: block; }
+    .cell__ic svg { width: 100%; height: 100%; display: block; stroke: url(#mnsGoldGrad); }
     .cell:hover .cell__ic,
     .cell[aria-selected="true"] .cell__ic {
       color: var(--gold-hover);
@@ -267,9 +292,9 @@
       transition: stroke 0.35s, stroke-width 0.35s;
     }
     .cell:hover .cell__img { filter: saturate(.95) brightness(.94) contrast(1.05); transform: scale(1.1); }
-    .cell:hover .hx-ring { stroke: rgba(245, 183, 0, 0.78); stroke-width: 2.5; }
+    .cell:hover .hx-ring { stroke: rgba(193, 151, 67, 0.78); stroke-width: 2.5; }
     .cell[aria-selected="true"] .cell__img { filter: none; transform: scale(1.08); }
-    .cell[aria-selected="true"] .cell__shade { background: linear-gradient(180deg, rgba(12, 16, 19, 0.05) 38%, rgba(12, 16, 19, .78) 100%); }
+    .cell[aria-selected="true"] .cell__shade { background: linear-gradient(180deg, rgba(26, 32, 38, 0.05) 38%, rgba(26, 32, 38, .78) 100%); }
     .cell[aria-selected="true"] .hx-ring { stroke: var(--gold); stroke-width: 4; }
     .cell[aria-selected="true"] .cell__no { color: var(--gold); }
     .cell:focus-visible { outline: none; }
@@ -292,7 +317,7 @@
       transition: fill 0.28s ease, stroke 0.28s ease;
     }
     .cr-hex--empty {
-      fill: rgba(12, 16, 19, 0.42);
+      fill: rgba(26, 32, 38, 0.42);
       stroke: rgba(255, 255, 255, 0.14);
       stroke-width: 1;
     }
@@ -310,15 +335,15 @@
     }
     .cr-seal-inner {
       fill: rgba(255, 255, 255, 0.03);
-      stroke: rgba(245, 183, 0, 0.52);
+      stroke: rgba(193, 151, 67, 0.52);
       stroke-width: 1.1;
       transition: stroke 0.28s ease, fill 0.28s ease;
     }
     .cr-seal-outer--core {
-      stroke: rgba(245, 183, 0, 0.55);
+      stroke: rgba(193, 151, 67, 0.55);
     }
     .cr-seal-inner--core {
-      fill: rgba(245, 183, 0, 0.08);
+      fill: rgba(193, 151, 67, 0.08);
       stroke: var(--gold);
       stroke-width: 1.3;
     }
@@ -358,11 +383,11 @@
       letter-spacing: 0.06em;
       fill: rgba(226, 231, 236, 0.65);
     }
-    .cell--certs:hover .cr-hex { fill: rgba(22, 29, 36, 0.94); stroke: rgba(245, 183, 0, 0.72); }
+    .cell--certs:hover .cr-hex { fill: rgba(22, 29, 36, 0.94); stroke: rgba(193, 151, 67, 0.72); }
     .cell--certs:hover .cr-hex--empty { fill: rgba(16, 22, 27, 0.58); stroke: rgba(255, 255, 255, 0.24); }
     .cell--certs:hover .cr-hex--core { fill: rgba(26, 34, 42, 0.98); stroke: var(--gold-hover); }
-    .cell--certs:hover .cr-seal-inner { stroke: var(--gold); fill: rgba(245, 183, 0, 0.08); }
-    .cell--certs:hover .cr-seal-inner--core { fill: rgba(245, 183, 0, 0.15); }
+    .cell--certs:hover .cr-seal-inner { stroke: var(--gold); fill: rgba(193, 151, 67, 0.08); }
+    .cell--certs:hover .cr-seal-inner--core { fill: rgba(193, 151, 67, 0.15); }
 
     /* Certificates Modal */
     .cert-modal-bg {
@@ -416,7 +441,7 @@
     }
     .gh { pointer-events: none; }
     .gh .hx-ring { stroke: rgba(255, 255, 255, 0.06); stroke-width: 1; }
-    .gh--f { background: rgba(12, 16, 19, 0.24); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+    .gh--f { background: rgba(26, 32, 38, 0.24); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
     .gh--f .hx-ring { stroke: rgba(255, 255, 255, 0.05); }
     .hero__wrap { position: relative; z-index: 3; pointer-events: none; }
     .hero-content { pointer-events: auto; max-width: min(620px, 46vw); }
@@ -431,7 +456,8 @@
       color: var(--gold); margin-bottom: clamp(16px, 2.2vh, 24px);
     }
     .hero-eyebrow::before {
-      content: ""; width: 28px; height: 2px; background: var(--gold); flex-shrink: 0;
+      content: ""; width: 28px; height: 2px; flex-shrink: 0;
+      background: linear-gradient(90deg, #9E782F 0%, #C19743 45%, #E5C67D 100%);
     }
     .hero h1 {
       margin: 0;
@@ -671,7 +697,7 @@
     /* CTA — STEEL ANTHRACITE & INDUSTRIAL YELLOW SIGNATURE BLOCK */
     .cta-red-band {
       background:
-        radial-gradient(55% 90% at 88% 50%, rgba(245, 183, 0, 0.12), transparent 65%),
+        radial-gradient(55% 90% at 88% 50%, rgba(193, 151, 67, 0.12), transparent 65%),
         linear-gradient(135deg, var(--dark-panel) 0%, var(--dark-surface) 100%);
       border-top: 3px solid var(--gold);
       color: #FFFFFF; padding: clamp(28px, 4vh, 56px) 0;
@@ -687,12 +713,14 @@
     .cta-flex p { margin: 0; color: var(--mist); max-width: 52ch; font-size: 1.02rem; }
     .btn-white {
       display: inline-flex; align-items: center; justify-content: center;
-      min-height: 52px; padding: 0 30px; background: var(--gold); color: var(--dark-deep);
+      min-height: 52px; padding: 0 30px;
+      background: linear-gradient(140deg, #95702D 0%, #C19743 25%, #E1C17A 50%, #C19743 75%, #A57D36 100%);
+      color: var(--dark-deep);
       border-radius: 3px; font-family: var(--font-display); font-weight: 700;
       font-size: 1.14rem; letter-spacing: 0.06em; text-transform: uppercase;
-      transition: background 0.18s ease;
+      transition: filter 0.2s ease, transform 0.2s ease;
     }
-    .btn-white:hover { background: var(--gold-hover); }
+    .btn-white:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
     @media (max-width: 1080px) {
       .hero-grid, .sec-head, .proc-wrap { grid-template-columns: 1fr; }
@@ -744,7 +772,7 @@
       transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease, backdrop-filter .25s ease;
     }
     .site-header.is-scrolled {
-      background: rgba(12, 16, 19, 0.94);
+      background: rgba(26, 32, 38, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom-color: rgba(255, 255, 255, 0.08);
@@ -757,7 +785,7 @@
       .hero-content { max-width: 100%; }
       .hero__shade {
         background:
-          linear-gradient(180deg, rgba(12, 16, 19, 0.86) 0%, rgba(12, 16, 19, 0.78) 55%, rgba(12, 16, 19, 0.92) 100%);
+          linear-gradient(180deg, rgba(26, 32, 38, 0.86) 0%, rgba(26, 32, 38, 0.78) 55%, rgba(26, 32, 38, 0.92) 100%);
       }
       .hero-grid { padding-top: 104px; padding-bottom: 40px; }
       .hero h1 { font-size: clamp(2.5rem, 6.8vw, 3.9rem); }
