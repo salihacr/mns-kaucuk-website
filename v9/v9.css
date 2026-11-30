@@ -13,9 +13,9 @@
 
 :root {
       --white: #FFFFFF;
-      --paper: #F8F8F5;
-      --bg-soft: #EFEFEB;
-      --bg-line: #D9DBD5;
+      --paper: #FFFFFF;
+      --bg-soft: #F3F5F7;
+      --bg-line: #E2E6EA;
       --ink: #11171B;
       --ink-body: #3A454C;
       --ink-muted: #6B757B;
@@ -82,12 +82,20 @@
       height: 82px; gap: 24px;
     }
     .brand {
+      position: relative;
       display: inline-flex; align-items: center; flex-shrink: 0;
     }
     .brand-logo {
       height: 46px; width: auto; display: block; object-fit: contain;
     }
-    .brand-logo--light { display: none; }
+    .brand-logo--cycle {
+      opacity: 0;
+      transition: opacity 0.65s ease;
+    }
+    .brand-logo--cycle.is-on { opacity: 1; }
+    .brand-logo--over {
+      position: absolute; left: 0; top: 0; pointer-events: none;
+    }
 
     .nav-links {
       display: flex; gap: 26px; list-style: none; margin: 0; padding: 0;
@@ -481,13 +489,14 @@
     }
     .factory-meta strong { display: block; color: #FFFFFF; font-size: 1.08rem; margin-bottom: 2px; }
 
-    /* SECTIONS — EXPANSIVE PAPER & STONE CORPORATE BREATHING ROOM */
-    .sec { padding: 112px 0; background: var(--paper); }
+    /* SECTIONS — CRISP CORPORATE RHYTHM */
+    section[id] { scroll-margin-top: 82px; }
+    .sec { padding: 72px 0 88px; background: var(--paper); }
     .sec-soft { background: var(--bg-soft); border-top: 1px solid var(--bg-line); border-bottom: 1px solid var(--bg-line); }
 
     .sec-head {
       display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 48px; align-items: end; margin-bottom: 56px;
+      gap: 48px; align-items: end; margin-bottom: 40px;
     }
     .sec-h2 {
       margin: 0;
@@ -611,7 +620,7 @@
 
     /* SECTORS — DARK OBSIDIAN INDUSTRIAL BAND */
     .sectors-dark {
-      background: var(--dark); color: #FFFFFF; padding: 112px 0;
+      background: var(--dark); color: #FFFFFF; padding: 72px 0 88px;
     }
     .sectors-dark .sec-p { color: var(--mist); }
     .sec-grid {
@@ -633,13 +642,13 @@
 
     /* SLIDING REFERENCES MARQUEE */
     .marquee-section {
-      padding: 96px 0;
+      padding: 68px 0 80px;
       background: var(--bg-soft);
       border-bottom: 1px solid var(--bg-line);
       overflow: hidden;
     }
     .marquee-head {
-      margin-bottom: 44px;
+      margin-bottom: 36px;
     }
 
     /* BLOG */

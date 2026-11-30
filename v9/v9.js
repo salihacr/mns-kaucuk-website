@@ -465,6 +465,17 @@
     });
   });
 
+  // 5-second crossfade rotation between the 3 logo color variations
+  const brandLogos = Array.from(document.querySelectorAll('.brand-logo--cycle'));
+  if (brandLogos.length > 1) {
+    let logoIdx = 0;
+    setInterval(() => {
+      brandLogos[logoIdx].classList.remove('is-on');
+      logoIdx = (logoIdx + 1) % brandLogos.length;
+      brandLogos[logoIdx].classList.add('is-on');
+    }, 5000);
+  }
+
   // Certificates Modal opened from nested honeycomb cell
   const certModal = document.getElementById('certModal');
   const openCertBtn = document.getElementById('openCertModal');
