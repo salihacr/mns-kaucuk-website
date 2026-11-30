@@ -67,7 +67,8 @@
         ["KALIP & PROSES · TEKNİK NOT 03", "Kalıp tasarımı ve seri üretim arasında tolerans yönetimi", "Elastomer çekme payı hesabı, ayrım hattı konumu, çapak kontrolü ve hidrolik pres parametrelerinin tekrarlanabilir parça kalitesine etkisi."]
       ],
       blogLink: "Teknik bilgi isteyin →",
-      ctaEyebrow: "PROJENİZİ HAYATA GEÇİRELİM",
+      ctaEyebrow: "İLETİŞİM",
+      ctaK: { mobile: "Mobil", plant: "Tesis · Gebze", mail: "E-posta" },
       ctaH2: "Projenizi Hayata Geçirelim.",
       ctaDesc: "Teknik resminizi (PDF, STEP, DXF) veya fiziksel numunenizi çalışma koşullarıyla paylaşın; mühendislik ekibimiz ön değerlendirme ve teklif çalışmasını başlatsın.",
       ctaBtn: "Projeniz İçin Teklif Alın",
@@ -144,7 +145,8 @@
         ["TOOLING & PROCESS · NOTE 03", "Managing tolerances between mold design and series runs", "How shrinkage calculation, parting-line placement, flash control, and press parameters govern repeatable part quality."]
       ],
       blogLink: "Request technical brief →",
-      ctaEyebrow: "BRING YOUR PROJECT TO LIFE",
+      ctaEyebrow: "CONTACT",
+      ctaK: { mobile: "Mobile", plant: "Plant · Gebze", mail: "Email" },
       ctaH2: "Let's Build Your Project.",
       ctaDesc: "Share your technical drawing (PDF, STEP, DXF) or physical sample along with operating conditions; our engineers will prepare an evaluation and quotation.",
       ctaBtn: "Request a Project Quote",
@@ -221,7 +223,8 @@
         ["WERKZEUG & PROZESS · NOTIZ 03", "Toleranzmanagement zwischen Formenbau und Serie", "Wie Schwindungsberechnung, Trennebene, Gratkontrolle und Pressparameter die reproduzierbare Bauteilqualität bestimmen."]
       ],
       blogLink: "Fachinformation anfordern →",
-      ctaEyebrow: "SETZEN WIR IHR PROJEKT UM",
+      ctaEyebrow: "KONTAKT",
+      ctaK: { mobile: "Mobil", plant: "Werk · Gebze", mail: "E-Mail" },
       ctaH2: "Realisieren Sie Ihr Projekt.",
       ctaDesc: "Senden Sie uns Ihre technische Zeichnung (PDF, STEP, DXF) oder ein physisches Muster mit den Einsatzbedingungen – unser Engineering erstellt zeitnah eine Bewertung und ein Angebot.",
       ctaBtn: "Projektangebot anfordern",
@@ -397,6 +400,7 @@
     if (ctaP) ctaP.textContent = d.ctaDesc;
     const ctaBtn = document.querySelector('#iletisim .btn-gold-lg');
     if (ctaBtn) ctaBtn.textContent = d.ctaBtn;
+    document.querySelectorAll('#iletisim [data-cta-k]').forEach((el) => { if (d.ctaK) el.textContent = d.ctaK[el.dataset.ctaK]; });
 
     const ftIntro = document.querySelector('.mns-footer__intro');
     if (ftIntro) ftIntro.textContent = d.ftIntro;
