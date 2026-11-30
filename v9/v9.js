@@ -408,8 +408,9 @@
     try { localStorage.setItem('mns_v9_lang', lang); } catch (_) {}
   }
 
-  // Honeycomb sector selection (keeps static workshop background)
+  // Honeycomb sector selection + smooth hero background crossfade
   const combCells = Array.from(document.querySelectorAll('.cell[data-s]'));
+  const heroBgs = Array.from(document.querySelectorAll('.hero__bg .bg[data-bg]'));
   const selectCombCell = (slug, focus) => {
     combCells.forEach((c) => {
       const on = c.dataset.s === slug;
@@ -417,6 +418,12 @@
       c.tabIndex = on ? 0 : -1;
       if (on && focus) c.focus();
     });
+    if (heroBgs.length) {
+      const target = heroBgs.find((bg) => bg.dataset.bg === slug);
+      if (target) {
+        heroBgs.forEach((bg) => bg.classList.toggle('is-on', bg === target));
+      }
+    }
   };
   combCells.forEach((c, i) => {
     c.addEventListener('click', () => selectCombCell(c.dataset.s, false));
@@ -488,21 +495,6 @@
   window.addEventListener('load', fitBrandSubs);
   window.addEventListener('resize', fitBrandSubs);
 
-  // Certificates Modal opened from nested honeycomb cell
-  const certModal = document.getElementById('certModal');
-  const openCertBtn = document.getElementById('openCertModal');
-  const closeCertBtn = document.getElementById('closeCertModal');
-  const setCertModal = (open) => {
-    if (!certModal) return;
-    certModal.hidden = !open;
-    document.body.style.overflow = open ? 'hidden' : '';
-    if (open) closeCertBtn?.focus();
-    else openCertBtn?.focus();
-  };
-  openCertBtn?.addEventListener('click', () => setCertModal(true));
-  closeCertBtn?.addEventListener('click', () => setCertModal(false));
-  certModal?.addEventListener('click', (e) => { if (e.target === certModal) setCertModal(false); });
-
   const menuBtn = document.getElementById('menuBtn');
   const navBar = document.getElementById('navBar');
   const header = document.querySelector('.site-header');
@@ -520,7 +512,6 @@
   }));
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
-      if (certModal && !certModal.hidden) setCertModal(false);
       if (langDd?.classList.contains('is-open')) {
         setLangOpen(false);
         langBtn?.focus();
