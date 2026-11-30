@@ -658,7 +658,9 @@
   if (!footer || !cta) return;
   const update = () => {
     document.documentElement.style.setProperty('--mns-footer-height', `${footer.offsetHeight}px`);
-    document.documentElement.style.setProperty('--mns-header-height', `${header ? header.offsetHeight : 82}px`);
+    const ribbon = header ? header.querySelector('.top-ribbon') : null;
+    const ribbonH = ribbon && !header.classList.contains('is-scrolled') ? ribbon.offsetHeight : 0;
+    document.documentElement.style.setProperty('--mns-header-height', `${header ? header.offsetHeight - ribbonH : 82}px`);
   };
   window.addEventListener('resize', update);
   if ('ResizeObserver' in window) {
