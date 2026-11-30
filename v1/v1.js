@@ -37,8 +37,8 @@
       matTitle: "8 Elastomer Malzeme Grubu",
       procH2: "Çalışma <strong>Süreci</strong>",
       procSub: "Her özel elastomer projesi, CNC kalıphanemizden Mitutoyo CMM ölçüm laboratuvarımıza kadar altı kontrollü adım ve onay noktasıyla ilerler.",
-      stepOutLabel: "ADIM ÇIKTISI",
-      stepGateLabel: "ONAY NOKTASI",
+      stepOutLabel: "Adım çıktısı",
+      stepGateLabel: "Onay noktası",
       steps: [
         ["ADIM 01 / 06", "Teknik Resim / Numune İnceleme", "Kapsam & termin onayı", "Çalışma sıcaklığı, akışkan teması, tolerans ve üretilebilirlik gereksinimleri mühendislik ekibimizce incelenir; fizibilite ve termin planı oluşturulur.", "Teknik fizibilite raporu", "Teknik kapsam ve termin onayı"],
         ["ADIM 02 / 06", "Tersine Mühendislik", "Ölçü & geometri onayı", "Teknik resmi bulunmayan fiziksel numuneden Mitutoyo CMM ile hassas ölçü alınır ve üretime hazır 3D CAD geometrisi oluşturulur.", "3D CAD ve ölçüm modeli", "Ölçü ve geometri onayı"],
@@ -114,8 +114,8 @@
       matTitle: "8 Elastomer Compound Families",
       procH2: "Engineering <strong>Process</strong>",
       procSub: "Every custom elastomer project progresses through six controlled gates from our CNC toolroom to our Mitutoyo CMM inspection lab.",
-      stepOutLabel: "STAGE DELIVERABLE",
-      stepGateLabel: "APPROVAL GATE",
+      stepOutLabel: "Deliverable",
+      stepGateLabel: "Approval gate",
       steps: [
         ["STEP 01 / 06", "Drawing / Sample Review", "Scope & lead-time gate", "Our engineering team reviews operating temperature, media exposure, tolerances, and manufacturability to build a feasibility and lead-time plan.", "Technical feasibility report", "Technical scope & lead-time approval"],
         ["STEP 02 / 06", "Reverse Engineering", "Geometry approval", "Physical samples without drawings are accurately scanned on our Mitutoyo CMM to generate production-ready 3D CAD geometry.", "3D CAD & scan model", "Dimensional & geometry approval"],
@@ -191,8 +191,8 @@
       matTitle: "8 Elastomer-Werkstoffgruppen",
       procH2: "Fertigungs<strong>prozess</strong>",
       procSub: "Jedes Sonderprojekt durchläuft sechs definierte Prüfstufen – vom eigenen CNC-Formenbau bis zum Mitutoyo-CMM-Messlabor.",
-      stepOutLabel: "PROZESSERGEBNIS",
-      stepGateLabel: "FREIGABEPUNKT",
+      stepOutLabel: "Ergebnis",
+      stepGateLabel: "Freigabepunkt",
       steps: [
         ["SCHRITT 01 / 06", "Zeichnungs- & Musterprüfung", "Umfang & Termin", "Unser Engineering prüft Einsatztemperatur, Medienkontakt, Toleranzen und Herstellbarkeit für einen fundierten Projektplan.", "Technischer Machbarkeitsbericht", "Technische Umfangs- & Terminfreigabe"],
         ["SCHRITT 02 / 06", "Reverse Engineering", "Geometriefreigabe", "Muster ohne Zeichnung werden per Mitutoyo CMM präzise erfasst und in fertigungsreife 3D-CAD-Daten überführt.", "3D-CAD- & Messmodell", "Maß- & Geometriefreigabe"],
@@ -529,14 +529,13 @@
     { img: '../assets/products/white-background/rubber-metal-2.webp', mat: 'Çelik / Al · Elastomer' }
   ];
   const PM_UI = {
-    tr: { k: 'ÜRÜN PORTFÖYÜ', matLbl: 'ELASTOMER GRUBU', procLbl: 'ÜRETİM KAPSAMI', proc: 'Numune / CAD · CNC Kalıp · CMM Onayı' },
-    en: { k: 'PRODUCT PORTFOLIO', matLbl: 'ELASTOMER FAMILY', procLbl: 'MANUFACTURING SCOPE', proc: 'Sample / CAD · CNC Tooling · CMM Verified' },
-    de: { k: 'PRODUKTPORTFOLIO', matLbl: 'ELASTOMERGRUPPE', procLbl: 'FERTIGUNGSUMFANG', proc: 'Muster / CAD · CNC-Formenbau · CMM-Prüfung' }
+    tr: { matLbl: 'ELASTOMER GRUBU', procLbl: 'ÜRETİM KAPSAMI', proc: 'Numune / CAD · CNC Kalıp · CMM Onayı' },
+    en: { matLbl: 'ELASTOMER FAMILY', procLbl: 'MANUFACTURING SCOPE', proc: 'Sample / CAD · CNC Tooling · CMM Verified' },
+    de: { matLbl: 'ELASTOMERGRUPPE', procLbl: 'FERTIGUNGSUMFANG', proc: 'Muster / CAD · CNC-Formenbau · CMM-Prüfung' }
   };
   const prodModal = document.getElementById('prodModal');
   const pmImg = document.getElementById('pmImg');
   const pmCount = document.getElementById('pmCount');
-  const pmK = document.getElementById('pmK');
   const pmTitle = document.getElementById('pmTitle');
   const pmDesc = document.getElementById('pmDesc');
   const pmMatLbl = document.getElementById('pmMatLbl');
@@ -558,7 +557,6 @@
     const [title, desc] = d.products[pmIdx] || ['', ''];
     if (pmImg) { pmImg.src = item.img; pmImg.alt = title; }
     if (pmCount) pmCount.textContent = `${String(pmIdx + 1).padStart(2, '0')} / ${String(PROD_MEDIA.length).padStart(2, '0')}`;
-    if (pmK) pmK.textContent = ui.k;
     if (pmTitle) pmTitle.textContent = title;
     if (pmDesc) pmDesc.textContent = desc;
     if (pmMatLbl) pmMatLbl.textContent = ui.matLbl;
@@ -669,4 +667,85 @@
     if (header) observer.observe(header);
   }
   update();
+})();
+
+;
+// Odak halkası yalnızca Tab ile gezinirken görünsün; fare, ok tuşları ve Esc sonrası gizli kalsın
+(() => {
+  const root = document.documentElement;
+  // Sadece Tab: ok tuşları sayfa kaydırma ve pencere içi geçişlerde de kullanıldığı için halkayı tetiklemesin
+  document.addEventListener('keydown', (e) => { if (e.key === 'Tab') root.classList.add('kb-nav'); }, true);
+  document.addEventListener('pointerdown', () => root.classList.remove('kb-nav'), true);
+})();
+
+;
+// Sektör kartları → ayrıntı penceresi (büyük görsel + açıklama)
+(() => {
+  const cards = Array.from(document.querySelectorAll('#sektorler .sec-card'));
+  if (!cards.length) return;
+  const bg = document.createElement('div');
+  bg.className = 'sm-bg';
+  bg.hidden = true;
+  bg.innerHTML = `
+    <div class="sm-box" role="dialog" aria-modal="true" aria-labelledby="smTitle">
+      <div class="sm-media">
+        <img id="smImg" alt="">
+        <span class="sm-count" id="smCount"></span>
+        <button type="button" class="sm-close" id="smClose" aria-label="Kapat">×</button>
+        <div class="sm-title"><h2 id="smTitle"></h2></div>
+      </div>
+      <div class="sm-body">
+        <p id="smDesc"></p>
+        <div class="sm-actions">
+          <button type="button" class="sm-arrow" id="smPrev" aria-label="Önceki sektör">←</button>
+          <button type="button" class="sm-arrow" id="smNext" aria-label="Sonraki sektör">→</button>
+          <a href="#iletisim" class="btn-gold" id="smCta"></a>
+        </div>
+      </div>
+    </div>`;
+  document.body.appendChild(bg);
+  const $ = (id) => bg.querySelector('#' + id);
+  let idx = 0, lastCard = null;
+  const imgOf = (card) => {
+    const ph = card.querySelector('.corp-ph');
+    const m = ph && getComputedStyle(ph).backgroundImage.match(/url\(["']?(.*?)["']?\)/);
+    return m ? m[1].replace(/-960\.webp$/, '-1920.webp') : '';
+  };
+  const show = (i) => {
+    idx = (i + cards.length) % cards.length;
+    const card = cards[idx];
+    $('smImg').src = imgOf(card);
+    $('smImg').alt = card.querySelector('.corp-ph')?.getAttribute('aria-label') || '';
+    $('smTitle').textContent = card.querySelector('h3')?.textContent || '';
+    $('smDesc').textContent = card.querySelector('p')?.textContent || '';
+    $('smCount').textContent = `${String(idx + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
+    $('smCta').textContent = document.getElementById('navCta')?.textContent || 'Teklif Alın';
+  };
+  const open = (i, card) => {
+    lastCard = card; show(i); bg.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('smClose').focus();
+  };
+  const close = () => {
+    bg.hidden = true; document.body.style.overflow = '';
+    if (lastCard) lastCard.focus({ preventScroll: true });
+  };
+  cards.forEach((card, i) => {
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-haspopup', 'dialog');
+    card.addEventListener('click', () => open(i, card));
+    card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i, card); } });
+  });
+  $('smClose').addEventListener('click', close);
+  $('smPrev').addEventListener('click', () => show(idx - 1));
+  $('smNext').addEventListener('click', () => show(idx + 1));
+  $('smCta').addEventListener('click', close);
+  bg.addEventListener('click', (e) => { if (e.target === bg) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (bg.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(idx - 1);
+    else if (e.key === 'ArrowRight') show(idx + 1);
+  });
 })();
