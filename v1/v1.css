@@ -256,8 +256,8 @@
     }
     /* V6 Honeycomb matrix on the right — cleanly separated from hero text */
     .comb {
-      --cw: 12.6vw;
-      --cx: 76.5vw;
+      --cw: min(13.8vw, calc((100vh - 250px) / 3));
+      --cx: 78vw;
       --k: calc(var(--cw) / var(--cw-u));
       position: absolute; z-index: 2;
       width: calc(var(--W) * var(--k));

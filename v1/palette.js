@@ -47,50 +47,6 @@
       ]
     },
     {
-      "id": "corporate-light",
-      "name": "Kurumsal Kimlik · Beyaz",
-      "note": "Kılavuz",
-      "sw": [
-        "#F4F4F1",
-        "#17191C",
-        "#BE9842",
-        "#5E6268"
-      ],
-      "vars": {
-        "--dark": "#17191C",
-        "--dark-deep": "#17191C",
-        "--dark-panel": "#17191C",
-        "--dark-surface": "#17191C",
-        "--ink": "#17191C",
-        "--dark-rgb": "23, 25, 28",
-        "--dark-deep-rgb": "23, 25, 28",
-        "--dark-panel-rgb": "23, 25, 28",
-        "--white": "#F4F4F1",
-        "--paper": "#F4F4F1",
-        "--bg-soft": "#F4F4F1",
-        "--ink-body": "#17191C",
-        "--ink-muted": "#5E6268",
-        "--mist": "rgba(244, 244, 241, 0.82)",
-        "--fog": "rgba(244, 244, 241, 0.6)",
-        "--steel": "#5E6268",
-        "--bg-line": "rgba(94, 98, 104, 0.24)",
-        "--gold": "#BE9842",
-        "--gold-rgb": "190, 152, 66",
-        "--gold-hover": "#C8A54E",
-        "--gold-text": "#5E6268",
-        "--gold-tint": "rgba(190, 152, 66, 0.12)",
-        "--gold-line": "rgba(190, 152, 66, 0.45)",
-        "--gold-metal": "linear-gradient(115deg, #8A6F3C 0%, #A6894B 20%, #CDB26F 34%, #E0CA8E 44%, #C5A967 54%, #BD9E58 60%, #D7BD79 70%, #A08349 85%, #8B7342 100%)"
-      },
-      "stops": [
-        "#A6894B",
-        "#CDB26F",
-        "#E0CA8E",
-        "#BD9E58",
-        "#A08349"
-      ]
-    },
-    {
       "id": "corporate-light-plain",
       "name": "Kurumsal Kimlik · Beyaz Sade",
       "note": "Kılavuz",
