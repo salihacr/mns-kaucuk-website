@@ -36,14 +36,12 @@
         "--gold-text": "#5E6268",
         "--gold-tint": "rgba(190, 152, 66, 0.12)",
         "--gold-line": "rgba(190, 152, 66, 0.45)",
-        "--gold-metal": "linear-gradient(115deg, #8A6F3C 0%, #A6894B 20%, #CDB26F 34%, #E0CA8E 44%, #C5A967 54%, #BD9E58 60%, #D7BD79 70%, #A08349 85%, #8B7342 100%)"
+        "--gold-metal": "linear-gradient(117deg, #C9A24E 0%, #E6C979 15%, #B48B37 100%)"
       },
       "stops": [
-        "#A6894B",
-        "#CDB26F",
-        "#E0CA8E",
-        "#BD9E58",
-        "#A08349"
+        "#C9A24E",
+        "#E6C979",
+        "#B48B37"
       ]
     },
     {
@@ -80,14 +78,12 @@
         "--gold-text": "#5E6268",
         "--gold-tint": "rgba(190, 152, 66, 0.12)",
         "--gold-line": "rgba(190, 152, 66, 0.45)",
-        "--gold-metal": "linear-gradient(115deg, #8A6F3C 0%, #A6894B 20%, #CDB26F 34%, #E0CA8E 44%, #C5A967 54%, #BD9E58 60%, #D7BD79 70%, #A08349 85%, #8B7342 100%)"
+        "--gold-metal": "linear-gradient(117deg, #C9A24E 0%, #E6C979 15%, #B48B37 100%)"
       },
       "stops": [
-        "#A6894B",
-        "#CDB26F",
-        "#E0CA8E",
-        "#BD9E58",
-        "#A08349"
+        "#C9A24E",
+        "#E6C979",
+        "#B48B37"
       ]
     },
     {

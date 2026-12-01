@@ -913,3 +913,30 @@
   new MutationObserver(paint).observe(tabs[0].parentElement, { attributes: true, subtree: true, attributeFilter: ['aria-selected'] });
   paint();
 })();
+
+// --- Logo alt yazısı "MNS KAUÇUK" yazı logosuyla aynı yerde başlayıp bitsin ---
+// Harf aralığı sabit (0.02em); yazı boyutu, yazı logosunun genişliğine göre ölçeklenir.
+(() => {
+  const LS = 0.02; // em (CSS'teki .brand-sub letter-spacing ile aynı)
+  const fit = () => {
+    document.querySelectorAll('.brand-text').forEach((box) => {
+      const title = box.querySelector('.brand-title');
+      const sub = box.querySelector('.brand-sub');
+      if (!title || !sub) return;
+      sub.style.fontSize = '';
+      sub.style.marginRight = '';
+      const titleW = title.getBoundingClientRect().width;
+      const fs = parseFloat(getComputedStyle(sub).fontSize);
+      const subW = sub.getBoundingClientRect().width - LS * fs; // sondaki harf aralığı görünmez
+      if (!titleW || !subW || !fs) return;
+      const nfs = fs * titleW / subW;
+      sub.style.fontSize = `${nfs}px`;
+      sub.style.marginRight = `${-LS * nfs}px`;
+    });
+  };
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  window.addEventListener('load', fit);
+  let t;
+  window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 100); });
+})();
