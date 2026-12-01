@@ -35,17 +35,55 @@
       "--gold-text": "#806025",
       "--gold-tint": "#F8F3E6",
       "--gold-line": "#E3D3AE",
-      "--gold-metal": "linear-gradient(140deg, #95702D 0%, #C19743 25%, #E1C17A 50%, #C19743 75%, #A57D36 100%)"
+      "--gold-metal": "linear-gradient(115deg, #8A6F3C 0%, #A6894B 20%, #CDB26F 34%, #E0CA8E 44%, #C5A967 54%, #BD9E58 60%, #D7BD79 70%, #A08349 85%, #8B7342 100%)"
     },
-    "stops": [
-      "#95702D",
-      "#C19743",
-      "#E1C17A",
-      "#C19743",
-      "#A57D36"
-    ]
+    "stops": ["#A6894B", "#CDB26F", "#E0CA8E", "#BD9E58", "#A08349"]
   },
   {
+      "id": "corporate",
+      "name": "Kurumsal Kimlik",
+      "note": "Kılavuz",
+      "sw": [
+        "#17191C",
+        "#BE9842",
+        "#5E6268",
+        "#F4F4F1"
+      ],
+      "vars": {
+        "--dark": "#17191C",
+        "--dark-deep": "#17191C",
+        "--dark-panel": "#17191C",
+        "--dark-surface": "#17191C",
+        "--ink": "#17191C",
+        "--dark-rgb": "23, 25, 28",
+        "--dark-deep-rgb": "23, 25, 28",
+        "--dark-panel-rgb": "23, 25, 28",
+        "--white": "#F4F4F1",
+        "--paper": "#F4F4F1",
+        "--bg-soft": "#F4F4F1",
+        "--ink-body": "#17191C",
+        "--ink-muted": "#5E6268",
+        "--mist": "rgba(244, 244, 241, 0.82)",
+        "--fog": "rgba(244, 244, 241, 0.6)",
+        "--steel": "#5E6268",
+        "--bg-line": "rgba(94, 98, 104, 0.24)",
+        "--gold": "#BE9842",
+        "--gold-rgb": "190, 152, 66",
+        "--gold-hover": "#C8A54E",
+        "--gold-text": "#5E6268",
+        "--gold-tint": "rgba(190, 152, 66, 0.12)",
+        "--gold-line": "rgba(190, 152, 66, 0.45)",
+        "--gold-metal": "linear-gradient(115deg, #8A6F3C 0%, #A6894B 20%, #CDB26F 34%, #E0CA8E 44%, #C5A967 54%, #BD9E58 60%, #D7BD79 70%, #A08349 85%, #8B7342 100%)"
+      },
+      "stops": [
+        "#A6894B",
+        "#CDB26F",
+        "#E0CA8E",
+        "#BD9E58",
+        "#A08349"
+      ]
+    },
+    {
     "id": "midnight",
     "name": "Midnight & Champagne Gold",
     "note": "",
@@ -266,7 +304,10 @@
 
   const apply = (id) => {
     const p = PALETTES.find((x) => x.id === id) || PALETTES[0];
+    // Önceki paletin, yeni palette olmayan değişkenlerini temizle
+    PALETTES.forEach((q) => Object.keys(q.vars).forEach((k) => { if (!(k in p.vars)) root.style.removeProperty(k); }));
     Object.entries(p.vars).forEach(([k, v]) => root.style.setProperty(k, v));
+    root.dataset.palette = p.id;
     const grad = document.getElementById('mnsGoldGrad');
     if (grad) grad.querySelectorAll('stop').forEach((s, i) => s.setAttribute('stop-color', p.stops[i] || p.stops[1]));
     const meta = document.querySelector('meta[name="theme-color"]');

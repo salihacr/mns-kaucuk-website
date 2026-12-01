@@ -41,7 +41,9 @@
       --gold-text: #806025;
       --gold-tint: #F8F3E6;
       --gold-line: #E3D3AE;
-      --gold-metal: linear-gradient(140deg, #95702D 0%, #C19743 25%, #E1C17A 50%, #C19743 75%, #A57D36 100%);
+      --gold-metal: linear-gradient(115deg, #8A6F3C 0%, #A6894B 20%, #CDB26F 34%, #E0CA8E 44%, #C5A967 54%, #BD9E58 60%, #D7BD79 70%, #A08349 85%, #8B7342 100%);
+      /* Logo altını: kartvizitteki varak amblemden ölçülen geçiş */
+      --logo-gold: linear-gradient(115deg, #8A6F3C 0%, #A6894B 20%, #CDB26F 34%, #E0CA8E 44%, #C5A967 54%, #BD9E58 60%, #D7BD79 70%, #A08349 85%, #8B7342 100%);
       --font-logo: 'Agency FB', 'Teko', 'Saira Condensed', 'Barlow Condensed', sans-serif;
       --font-heading: 'Instrument Sans', 'Barlow', sans-serif;
       --font-display: 'Saira Condensed', 'Barlow Condensed', 'Arial Narrow', sans-serif;
@@ -104,7 +106,7 @@
     .brand-emblem {
       width: 38px; height: 54px; flex-shrink: 0;
       display: block;
-      background: var(--gold-metal);
+      background: var(--logo-gold);
       -webkit-mask: url('../assets/logos/mns/mns-emblem-white.svg') center / contain no-repeat;
       mask: url('../assets/logos/mns/mns-emblem-white.svg') center / contain no-repeat;
     }
@@ -118,7 +120,7 @@
       line-height: 0.78; text-transform: uppercase;
       white-space: nowrap;
       padding-top: 3px;
-      background: var(--gold-metal);
+      background: var(--logo-gold);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -1687,3 +1689,22 @@
     @media (prefers-reduced-motion: reduce) {
       .sm-bg, .sm-box, .sm-media img, .sm-title, .sm-body p { transition: none !important; transform: none !important; }
     }
+
+    /* Kapanış renkleri: iletişim bandı ana koyu zemin (palette göre), footer bir ton daha derin.
+       Önceki panel→zemin geçişi + altın ışık, koyu zeminlerde çamurlu gri-kahve bir ton veriyordu. */
+    .cta-band {
+      background:
+        radial-gradient(50% 70% at 85% 45%, rgba(var(--gold-rgb), 0.07), transparent 70%),
+        var(--dark);
+    }
+    .mns-footer { background: var(--dark-deep); border-top-color: rgba(255, 255, 255, 0.06); }
+    .closing-screen { background: var(--dark-deep); }
+
+    /* KURUMSAL KİMLİK paleti: yalnızca kılavuz renkleri.
+       Beyaz zeminli ürün fotoğrafları Kâğıt Beyazı'na karışsın (saf beyaz kalmasın). */
+    [data-palette="corporate"] .cap-card .corp-ph[class*="media-"],
+    [data-palette="corporate"] .pm-stage img,
+    [data-palette="corporate"] .pm-thumb img { mix-blend-mode: multiply; }
+    [data-palette="corporate"] .cap-card, [data-palette="corporate"] .proc-card,
+    [data-palette="corporate"] .mat-strip, [data-palette="corporate"] .blog-card { border-color: rgba(94, 98, 104, 0.24); }
+    [data-palette="corporate"] .sec-card { box-shadow: 0 0 0 1px rgba(94, 98, 104, 0.35); }
