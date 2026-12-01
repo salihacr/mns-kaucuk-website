@@ -1708,3 +1708,68 @@
     [data-palette="corporate"] .cap-card, [data-palette="corporate"] .proc-card,
     [data-palette="corporate"] .mat-strip, [data-palette="corporate"] .blog-card { border-color: rgba(94, 98, 104, 0.24); }
     [data-palette="corporate"] .sec-card { box-shadow: 0 0 0 1px rgba(94, 98, 104, 0.35); }
+
+    /* ===== KURUMSAL KİMLİK · BEYAZ: koyu bölümler Kâğıt Beyazı'na döner (yalnızca kılavuz renkleri) ===== */
+    [data-palette="corporate-light"] .site-header,
+    [data-palette="corporate-light"] .hero,
+    [data-palette="corporate-light"] .sectors-dark,
+    [data-palette="corporate-light"] .closing-screen,
+    [data-palette="corporate-light"] .cta-band,
+    [data-palette="corporate-light"] .mns-footer,
+    [data-palette="corporate-light"] .m-bar {
+      --dark: #F4F4F1; --dark-deep: #F4F4F1; --dark-panel: #F4F4F1; --dark-surface: #F4F4F1;
+      --dark-rgb: 244, 244, 241; --dark-deep-rgb: 244, 244, 241; --dark-panel-rgb: 244, 244, 241;
+      --white: #17191C; --mist: rgba(23, 25, 28, 0.82); --fog: #5E6268; --steel: rgba(94, 98, 104, 0.35);
+    }
+    /* Fotoğraflı ve üst katman öğeler koyu kalır */
+    [data-palette="corporate-light"] .comb,
+    [data-palette="corporate-light"] .sec-card,
+    [data-palette="corporate-light"] .sm-bg,
+    [data-palette="corporate-light"] .pm-bg,
+    [data-palette="corporate-light"] .pal-fab {
+      --dark: #17191C; --dark-deep: #17191C; --dark-panel: #17191C; --dark-surface: #17191C;
+      --dark-rgb: 23, 25, 28; --dark-deep-rgb: 23, 25, 28; --dark-panel-rgb: 23, 25, 28;
+      --white: #F4F4F1; --mist: rgba(244, 244, 241, 0.82); --fog: rgba(244, 244, 241, 0.6); --steel: #5E6268;
+    }
+    /* Altın butonlarda yazı her zaman Kauçuk Siyahı */
+    [data-palette="corporate-light"] .btn-gold,
+    [data-palette="corporate-light"] .btn-gold-lg,
+    [data-palette="corporate-light"] .m-bar__cta { color: #17191C; }
+    /* Beyaz saydam çizgiler açık zeminde Çelik Grisi saydamına */
+    [data-palette="corporate-light"] .site-header.is-scrolled { border-bottom-color: rgba(94, 98, 104, 0.2); box-shadow: 0 8px 24px rgba(23, 25, 28, 0.08); }
+    [data-palette="corporate-light"] .lang-trigger { border-color: rgba(94, 98, 104, 0.35); }
+    [data-palette="corporate-light"] .lang-trigger:hover,
+    [data-palette="corporate-light"] .lang-dd.is-open .lang-trigger { background: rgba(94, 98, 104, 0.08); }
+    [data-palette="corporate-light"] .lang-opt:hover { background: rgba(94, 98, 104, 0.1); }
+    [data-palette="corporate-light"] .brand-sub { color: #5E6268; }
+    [data-palette="corporate-light"] .hero .bg img { filter: saturate(0.35) brightness(1.08) contrast(0.95); }
+    [data-palette="corporate-light"] .hero h1, [data-palette="corporate-light"] .hero-lead { text-shadow: none; }
+    [data-palette="corporate-light"] .cta-contact { border-top-color: rgba(94, 98, 104, 0.25); }
+    [data-palette="corporate-light"] .cta-line { border-bottom-color: rgba(94, 98, 104, 0.2); }
+    [data-palette="corporate-light"] .mns-footer { border-top: 1px solid rgba(94, 98, 104, 0.2); }
+    [data-palette="corporate-light"] .mns-footer__bottom { border-top-color: rgba(94, 98, 104, 0.2); }
+    [data-palette="corporate-light"] .car-dots--dark button { background: rgba(94, 98, 104, 0.3); }
+    [data-palette="corporate-light"] .car-dots--dark button.is-active { background: #BE9842; }
+    [data-palette="corporate-light"] .ha-secondary { border-color: rgba(94, 98, 104, 0.35); background: transparent; }
+    [data-palette="corporate-light"] .m-bar { border-color: rgba(94, 98, 104, 0.2); box-shadow: 0 14px 36px rgba(23, 25, 28, 0.14); }
+    [data-palette="corporate-light"] .m-bar__item { background: rgba(94, 98, 104, 0.08); }
+    [data-palette="corporate-light"] .nav-bar.open .nav-links li { border-bottom-color: rgba(94, 98, 104, 0.2); }
+    [data-palette="corporate-light"] .site-header:has(.nav-bar.open) { border-bottom-color: rgba(94, 98, 104, 0.2) !important; }
+    [data-palette="corporate-light"] .sectors-dark { border-top: 1px solid rgba(94, 98, 104, 0.15); border-bottom: 1px solid rgba(94, 98, 104, 0.15); }
+    [data-palette="corporate-light"] .top-ribbon { --white: #F4F4F1; border-bottom-color: rgba(94, 98, 104, 0.2); }
+    [data-palette="corporate-light"] .gh--f { background: rgba(94, 98, 104, 0.06); }
+    [data-palette="corporate-light"] .gh .hx-ring { stroke: rgba(94, 98, 104, 0.18); }
+    /* Beyaz kurumsal: hero fotoğrafı daha görünür — sol tarafta metin için perde, sağa doğru açılır */
+    [data-palette="corporate-light"] .hero .bg img { filter: saturate(0.5) brightness(1.02) contrast(1); }
+    [data-palette="corporate-light"] .hero__shade {
+      background:
+        linear-gradient(90deg, rgba(244, 244, 241, 0.84) 0%, rgba(244, 244, 241, 0.68) 38%, rgba(244, 244, 241, 0.3) 60%, rgba(244, 244, 241, 0.1) 100%),
+        linear-gradient(180deg, rgba(244, 244, 241, 0.5) 0%, rgba(244, 244, 241, 0) 22%),
+        linear-gradient(0deg, rgba(244, 244, 241, 0.6) 0%, rgba(244, 244, 241, 0) 26%);
+    }
+    /* Beyaz kurumsal: logoda amblem altın, yazılar Kauçuk Siyahı */
+    [data-palette="corporate-light"] .brand-title {
+      background: none; -webkit-background-clip: border-box; background-clip: border-box;
+      color: #17191C; -webkit-text-fill-color: #17191C;
+    }
+    [data-palette="corporate-light"] .brand-sub { color: #17191C; }

@@ -2,44 +2,7 @@
    Paletler sitedeki CSS değişkenlerini değiştirir; seçim tarayıcıda hatırlanır. */
 (() => {
   const PALETTES = [
-  {
-    "id": "anthracite",
-    "name": "Antrasit & Logo Altını",
-    "note": "Mevcut",
-    "sw": [
-      "#12171B",
-      "#1A2026",
-      "#C19743",
-      "#806025",
-      "#F3F4F1"
-    ],
-    "vars": {
-      "--dark": "#1A2026",
-      "--dark-deep": "#12171B",
-      "--dark-panel": "#222931",
-      "--steel": "#313B45",
-      "--dark-surface": "#1A2026",
-      "--ink": "#1A2026",
-      "--dark-rgb": "26, 32, 38",
-      "--dark-deep-rgb": "18, 23, 27",
-      "--dark-panel-rgb": "34, 41, 49",
-      "--ink-body": "#3A454C",
-      "--ink-muted": "#5F6A70",
-      "--fog": "#8F9BA2",
-      "--mist": "#C7D0D4",
-      "--bg-soft": "#F3F4F1",
-      "--bg-line": "#DFE1DC",
-      "--gold": "#C19743",
-      "--gold-rgb": "193, 151, 67",
-      "--gold-hover": "#D4AE5E",
-      "--gold-text": "#806025",
-      "--gold-tint": "#F8F3E6",
-      "--gold-line": "#E3D3AE",
-      "--gold-metal": "linear-gradient(115deg, #8A6F3C 0%, #A6894B 20%, #CDB26F 34%, #E0CA8E 44%, #C5A967 54%, #BD9E58 60%, #D7BD79 70%, #A08349 85%, #8B7342 100%)"
-    },
-    "stops": ["#A6894B", "#CDB26F", "#E0CA8E", "#BD9E58", "#A08349"]
-  },
-  {
+    {
       "id": "corporate",
       "name": "Kurumsal Kimlik",
       "note": "Kılavuz",
@@ -84,226 +47,185 @@
       ]
     },
     {
-    "id": "midnight",
-    "name": "Midnight & Champagne Gold",
-    "note": "",
-    "sw": [
-      "#172638",
-      "#C6A66B",
-      "#647586",
-      "#101B27",
-      "#F1F3F3"
-    ],
-    "vars": {
-      "--dark": "#172638",
-      "--dark-deep": "#101B27",
-      "--dark-panel": "#243243",
-      "--steel": "#374454",
-      "--dark-surface": "#172638",
-      "--ink": "#172638",
-      "--dark-rgb": "23, 38, 56",
-      "--dark-deep-rgb": "16, 27, 39",
-      "--dark-panel-rgb": "36, 50, 67",
-      "--ink-body": "#324253",
-      "--ink-muted": "#5C6C7B",
-      "--fog": "#8F9CA8",
-      "--mist": "#C4CBD1",
-      "--bg-soft": "#F1F3F3",
-      "--bg-line": "#D8DCDF",
-      "--gold": "#C6A66B",
-      "--gold-rgb": "198, 166, 107",
-      "--gold-hover": "#D1B889",
-      "--gold-text": "#796541",
-      "--gold-tint": "#F8F4ED",
-      "--gold-line": "#E5D7BC",
-      "--gold-metal": "linear-gradient(140deg, #988052 0%, #C6A66B 25%, #D9C39C 50%, #C6A66B 75%, #AA8F5C 100%)"
+      "id": "corporate-light",
+      "name": "Kurumsal Kimlik · Beyaz",
+      "note": "Kılavuz",
+      "sw": [
+        "#F4F4F1",
+        "#17191C",
+        "#BE9842",
+        "#5E6268"
+      ],
+      "vars": {
+        "--dark": "#17191C",
+        "--dark-deep": "#17191C",
+        "--dark-panel": "#17191C",
+        "--dark-surface": "#17191C",
+        "--ink": "#17191C",
+        "--dark-rgb": "23, 25, 28",
+        "--dark-deep-rgb": "23, 25, 28",
+        "--dark-panel-rgb": "23, 25, 28",
+        "--white": "#F4F4F1",
+        "--paper": "#F4F4F1",
+        "--bg-soft": "#F4F4F1",
+        "--ink-body": "#17191C",
+        "--ink-muted": "#5E6268",
+        "--mist": "rgba(244, 244, 241, 0.82)",
+        "--fog": "rgba(244, 244, 241, 0.6)",
+        "--steel": "#5E6268",
+        "--bg-line": "rgba(94, 98, 104, 0.24)",
+        "--gold": "#BE9842",
+        "--gold-rgb": "190, 152, 66",
+        "--gold-hover": "#C8A54E",
+        "--gold-text": "#5E6268",
+        "--gold-tint": "rgba(190, 152, 66, 0.12)",
+        "--gold-line": "rgba(190, 152, 66, 0.45)",
+        "--gold-metal": "linear-gradient(115deg, #8A6F3C 0%, #A6894B 20%, #CDB26F 34%, #E0CA8E 44%, #C5A967 54%, #BD9E58 60%, #D7BD79 70%, #A08349 85%, #8B7342 100%)"
+      },
+      "stops": [
+        "#A6894B",
+        "#CDB26F",
+        "#E0CA8E",
+        "#BD9E58",
+        "#A08349"
+      ]
     },
-    "stops": [
-      "#988052",
-      "#C6A66B",
-      "#D9C39C",
-      "#C6A66B",
-      "#AA8F5C"
-    ]
-  },
-  {
-    "id": "graphite",
-    "name": "Graphite & Antique Gold",
-    "note": "",
-    "sw": [
-      "#25292B",
-      "#B08D57",
-      "#747C80",
-      "#41494D",
-      "#F1EEE7"
-    ],
-    "vars": {
-      "--dark": "#25292B",
-      "--dark-deep": "#1A1D1E",
-      "--dark-panel": "#313537",
-      "--steel": "#41494D",
-      "--dark-surface": "#25292B",
-      "--ink": "#25292B",
-      "--dark-rgb": "37, 41, 43",
-      "--dark-deep-rgb": "26, 29, 30",
-      "--dark-panel-rgb": "49, 53, 55",
-      "--ink-body": "#414649",
-      "--ink-muted": "#63696D",
-      "--fog": "#9A9FA2",
-      "--mist": "#CACDCF",
-      "--bg-soft": "#F1EEE7",
-      "--bg-line": "#DAD9D4",
-      "--gold": "#B08D57",
-      "--gold-rgb": "176, 141, 87",
-      "--gold-hover": "#C0A479",
-      "--gold-text": "#79613C",
-      "--gold-tint": "#F6F1EB",
-      "--gold-line": "#DBCCB3",
-      "--gold-metal": "linear-gradient(140deg, #886D43 0%, #B08D57 25%, #CAB38E 50%, #B08D57 75%, #97794B 100%)"
+    {
+      "id": "anthracite",
+      "name": "Antrasit & Logo Altını",
+      "note": "Mevcut",
+      "sw": [
+        "#12171B",
+        "#1A2026",
+        "#C19743",
+        "#806025",
+        "#F3F4F1"
+      ],
+      "vars": {
+        "--dark": "#1A2026",
+        "--dark-deep": "#12171B",
+        "--dark-panel": "#222931",
+        "--steel": "#313B45",
+        "--dark-surface": "#1A2026",
+        "--ink": "#1A2026",
+        "--dark-rgb": "26, 32, 38",
+        "--dark-deep-rgb": "18, 23, 27",
+        "--dark-panel-rgb": "34, 41, 49",
+        "--ink-body": "#3A454C",
+        "--ink-muted": "#5F6A70",
+        "--fog": "#8F9BA2",
+        "--mist": "#C7D0D4",
+        "--bg-soft": "#F3F4F1",
+        "--bg-line": "#DFE1DC",
+        "--gold": "#C19743",
+        "--gold-rgb": "193, 151, 67",
+        "--gold-hover": "#D4AE5E",
+        "--gold-text": "#806025",
+        "--gold-tint": "#F8F3E6",
+        "--gold-line": "#E3D3AE",
+        "--gold-metal": "linear-gradient(115deg, #8A6F3C 0%, #A6894B 20%, #CDB26F 34%, #E0CA8E 44%, #C5A967 54%, #BD9E58 60%, #D7BD79 70%, #A08349 85%, #8B7342 100%)"
+      },
+      "stops": [
+        "#A6894B",
+        "#CDB26F",
+        "#E0CA8E",
+        "#BD9E58",
+        "#A08349"
+      ]
     },
-    "stops": [
-      "#886D43",
-      "#B08D57",
-      "#CAB38E",
-      "#B08D57",
-      "#97794B"
-    ]
-  },
-  {
-    "id": "petrol",
-    "name": "Deep Petrol & Satin Gold",
-    "note": "",
-    "sw": [
-      "#153B42",
-      "#C4A76C",
-      "#527A7C",
-      "#BFC9C8",
-      "#F0F3EF"
-    ],
-    "vars": {
-      "--dark": "#153B42",
-      "--dark-deep": "#0F292E",
-      "--dark-panel": "#22464C",
-      "--steel": "#36565C",
-      "--dark-surface": "#153B42",
-      "--ink": "#153B42",
-      "--dark-rgb": "21, 59, 66",
-      "--dark-deep-rgb": "15, 41, 46",
-      "--dark-panel-rgb": "34, 70, 76",
-      "--ink-body": "#294F54",
-      "--ink-muted": "#4B7072",
-      "--fog": "#9CB3B4",
-      "--mist": "#D0D7D6",
-      "--bg-soft": "#F0F3EF",
-      "--bg-line": "#D4DDDA",
-      "--gold": "#C4A76C",
-      "--gold-rgb": "196, 167, 108",
-      "--gold-hover": "#D0B989",
-      "--gold-text": "#766441",
-      "--gold-tint": "#F8F4ED",
-      "--gold-line": "#E4D7BD",
-      "--gold-metal": "linear-gradient(140deg, #978153 0%, #C4A76C 25%, #D7C49D 50%, #C4A76C 75%, #A9905D 100%)"
+    {
+      "id": "midnight",
+      "name": "Midnight & Champagne Gold",
+      "note": "",
+      "sw": [
+        "#172638",
+        "#C6A66B",
+        "#647586",
+        "#101B27",
+        "#F1F3F3"
+      ],
+      "vars": {
+        "--dark": "#172638",
+        "--dark-deep": "#101B27",
+        "--dark-panel": "#243243",
+        "--steel": "#374454",
+        "--dark-surface": "#172638",
+        "--ink": "#172638",
+        "--dark-rgb": "23, 38, 56",
+        "--dark-deep-rgb": "16, 27, 39",
+        "--dark-panel-rgb": "36, 50, 67",
+        "--ink-body": "#324253",
+        "--ink-muted": "#5C6C7B",
+        "--fog": "#8F9CA8",
+        "--mist": "#C4CBD1",
+        "--bg-soft": "#F1F3F3",
+        "--bg-line": "#D8DCDF",
+        "--gold": "#C6A66B",
+        "--gold-rgb": "198, 166, 107",
+        "--gold-hover": "#D1B889",
+        "--gold-text": "#796541",
+        "--gold-tint": "#F8F4ED",
+        "--gold-line": "#E5D7BC",
+        "--gold-metal": "linear-gradient(140deg, #988052 0%, #C6A66B 25%, #D9C39C 50%, #C6A66B 75%, #AA8F5C 100%)"
+      },
+      "stops": [
+        "#988052",
+        "#C6A66B",
+        "#D9C39C",
+        "#C6A66B",
+        "#AA8F5C"
+      ]
     },
-    "stops": [
-      "#978153",
-      "#C4A76C",
-      "#D7C49D",
-      "#C4A76C",
-      "#A9905D"
-    ]
-  },
-  {
-    "id": "forest",
-    "name": "Forest Green & Brass Gold",
-    "note": "",
-    "sw": [
-      "#263D35",
-      "#B49A65",
-      "#7B8272",
-      "#39443D",
-      "#D7D1C3"
-    ],
-    "vars": {
-      "--dark": "#263D35",
-      "--dark-deep": "#1B2B25",
-      "--dark-panel": "#324840",
-      "--steel": "#39443D",
-      "--dark-surface": "#263D35",
-      "--ink": "#263D35",
-      "--dark-rgb": "38, 61, 53",
-      "--dark-deep-rgb": "27, 43, 37",
-      "--dark-panel-rgb": "50, 72, 64",
-      "--ink-body": "#2D3831",
-      "--ink-muted": "#52574C",
-      "--fog": "#B0B4AA",
-      "--mist": "#D8DBD5",
-      "--bg-soft": "#D7D1C3",
-      "--bg-line": "#C6C3B4",
-      "--gold": "#B49A65",
-      "--gold-rgb": "180, 154, 101",
-      "--gold-hover": "#C3AE84",
-      "--gold-text": "#5F5236",
-      "--gold-tint": "#F6F3ED",
-      "--gold-line": "#DDD2BA",
-      "--gold-metal": "linear-gradient(140deg, #8B774E 0%, #B49A65 25%, #CDBB98 50%, #B49A65 75%, #9B8457 100%)"
-    },
-    "stops": [
-      "#8B774E",
-      "#B49A65",
-      "#CDBB98",
-      "#B49A65",
-      "#9B8457"
-    ]
-  },
-  {
-    "id": "carbon",
-    "name": "Carbon & Industrial Gold",
-    "note": "",
-    "sw": [
-      "#202629",
-      "#D0A443",
-      "#526878",
-      "#AEB7BA",
-      "#F3F4F1"
-    ],
-    "vars": {
-      "--dark": "#202629",
-      "--dark-deep": "#161B1D",
-      "--dark-panel": "#2C3235",
-      "--steel": "#3F4447",
-      "--dark-surface": "#202629",
-      "--ink": "#202629",
-      "--dark-rgb": "32, 38, 41",
-      "--dark-deep-rgb": "22, 27, 29",
-      "--dark-panel-rgb": "44, 50, 53",
-      "--ink-body": "#323D45",
-      "--ink-muted": "#526878",
-      "--fog": "#8F9DA7",
-      "--mist": "#B8C0C2",
-      "--bg-soft": "#F3F4F1",
-      "--bg-line": "#D6DBDB",
-      "--gold": "#D0A443",
-      "--gold-rgb": "208, 164, 67",
-      "--gold-hover": "#D9B669",
-      "--gold-text": "#7F6429",
-      "--gold-tint": "#F9F4E8",
-      "--gold-line": "#EAD6AA",
-      "--gold-metal": "linear-gradient(140deg, #A07E34 0%, #D0A443 25%, #E0C281 50%, #D0A443 75%, #B38D3A 100%)"
-    },
-    "stops": [
-      "#A07E34",
-      "#D0A443",
-      "#E0C281",
-      "#D0A443",
-      "#B38D3A"
-    ]
-  }
-];
+    {
+      "id": "graphite",
+      "name": "Graphite & Antique Gold",
+      "note": "",
+      "sw": [
+        "#25292B",
+        "#B08D57",
+        "#747C80",
+        "#41494D",
+        "#F1EEE7"
+      ],
+      "vars": {
+        "--dark": "#25292B",
+        "--dark-deep": "#1A1D1E",
+        "--dark-panel": "#313537",
+        "--steel": "#41494D",
+        "--dark-surface": "#25292B",
+        "--ink": "#25292B",
+        "--dark-rgb": "37, 41, 43",
+        "--dark-deep-rgb": "26, 29, 30",
+        "--dark-panel-rgb": "49, 53, 55",
+        "--ink-body": "#414649",
+        "--ink-muted": "#63696D",
+        "--fog": "#9A9FA2",
+        "--mist": "#CACDCF",
+        "--bg-soft": "#F1EEE7",
+        "--bg-line": "#DAD9D4",
+        "--gold": "#B08D57",
+        "--gold-rgb": "176, 141, 87",
+        "--gold-hover": "#C0A479",
+        "--gold-text": "#79613C",
+        "--gold-tint": "#F6F1EB",
+        "--gold-line": "#DBCCB3",
+        "--gold-metal": "linear-gradient(140deg, #886D43 0%, #B08D57 25%, #CAB38E 50%, #B08D57 75%, #97794B 100%)"
+      },
+      "stops": [
+        "#886D43",
+        "#B08D57",
+        "#CAB38E",
+        "#B08D57",
+        "#97794B"
+      ]
+    }
+  ];
   const KEY = 'mns_v1_palette';
+  const DEFAULT_ID = 'anthracite';
   const root = document.documentElement;
 
   const apply = (id) => {
-    const p = PALETTES.find((x) => x.id === id) || PALETTES[0];
+    const p = PALETTES.find((x) => x.id === id) || PALETTES.find((x) => x.id === DEFAULT_ID);
     // Önceki paletin, yeni palette olmayan değişkenlerini temizle
     PALETTES.forEach((q) => Object.keys(q.vars).forEach((k) => { if (!(k in p.vars)) root.style.removeProperty(k); }));
     Object.entries(p.vars).forEach(([k, v]) => root.style.setProperty(k, v));
@@ -322,7 +244,7 @@
 
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (_) {}
-  if (saved && saved !== PALETTES[0].id) apply(saved);
+  if (saved && saved !== DEFAULT_ID) apply(saved);
 
   const build = () => {
     const wrap = document.createElement('div');
@@ -360,7 +282,7 @@
     });
     document.addEventListener('click', (e) => { if (!wrap.contains(e.target) && !panel.hidden) setOpen(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { setOpen(false); btn.focus(); } });
-    apply(saved || PALETTES[0].id);
+    apply(saved || DEFAULT_ID);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
   else build();
