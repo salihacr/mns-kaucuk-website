@@ -91,6 +91,50 @@
       ]
     },
     {
+      "id": "corporate-light-plain",
+      "name": "Kurumsal Kimlik · Beyaz Sade",
+      "note": "Kılavuz",
+      "sw": [
+        "#F4F4F1",
+        "#17191C",
+        "#BE9842",
+        "#5E6268"
+      ],
+      "vars": {
+        "--dark": "#17191C",
+        "--dark-deep": "#17191C",
+        "--dark-panel": "#17191C",
+        "--dark-surface": "#17191C",
+        "--ink": "#17191C",
+        "--dark-rgb": "23, 25, 28",
+        "--dark-deep-rgb": "23, 25, 28",
+        "--dark-panel-rgb": "23, 25, 28",
+        "--white": "#F4F4F1",
+        "--paper": "#F4F4F1",
+        "--bg-soft": "#F4F4F1",
+        "--ink-body": "#17191C",
+        "--ink-muted": "#5E6268",
+        "--mist": "rgba(244, 244, 241, 0.82)",
+        "--fog": "rgba(244, 244, 241, 0.6)",
+        "--steel": "#5E6268",
+        "--bg-line": "rgba(94, 98, 104, 0.24)",
+        "--gold": "#BE9842",
+        "--gold-rgb": "190, 152, 66",
+        "--gold-hover": "#C8A54E",
+        "--gold-text": "#5E6268",
+        "--gold-tint": "rgba(190, 152, 66, 0.12)",
+        "--gold-line": "rgba(190, 152, 66, 0.45)",
+        "--gold-metal": "linear-gradient(115deg, #8A6F3C 0%, #A6894B 20%, #CDB26F 34%, #E0CA8E 44%, #C5A967 54%, #BD9E58 60%, #D7BD79 70%, #A08349 85%, #8B7342 100%)"
+      },
+      "stops": [
+        "#A6894B",
+        "#CDB26F",
+        "#E0CA8E",
+        "#BD9E58",
+        "#A08349"
+      ]
+    },
+    {
       "id": "anthracite",
       "name": "Antrasit & Logo Altını",
       "note": "Mevcut",
@@ -244,6 +288,20 @@
 
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (_) {}
+  // URL'deki ?palette= değeri her şeyin önüne geçer (paylaşılabilir bağlantı)
+  const urlPal = new URLSearchParams(window.location.search).get('palette');
+  if (urlPal && PALETTES.some((x) => x.id === urlPal)) {
+    saved = urlPal;
+    try { localStorage.setItem(KEY, urlPal); } catch (_) {}
+  }
+  // Seçilen paleti adres çubuğuna yaz (sayfa yeniden yüklenmez, geçmişe kayıt eklenmez)
+  const syncUrl = (id) => {
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set('palette', id);
+      window.history.replaceState(window.history.state, '', u.pathname + u.search + u.hash);
+    } catch (_) {}
+  };
   if (saved && saved !== DEFAULT_ID) apply(saved);
 
   const build = () => {
@@ -279,10 +337,13 @@
       if (!opt) return;
       const id = apply(opt.dataset.pal);
       try { localStorage.setItem(KEY, id); } catch (_) {}
+      syncUrl(id);
     });
     document.addEventListener('click', (e) => { if (!wrap.contains(e.target) && !panel.hidden) setOpen(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { setOpen(false); btn.focus(); } });
-    apply(saved || DEFAULT_ID);
+    const active = apply(saved || DEFAULT_ID);
+    // Kayıtlı bir seçim varsa ya da URL'deki değer geçersizse adresi aktif palete eşitle
+    if (saved || urlPal) syncUrl(active);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
   else build();
