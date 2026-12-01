@@ -471,7 +471,7 @@
     const comb = document.querySelector('.comb');
     if (!heroEl || !combCells.length || !heroBgs.length) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const INTERVAL = 7000;      // her sektör ekranda ~7 sn
+    const INTERVAL = 2500;      // her sektör ekranda ~2.5 sn
     const FIRST_DELAY = 4500;   // açılışta önce genel atölye görseli
     const RESUME_AFTER = 15000; // kullanıcı seçim yaparsa 15 sn bekle
     let i = -1, timer = null, hovering = false, inView = true, pausedUntil = 0;
@@ -488,7 +488,7 @@
       i = combCells.indexOf(cell);
       pausedUntil = Date.now() + RESUME_AFTER;
       bgWrap?.classList.add('is-fast');
-      setTimeout(() => bgWrap?.classList.remove('is-fast'), 1300);
+      setTimeout(() => bgWrap?.classList.remove('is-fast'), 700);
       schedule(RESUME_AFTER);
     };
     combCells.forEach((c) => {
