@@ -13,7 +13,7 @@
       heroEyebrow: "KAUÇUK · POLİÜRETAN · KALIP · TALAŞLI İMALAT",
       heroH1Top: "Kalıptan Seri Üretime.",
       heroH1Sub: "Özel Elastomerde Çözüm Ortağınız.",
-      heroLead: "Numune veya teknik resminizden başlayarak; kendi CNC kalıphanemiz, hidrolik pres parkurumuz ve Mitutoyo CMM ölçüm altyapımızla havacılık, savunma, denizcilik ve ağır sanayi için standart dışı kauçuk ve poliüretan parçaları tek çatı altında, ölçülebilir bir üretim disipliniyle üretiyoruz.",
+      heroLead: "Numuneden seri üretime; kendi CNC kalıphanemiz ve Mitutoyo CMM ölçümüyle havacılık, savunma ve ağır sanayi için özel kauçuk ve poliüretan parçalar.",
       heroCta1: "Projeniz İçin Teklif Alın",
       heroCta2: "Çalışma Sürecimiz",
       heroMeta: [
@@ -91,7 +91,7 @@
       heroEyebrow: "RUBBER · POLYURETHANE · TOOLING · CNC MACHINING",
       heroH1Top: "From Tooling to Series.",
       heroH1Sub: "Your Partner in Custom Elastomers.",
-      heroLead: "Starting from your physical sample or technical drawing, we manufacture custom rubber and polyurethane components under one roof with our in-house CNC mold shop, hydraulic press park, and Mitutoyo CMM metrology for aerospace, defense, marine, and heavy industry.",
+      heroLead: "From sample to series production: custom rubber and polyurethane parts for aerospace, defense and heavy industry, backed by our in-house CNC mold shop and Mitutoyo CMM metrology.",
       heroCta1: "Request a Project Quote",
       heroCta2: "Our Engineering Process",
       heroMeta: [
@@ -169,7 +169,7 @@
       heroEyebrow: "KAUTSCHUK · POLYURETHAN · FORMENBAU · CNC-FERTIGUNG",
       heroH1Top: "Vom Werkzeug zur Serie.",
       heroH1Sub: "Ihr Partner für Spezial-Elastomere.",
-      heroLead: "Ausgehend von Ihrem Muster oder Ihrer technischen Zeichnung fertigen wir mit eigenem CNC-Formenbau, hydraulischem Pressenpark und Mitutoyo-CMM-Messtechnik maßgeschneiderte Kautschuk- und Polyurethanbauteile unter einem Dach für Luftfahrt, Verteidigung, Schiffbau und Schwerindustrie.",
+      heroLead: "Vom Muster zur Serie: kundenspezifische Kautschuk- und Polyurethanteile für Luftfahrt, Verteidigung und Schwerindustrie – mit eigenem CNC-Formenbau und Mitutoyo-CMM-Messtechnik.",
       heroCta1: "Projektangebot anfordern",
       heroCta2: "Unser Fertigungsprozess",
       heroMeta: [
@@ -253,8 +253,7 @@
 
   function renderSteps(data) {
     panels.forEach((panel, i) => {
-      const [number, title, , description, output, gate] = data.steps[i];
-      panel.querySelector('.proc-card-no').textContent = number;
+      const [, title, , description, output, gate] = data.steps[i];
       panel.querySelector('h3').textContent = title;
       panel.querySelector('p').textContent = description;
       panel.querySelector('.g-box span').textContent = data.stepOutLabel;
@@ -581,7 +580,6 @@
   };
   const prodModal = document.getElementById('prodModal');
   const pmImg = document.getElementById('pmImg');
-  const pmCount = document.getElementById('pmCount');
   const pmTitle = document.getElementById('pmTitle');
   const pmDesc = document.getElementById('pmDesc');
   const pmMatLbl = document.getElementById('pmMatLbl');
@@ -602,7 +600,6 @@
     const ui = PM_UI[curLang] || PM_UI.tr;
     const [title, desc] = d.products[pmIdx] || ['', ''];
     if (pmImg) { pmImg.src = item.img; pmImg.alt = title; }
-    if (pmCount) pmCount.textContent = `${String(pmIdx + 1).padStart(2, '0')} / ${String(PROD_MEDIA.length).padStart(2, '0')}`;
     if (pmTitle) pmTitle.textContent = title;
     if (pmDesc) pmDesc.textContent = desc;
     if (pmMatLbl) pmMatLbl.textContent = ui.matLbl;
@@ -612,6 +609,7 @@
     if (pmThumbs) {
       pmThumbs.querySelectorAll('.pm-thumb').forEach((btn, i) => {
         btn.setAttribute('aria-selected', i === pmIdx ? 'true' : 'false');
+        btn.setAttribute('aria-label', (d.products[i] || [''])[0]);
       });
     }
   };
@@ -623,7 +621,7 @@
       b.className = 'pm-thumb';
       b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', 'false');
-      b.innerHTML = `<img src="${m.img}" alt="" loading="lazy" /><span>${String(i + 1).padStart(2, '0')}</span>`;
+      b.innerHTML = `<img src="${m.img}" alt="" loading="lazy" />`;
       b.addEventListener('click', () => renderProdModal(i));
       pmThumbs.appendChild(b);
     });

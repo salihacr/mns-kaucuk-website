@@ -48,7 +48,7 @@
     },
     {
       "id": "corporate-light-plain",
-      "name": "Kurumsal Kimlik · Beyaz Sade",
+      "name": "Kurumsal Kimlik · Beyaz",
       "note": "Kılavuz",
       "sw": [
         "#F4F4F1",
@@ -80,49 +80,6 @@
         "--gold-text": "#5E6268",
         "--gold-tint": "rgba(190, 152, 66, 0.12)",
         "--gold-line": "rgba(190, 152, 66, 0.45)",
-        "--gold-metal": "linear-gradient(115deg, #8A6F3C 0%, #A6894B 20%, #CDB26F 34%, #E0CA8E 44%, #C5A967 54%, #BD9E58 60%, #D7BD79 70%, #A08349 85%, #8B7342 100%)"
-      },
-      "stops": [
-        "#A6894B",
-        "#CDB26F",
-        "#E0CA8E",
-        "#BD9E58",
-        "#A08349"
-      ]
-    },
-    {
-      "id": "anthracite",
-      "name": "Antrasit & Logo Altını",
-      "note": "Mevcut",
-      "sw": [
-        "#12171B",
-        "#1A2026",
-        "#C19743",
-        "#806025",
-        "#F3F4F1"
-      ],
-      "vars": {
-        "--dark": "#1A2026",
-        "--dark-deep": "#12171B",
-        "--dark-panel": "#222931",
-        "--steel": "#313B45",
-        "--dark-surface": "#1A2026",
-        "--ink": "#1A2026",
-        "--dark-rgb": "26, 32, 38",
-        "--dark-deep-rgb": "18, 23, 27",
-        "--dark-panel-rgb": "34, 41, 49",
-        "--ink-body": "#3A454C",
-        "--ink-muted": "#5F6A70",
-        "--fog": "#8F9BA2",
-        "--mist": "#C7D0D4",
-        "--bg-soft": "#F3F4F1",
-        "--bg-line": "#DFE1DC",
-        "--gold": "#C19743",
-        "--gold-rgb": "193, 151, 67",
-        "--gold-hover": "#D4AE5E",
-        "--gold-text": "#806025",
-        "--gold-tint": "#F8F3E6",
-        "--gold-line": "#E3D3AE",
         "--gold-metal": "linear-gradient(115deg, #8A6F3C 0%, #A6894B 20%, #CDB26F 34%, #E0CA8E 44%, #C5A967 54%, #BD9E58 60%, #D7BD79 70%, #A08349 85%, #8B7342 100%)"
       },
       "stops": [
@@ -175,53 +132,10 @@
         "#C6A66B",
         "#AA8F5C"
       ]
-    },
-    {
-      "id": "graphite",
-      "name": "Graphite & Antique Gold",
-      "note": "",
-      "sw": [
-        "#25292B",
-        "#B08D57",
-        "#747C80",
-        "#41494D",
-        "#F1EEE7"
-      ],
-      "vars": {
-        "--dark": "#25292B",
-        "--dark-deep": "#1A1D1E",
-        "--dark-panel": "#313537",
-        "--steel": "#41494D",
-        "--dark-surface": "#25292B",
-        "--ink": "#25292B",
-        "--dark-rgb": "37, 41, 43",
-        "--dark-deep-rgb": "26, 29, 30",
-        "--dark-panel-rgb": "49, 53, 55",
-        "--ink-body": "#414649",
-        "--ink-muted": "#63696D",
-        "--fog": "#9A9FA2",
-        "--mist": "#CACDCF",
-        "--bg-soft": "#F1EEE7",
-        "--bg-line": "#DAD9D4",
-        "--gold": "#B08D57",
-        "--gold-rgb": "176, 141, 87",
-        "--gold-hover": "#C0A479",
-        "--gold-text": "#79613C",
-        "--gold-tint": "#F6F1EB",
-        "--gold-line": "#DBCCB3",
-        "--gold-metal": "linear-gradient(140deg, #886D43 0%, #B08D57 25%, #CAB38E 50%, #B08D57 75%, #97794B 100%)"
-      },
-      "stops": [
-        "#886D43",
-        "#B08D57",
-        "#CAB38E",
-        "#B08D57",
-        "#97794B"
-      ]
     }
   ];
   const KEY = 'mns_v1_palette';
-  const DEFAULT_ID = 'anthracite';
+  const DEFAULT_ID = 'corporate';
   const root = document.documentElement;
 
   const apply = (id) => {
@@ -258,7 +172,7 @@
       window.history.replaceState(window.history.state, '', u.pathname + u.search + u.hash);
     } catch (_) {}
   };
-  if (saved && saved !== DEFAULT_ID) apply(saved);
+  apply(saved || DEFAULT_ID);
 
   const build = () => {
     const wrap = document.createElement('div');
