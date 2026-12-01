@@ -1799,3 +1799,26 @@
       border-bottom-color: transparent;
     }
     [data-palette="corporate-light-plain"] .site-header:not(.is-scrolled) .top-ribbon { background: transparent; border-bottom-color: rgba(94, 98, 104, 0.14); }
+
+    /* Beyaz kurumsal temalar: bölümler arası ritim — Kâğıt Beyazı ile Çelik Grisi'nin çok hafif tonu dönüşümlü,
+       aralarında ince Çelik Grisi çizgi (yalnızca kılavuz renkleri) */
+    [data-palette^="corporate-light"] {
+      --kk-tint: linear-gradient(rgba(94, 98, 104, 0.07), rgba(94, 98, 104, 0.07)), #F4F4F1;
+      --kk-rule: 1px solid rgba(94, 98, 104, 0.16);
+    }
+    [data-palette^="corporate-light"] #urunler,
+    [data-palette^="corporate-light"] #sektorler,
+    [data-palette^="corporate-light"] #makaleler,
+    [data-palette^="corporate-light"] .mns-footer { background: var(--kk-tint); }
+    [data-palette^="corporate-light"] #surec,
+    [data-palette^="corporate-light"] #referanslar,
+    [data-palette^="corporate-light"] #iletisim { background: #F4F4F1; }
+    [data-palette^="corporate-light"] #urunler,
+    [data-palette^="corporate-light"] #surec,
+    [data-palette^="corporate-light"] #sektorler,
+    [data-palette^="corporate-light"] #referanslar,
+    [data-palette^="corporate-light"] #makaleler,
+    [data-palette^="corporate-light"] #iletisim,
+    [data-palette^="corporate-light"] .mns-footer { border-top: var(--kk-rule); border-bottom: 0; }
+    /* Kayan logo bandının kenar karartması zemine uysun */
+    [data-palette^="corporate-light"] .co-ref-row { -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
