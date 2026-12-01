@@ -957,7 +957,6 @@
     .co-ref-row.dir-l .co-ref-track { animation: coMqL 36s linear infinite; }
     .co-ref-row.dir-r .co-ref-track { animation: coMqR 40s linear infinite; }
     .co-ref-row.dir-s .co-ref-track { animation: coMqL 46s linear infinite; }
-    .co-ref-row:hover .co-ref-track { animation-play-state: paused; }
     @keyframes coMqL { from { transform: translateX(0); } to { transform: translateX(-25%); } }
     @keyframes coMqR { from { transform: translateX(-25%); } to { transform: translateX(0); } }
     @media (prefers-reduced-motion: reduce) {
