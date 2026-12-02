@@ -1,7 +1,7 @@
 (function () {
   const I18N = {
     tr: {
-      title: "MNS Kauçuk — v1 Kurumsal Sanayi · Bal Peteği Hero",
+      title: "MNS Kauçuk ve Makina | Özel Elastomer & Kauçuk Parça Üretimi",
       combCells: ["Havacılık", "Savunma Sanayi", "Denizcilik & Gemi İnşa", "Otomotiv", "Enerji & Proses", "Ağır Sanayi"],
       combCertName: "Sertifikalar",
       certModalK: "UAC INTERNATIONAL CERTIFICATION · APAC / NAC",
@@ -75,11 +75,10 @@
       ftIntro: "Kauçuk, poliüretan, CNC kalıp ve talaşlı imalat alanlarında tek çatı altında mühendislik çözümleri.",
       ftQuick: "Hızlı bağlantılar",
       ftContact: "İletişim",
-      ftCopy: "© 2026 MNS Kauçuk ve Makina · Tüm hakları saklıdır.",
-      ftBack: "Tasarım seçimine dön"
+      ftCopy: "© 2026 MNS Kauçuk ve Makina · Tüm hakları saklıdır."
     },
     en: {
-      title: "MNS Rubber & Machinery — Custom Elastomer & Honeycomb Hero",
+      title: "MNS Rubber & Machinery | Custom Elastomer & Rubber Parts Manufacturing",
       combCells: ["Aerospace", "Defense", "Marine & Shipbuilding", "Automotive", "Energy & Process", "Heavy Industry"],
       combCertName: "Certificates",
       certModalK: "UAC INTERNATIONAL CERTIFICATION · APAC / NAC",
@@ -153,11 +152,10 @@
       ftIntro: "Single-roof engineering solutions for custom rubber, polyurethane, CNC mold making, and precision machining.",
       ftQuick: "Quick links",
       ftContact: "Contact",
-      ftCopy: "© 2026 MNS Rubber & Machinery · All rights reserved.",
-      ftBack: "Back to design gallery"
+      ftCopy: "© 2026 MNS Rubber & Machinery · All rights reserved."
     },
     de: {
-      title: "MNS Kautschuk & Maschinenbau — Spezial-Elastomere & Waben-Hero",
+      title: "MNS Kautschuk & Maschinenbau | Spezial-Elastomere & Gummiformteile",
       combCells: ["Luftfahrt", "Verteidigung", "Schiffbau & Marine", "Automobil", "Energie & Prozess", "Schwerindustrie"],
       combCertName: "Zertifikate",
       certModalK: "UAC INTERNATIONAL CERTIFICATION · APAC / NAC",
@@ -231,8 +229,7 @@
       ftIntro: "Engineering-Lösungen aus einer Hand für Kautschuk, Polyurethan, CNC-Formenbau und Zerspanung.",
       ftQuick: "Schnellzugriff",
       ftContact: "Kontakt",
-      ftCopy: "© 2026 MNS Kautschuk & Maschinenbau · Alle Rechte vorbehalten.",
-      ftBack: "Zurück zur Designauswahl"
+      ftCopy: "© 2026 MNS Kautschuk & Maschinenbau · Alle Rechte vorbehalten."
     }
   };
 
@@ -409,8 +406,6 @@
     document.querySelectorAll('.mns-footer__links a').forEach((a, i) => { if (d.nav[i]) a.textContent = d.nav[i]; });
     const ftCopy = document.querySelector('.mns-footer__bottom span');
     if (ftCopy) ftCopy.textContent = d.ftCopy;
-    const ftBack = document.querySelector('.mns-footer__bottom a');
-    if (ftBack) ftBack.textContent = d.ftBack;
 
     document.querySelectorAll('.cell[data-s] .cell__name').forEach((el, i) => {
       if (d.combCells && d.combCells[i]) el.textContent = d.combCells[i];
@@ -565,13 +560,13 @@
 
   // Swiss-Industrial Product Gallery Lightbox
   const PROD_MEDIA = [
-    { img: '../assets/products/white-background/oring.webp', mat: 'EPDM · NBR · FKM' },
-    { img: '../assets/products/white-background/vibration.webp', mat: 'NR · CR · SBR' },
-    { img: '../assets/products/white-background/bellows.webp', mat: 'VMQ · FKM' },
-    { img: '../assets/products/white-background/rubber-metal.webp', mat: 'NBR · PU · NR' },
-    { img: '../assets/products/white-background/oil-seal.webp', mat: 'PU · FKM · NBR' },
-    { img: '../assets/products/white-background/extrusion.webp', mat: 'EPDM · CR · VMQ' },
-    { img: '../assets/products/white-background/rubber-metal-2.webp', mat: 'Çelik / Al · Elastomer' }
+    { img: 'assets/products/white-background/oring.webp', mat: 'EPDM · NBR · FKM' },
+    { img: 'assets/products/white-background/vibration.webp', mat: 'NR · CR · SBR' },
+    { img: 'assets/products/white-background/bellows.webp', mat: 'VMQ · FKM' },
+    { img: 'assets/products/white-background/rubber-metal.webp', mat: 'NBR · PU · NR' },
+    { img: 'assets/products/white-background/oil-seal.webp', mat: 'PU · FKM · NBR' },
+    { img: 'assets/products/white-background/extrusion.webp', mat: 'EPDM · CR · VMQ' },
+    { img: 'assets/products/white-background/rubber-metal-2.webp', mat: 'Çelik / Al · Elastomer' }
   ];
   const PM_UI = {
     tr: { matLbl: 'ELASTOMER GRUBU', procLbl: 'ÜRETİM KAPSAMI', proc: 'Numune / CAD · CNC Kalıp · CMM Onayı' },

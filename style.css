@@ -1,46 +1,47 @@
-@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url(../assets/fonts/instrument-sans-latin-standard-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url(../assets/fonts/instrument-sans-latin-ext-standard-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/barlow-condensed-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/barlow-condensed-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/barlow-condensed-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/barlow-condensed-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/barlow-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/barlow-condensed-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/barlow-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/barlow-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/barlow-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/barlow-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/barlow-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/barlow-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url(assets/fonts/instrument-sans-latin-standard-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url(assets/fonts/instrument-sans-latin-ext-standard-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/barlow-condensed-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/barlow-condensed-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/barlow-condensed-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/barlow-condensed-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/barlow-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/barlow-condensed-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/barlow-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/barlow-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/barlow-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/barlow-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/barlow-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/barlow-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
 
 :root {
+      /* Kurumsal kimlik renkleri (kılavuz): Kauçuk Siyahı #17191C, Altın #BE9842, Çelik Grisi #5E6268, Kâğıt Beyazı #F4F4F1 */
       /* Nötrler */
-      --white: #FFFFFF;
-      --paper: var(--white);
-      --bg-soft: #F3F4F1;
-      --bg-line: #DFE1DC;
-      /* Antrasit skalası (logo antrasiti #1A2026 baz) */
-      --dark-deep: #12171B;
-      --dark: #1A2026;
-      --dark-panel: #222931;
-      --steel: #313B45;
-      --dark-rgb: 26, 32, 38;
-      --dark-deep-rgb: 18, 23, 27;
-      --dark-panel-rgb: 34, 41, 49;
-      --dark-surface: var(--dark);
+      --white: #F4F4F1;
+      --paper: #F4F4F1;
+      --bg-soft: #F4F4F1;
+      --bg-line: rgba(94, 98, 104, 0.24);
+      /* Koyu tonlar */
+      --dark-deep: #17191C;
+      --dark: #17191C;
+      --dark-panel: #17191C;
+      --steel: #5E6268;
+      --dark-rgb: 23, 25, 28;
+      --dark-deep-rgb: 23, 25, 28;
+      --dark-panel-rgb: 23, 25, 28;
+      --dark-surface: #17191C;
       /* Metin */
-      --ink: var(--dark);
-      --ink-body: #3A454C;
-      --ink-muted: #5F6A70;
-      --fog: #8F9BA2;
-      --mist: #C7D0D4;
-      /* Altın skalası (logo altını #C19743 baz) */
-      --gold: #C19743;
-      --gold-rgb: 193, 151, 67;
-      --gold-hover: #D4AE5E;
-      --gold-text: #806025;
-      --gold-tint: #F8F3E6;
-      --gold-line: #E3D3AE;
+      --ink: #17191C;
+      --ink-body: #17191C;
+      --ink-muted: #5E6268;
+      --fog: rgba(244, 244, 241, 0.6);
+      --mist: rgba(244, 244, 241, 0.82);
+      /* Altın */
+      --gold: #BE9842;
+      --gold-rgb: 190, 152, 66;
+      --gold-hover: #C8A54E;
+      --gold-text: #5E6268;
+      --gold-tint: rgba(190, 152, 66, 0.12);
+      --gold-line: rgba(190, 152, 66, 0.45);
       /* Logo altın geçişi (mns-emblem-gold-gradient.svg ile aynı duraklar ve yön) */
       --gold-metal: linear-gradient(117deg, #C9A24E 0%, #E6C979 15%, #B48B37 100%);
       /* Logo altını: kartvizitteki varak amblemden ölçülen geçiş */
@@ -109,7 +110,7 @@
     .brand-emblem {
       width: 34px; height: 54px; flex-shrink: 0;
       display: block;
-      background: url('../assets/logos/mns/mns-emblem-gold-gradient.svg') center / contain no-repeat;
+      background: url('assets/logos/mns/mns-emblem-gold-gradient.svg') center / contain no-repeat;
     }
     .brand-text {
       display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center;
@@ -571,18 +572,18 @@
       display: flex; align-items: flex-end;
       font-size: 0.75rem; color: var(--ink-body);
     }
-    .media-aerospace { background: url('../assets/sectors/aerospace-960.webp') center / cover; }
-    .media-auto { background: url('../assets/sectors/automotive-960.webp') center / cover; }
-    .media-energy { background: url('../assets/sectors/energy-960.webp') center / cover; }
-    .media-oring { background: url('../assets/products/white-background/oring.webp') center / cover; }
-    .media-rubber-metal { background: url('../assets/products/white-background/rubber-metal.webp') center / cover; }
-    .media-vibration { background: url('../assets/products/white-background/vibration.webp') center / cover; }
-    .media-bellows { background: url('../assets/products/white-background/bellows.webp') center / cover; }
-    .media-extrusion { background: url('../assets/products/white-background/extrusion.webp') center / cover; }
-    .media-oil-seal { background: url('../assets/products/white-background/oil-seal.webp') center / cover; }
-    .media-cable { background: url('../assets/products/white-background/rubber-metal-2.webp') center / cover; }
-    .media-defense { background: url('../assets/sectors/defense-960.webp') center / cover; }
-    .media-machinery { background: url('../assets/sectors/heavy-industry-960.webp') center / cover; }
+    .media-aerospace { background: url('assets/sectors/aerospace-960.webp') center / cover; }
+    .media-auto { background: url('assets/sectors/automotive-960.webp') center / cover; }
+    .media-energy { background: url('assets/sectors/energy-960.webp') center / cover; }
+    .media-oring { background: url('assets/products/white-background/oring.webp') center / cover; }
+    .media-rubber-metal { background: url('assets/products/white-background/rubber-metal.webp') center / cover; }
+    .media-vibration { background: url('assets/products/white-background/vibration.webp') center / cover; }
+    .media-bellows { background: url('assets/products/white-background/bellows.webp') center / cover; }
+    .media-extrusion { background: url('assets/products/white-background/extrusion.webp') center / cover; }
+    .media-oil-seal { background: url('assets/products/white-background/oil-seal.webp') center / cover; }
+    .media-cable { background: url('assets/products/white-background/rubber-metal-2.webp') center / cover; }
+    .media-defense { background: url('assets/sectors/defense-960.webp') center / cover; }
+    .media-machinery { background: url('assets/sectors/heavy-industry-960.webp') center / cover; }
     .corp-ph[class*="media-"] { color: transparent; }
     .cap-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .cap-body h3 { margin: 0; font-size: 1.2rem; line-height: 1.22; color: var(--ink); }
@@ -1068,7 +1069,7 @@
     .menu-toggle[aria-expanded="true"] .burger-lines span:nth-child(2) { opacity: 0; transform: scaleX(0); }
     .menu-toggle[aria-expanded="true"] .burger-lines span:nth-child(3) { top: 6px; transform: rotate(-45deg); }
 
-    .media-marine { background-image: url("../assets/sectors/marine-960.webp") !important; background-size: cover; background-position: center; }
+    .media-marine { background-image: url("assets/sectors/marine-960.webp") !important; background-size: cover; background-position: center; }
 
     .sec-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .cap-meta { display: block; margin-top: 10px; font-size: 0.74rem; color: var(--gold-text); font-weight: 600; }
@@ -1136,58 +1137,6 @@
     @media (min-width: 1081px) { .hero { padding-top: 34px; } }
 
 
-    /* RENK PALETİ SEÇİCİ — sağ altta sabit buton */
-    .pal-fab { position: fixed; right: 24px; bottom: 24px; z-index: 1400; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
-    .pal-btn {
-      width: 56px; height: 56px; border-radius: 50%; border: 0;
-      display: inline-flex; align-items: center; justify-content: center;
-      background: var(--gold-metal); color: var(--dark-deep);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
-      transition: transform .2s ease, filter .2s ease;
-    }
-    .pal-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
-    .pal-btn svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
-    .pal-btn svg circle { fill: currentColor; stroke: none; }
-    .pal-fab.is-open .pal-btn { transform: rotate(-20deg); }
-    .pal-panel {
-      width: 300px; padding: 10px;
-      background: var(--dark-surface); color: var(--white);
-      border: 1px solid var(--steel); border-top: 3px solid var(--gold);
-      border-radius: var(--r-md);
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
-    }
-    .pal-panel[hidden] { display: none; }
-    .pal-panel__head {
-      display: flex; align-items: baseline; justify-content: space-between;
-      padding: 6px 8px 10px;
-      font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.05em; text-transform: uppercase;
-    }
-    .pal-panel__head small { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.1em; color: var(--fog); }
-    .pal-list { display: grid; gap: 2px; }
-    .pal-opt {
-      width: 100%; border: 0; background: transparent; color: var(--mist);
-      display: grid; grid-template-columns: auto minmax(0, 1fr) 16px; align-items: center; gap: 12px;
-      padding: 9px 8px; border-radius: var(--r-sm); text-align: left;
-      font-size: 0.86rem; font-weight: 500; line-height: 1.3;
-      transition: background .15s ease, color .15s ease;
-    }
-    .pal-opt:hover { background: rgba(255, 255, 255, 0.06); color: var(--white); }
-    .pal-opt.is-active { background: rgba(var(--gold-rgb), 0.14); color: var(--white); }
-    .pal-opt__dots { display: inline-flex; }
-    .pal-opt__dots i {
-      width: 16px; height: 16px; border-radius: 50%; display: block;
-      border: 1.5px solid var(--dark-surface); margin-left: -5px;
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28);
-    }
-    .pal-opt__dots i:first-child { margin-left: 0; }
-    .pal-opt__name em { font-style: normal; font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.08em; color: var(--gold); margin-left: 4px; text-transform: uppercase; }
-    .pal-opt__check { width: 16px; height: 16px; fill: none; stroke: var(--gold); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
-    .pal-opt.is-active .pal-opt__check { opacity: 1; }
-    @media (max-width: 520px) {
-      .pal-fab { right: 16px; bottom: 16px; }
-      .pal-btn { width: 50px; height: 50px; }
-      .pal-panel { width: min(300px, calc(100vw - 32px)); }
-    }
 
 
     /* SEKTÖR AYRINTI PENCERESİ */
@@ -1247,7 +1196,7 @@
     }
 
     /* Mobilde dokununca çıkan gri vurgu kutusunu kaldır */
-    .sec-card, .cap-card, .cell, .p-tab, .pal-btn, .pal-opt { -webkit-tap-highlight-color: transparent; }
+    .sec-card, .cap-card, .cell, .p-tab { -webkit-tap-highlight-color: transparent; }
 
     /* İLETİŞİM BLOĞU — solda metin + buton, sağda iletişim satırları */
     .cta-flex {
@@ -1295,9 +1244,9 @@
       transform: translateY(-50%);
       background: var(--gold);
       opacity: 0.16;
-      -webkit-mask: url('../assets/illustrations/cta-blueprint.svg') center / contain no-repeat, linear-gradient(90deg, transparent 0%, #000 42%);
+      -webkit-mask: url('assets/illustrations/cta-blueprint.svg') center / contain no-repeat, linear-gradient(90deg, transparent 0%, #000 42%);
       -webkit-mask-composite: source-in;
-      mask: url('../assets/illustrations/cta-blueprint.svg') center / contain no-repeat, linear-gradient(90deg, transparent 0%, #000 42%);
+      mask: url('assets/illustrations/cta-blueprint.svg') center / contain no-repeat, linear-gradient(90deg, transparent 0%, #000 42%);
       mask-composite: intersect;
     }
     @media (max-width: 900px) {
@@ -1469,7 +1418,6 @@
       .nav-bar.open .lang-trigger { height: 50px; padding: 0 14px; }
       .nav-bar.open .lang-menu { top: auto; bottom: calc(100% + 8px); right: auto; left: 0; }
       body.nav-open { overflow: hidden; }
-      body.nav-open .pal-fab { display: none; }
 
       /* Header 64px oldu: hero içeriğini buna göre konumla */
       .hero-grid { padding-top: 116px; }
@@ -1561,7 +1509,6 @@
       .m-bar__item { color: var(--white); background: rgba(255, 255, 255, 0.06); }
       .m-bar__item svg { color: var(--gold); }
       .m-bar__cta { color: var(--dark-deep); background: var(--gold-metal); }
-      body.mbar-on .pal-fab { bottom: 88px; transition: bottom 0.35s ease; }
       .mns-footer { padding-bottom: 28px; }
     }
     @media (prefers-reduced-motion: reduce) { .m-bar { transition: none; } }
@@ -1604,9 +1551,9 @@
         width: min(120vw, 720px); aspect-ratio: 600 / 900;
         background: var(--gold);
         opacity: 0.16;
-        -webkit-mask: url('../assets/illustrations/hero-blueprint-m.svg') center / contain no-repeat, linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+        -webkit-mask: url('assets/illustrations/hero-blueprint-m.svg') center / contain no-repeat, linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
         -webkit-mask-composite: source-in;
-        mask: url('../assets/illustrations/hero-blueprint-m.svg') center / contain no-repeat, linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+        mask: url('assets/illustrations/hero-blueprint-m.svg') center / contain no-repeat, linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
         mask-composite: intersect;
       }
     }
@@ -1700,174 +1647,51 @@
     .mns-footer { background: var(--dark-deep); border-top-color: rgba(255, 255, 255, 0.06); }
     .closing-screen { background: var(--dark-deep); }
 
-    /* KURUMSAL KİMLİK paleti: yalnızca kılavuz renkleri.
+    /* Kurumsal kimlik: yalnızca kılavuz renkleri.
        Beyaz zeminli ürün fotoğrafları Kâğıt Beyazı'na karışsın (saf beyaz kalmasın). */
-    [data-palette="corporate"] .cap-card .corp-ph[class*="media-"],
-    [data-palette="corporate"] .pm-stage img,
-    [data-palette="corporate"] .pm-thumb img { mix-blend-mode: multiply; }
-    [data-palette="corporate"] .cap-card, [data-palette="corporate"] .proc-card,
-    [data-palette="corporate"] .mat-strip, [data-palette="corporate"] .blog-card { border-color: rgba(94, 98, 104, 0.24); }
-    [data-palette="corporate"] .sec-card { box-shadow: 0 0 0 1px rgba(94, 98, 104, 0.35); }
-
-    /* ===== KURUMSAL KİMLİK · BEYAZ: koyu bölümler Kâğıt Beyazı'na döner (yalnızca kılavuz renkleri) ===== */
-    [data-palette^="corporate-light"] .site-header,
-    [data-palette^="corporate-light"] .hero,
-    [data-palette^="corporate-light"] .sectors-dark,
-    [data-palette^="corporate-light"] .closing-screen,
-    [data-palette^="corporate-light"] .cta-band,
-    [data-palette^="corporate-light"] .mns-footer,
-    [data-palette^="corporate-light"] .m-bar {
-      --dark: #F4F4F1; --dark-deep: #F4F4F1; --dark-panel: #F4F4F1; --dark-surface: #F4F4F1;
-      --dark-rgb: 244, 244, 241; --dark-deep-rgb: 244, 244, 241; --dark-panel-rgb: 244, 244, 241;
-      --white: #17191C; --mist: rgba(23, 25, 28, 0.82); --fog: #5E6268; --steel: rgba(94, 98, 104, 0.35);
-    }
-    /* Fotoğraflı ve üst katman öğeler koyu kalır */
-    [data-palette^="corporate-light"] .comb,
-    [data-palette^="corporate-light"] .sec-card,
-    [data-palette^="corporate-light"] .sm-bg,
-    [data-palette^="corporate-light"] .pm-bg,
-    [data-palette^="corporate-light"] .pal-fab {
-      --dark: #17191C; --dark-deep: #17191C; --dark-panel: #17191C; --dark-surface: #17191C;
-      --dark-rgb: 23, 25, 28; --dark-deep-rgb: 23, 25, 28; --dark-panel-rgb: 23, 25, 28;
-      --white: #F4F4F1; --mist: rgba(244, 244, 241, 0.82); --fog: rgba(244, 244, 241, 0.6); --steel: #5E6268;
-    }
-    /* Altın butonlarda yazı her zaman Kauçuk Siyahı */
-    [data-palette^="corporate-light"] .btn-gold,
-    [data-palette^="corporate-light"] .btn-gold-lg,
-    [data-palette^="corporate-light"] .m-bar__cta { color: #17191C; }
-    /* Beyaz saydam çizgiler açık zeminde Çelik Grisi saydamına */
-    [data-palette^="corporate-light"] .site-header.is-scrolled { border-bottom-color: rgba(94, 98, 104, 0.2); box-shadow: 0 8px 24px rgba(23, 25, 28, 0.08); }
-    [data-palette^="corporate-light"] .lang-trigger { border-color: rgba(94, 98, 104, 0.35); }
-    [data-palette^="corporate-light"] .lang-trigger:hover,
-    [data-palette^="corporate-light"] .lang-dd.is-open .lang-trigger { background: rgba(94, 98, 104, 0.08); }
-    [data-palette^="corporate-light"] .lang-opt:hover { background: rgba(94, 98, 104, 0.1); }
-    [data-palette^="corporate-light"] .brand-sub { color: #5E6268; }
-    [data-palette^="corporate-light"] .hero .bg img { filter: saturate(0.35) brightness(1.08) contrast(0.95); }
-    [data-palette^="corporate-light"] .hero h1, [data-palette^="corporate-light"] .hero-lead { text-shadow: none; }
-    [data-palette^="corporate-light"] .cta-contact { border-top-color: rgba(94, 98, 104, 0.25); }
-    [data-palette^="corporate-light"] .cta-line { border-bottom-color: rgba(94, 98, 104, 0.2); }
-    [data-palette^="corporate-light"] .mns-footer { border-top: 1px solid rgba(94, 98, 104, 0.2); }
-    [data-palette^="corporate-light"] .mns-footer__bottom { border-top-color: rgba(94, 98, 104, 0.2); }
-    [data-palette^="corporate-light"] .car-dots--dark button { background: rgba(94, 98, 104, 0.3); }
-    [data-palette^="corporate-light"] .car-dots--dark button.is-active { background: #BE9842; }
-    [data-palette^="corporate-light"] .ha-secondary { border-color: rgba(94, 98, 104, 0.35); background: transparent; }
-    [data-palette^="corporate-light"] .m-bar { border-color: rgba(94, 98, 104, 0.2); box-shadow: 0 14px 36px rgba(23, 25, 28, 0.14); }
-    [data-palette^="corporate-light"] .m-bar__item { background: rgba(94, 98, 104, 0.08); }
-    [data-palette^="corporate-light"] .nav-bar.open .nav-links li { border-bottom-color: rgba(94, 98, 104, 0.2); }
-    [data-palette^="corporate-light"] .site-header:has(.nav-bar.open) { border-bottom-color: rgba(94, 98, 104, 0.2) !important; }
-    [data-palette^="corporate-light"] .sectors-dark { border-top: 1px solid rgba(94, 98, 104, 0.15); border-bottom: 1px solid rgba(94, 98, 104, 0.15); }
-    [data-palette^="corporate-light"] .top-ribbon { --white: #F4F4F1; border-bottom-color: rgba(94, 98, 104, 0.2); }
-    [data-palette^="corporate-light"] .gh--f { background: rgba(94, 98, 104, 0.06); }
-    [data-palette^="corporate-light"] .gh .hx-ring { stroke: rgba(94, 98, 104, 0.18); }
-    /* Beyaz kurumsal: hero fotoğrafı daha görünür — sol tarafta metin için perde, sağa doğru açılır */
-    [data-palette^="corporate-light"] .hero .bg img { filter: saturate(0.5) brightness(1.02) contrast(1); }
-    [data-palette^="corporate-light"] .hero__shade {
-      background:
-        linear-gradient(90deg, rgba(244, 244, 241, 0.84) 0%, rgba(244, 244, 241, 0.68) 38%, rgba(244, 244, 241, 0.3) 60%, rgba(244, 244, 241, 0.1) 100%),
-        linear-gradient(180deg, rgba(244, 244, 241, 0.5) 0%, rgba(244, 244, 241, 0) 22%),
-        linear-gradient(0deg, rgba(244, 244, 241, 0.6) 0%, rgba(244, 244, 241, 0) 26%);
-    }
-    /* Beyaz kurumsal: logoda amblem altın, yazılar Kauçuk Siyahı */
-    [data-palette^="corporate-light"] .brand-title { color: #17191C; }
-    [data-palette^="corporate-light"] .brand-sub { color: #17191C; }
-
-    /* Beyaz kurumsal: menü fotoğrafın üstünde de net okunsun — her zaman açık buzlu zemin, koyu yazılar */
-    [data-palette^="corporate-light"] .site-header,
-    [data-palette^="corporate-light"] .site-header.is-scrolled {
-      background: rgba(244, 244, 241, 0.92);
-      -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
-      border-bottom: 1px solid rgba(94, 98, 104, 0.18);
-    }
-    [data-palette^="corporate-light"] .site-header.is-scrolled { box-shadow: 0 8px 24px rgba(23, 25, 28, 0.08); }
-    [data-palette^="corporate-light"] .nav-links { color: #17191C; }
-    [data-palette^="corporate-light"] .nav-links a:hover { color: #BE9842; }
-    [data-palette^="corporate-light"] .lang-trigger { color: #17191C; }
-
-    /* KURUMSAL KİMLİK · BEYAZ SADE: hero'da arka plan fotoğrafı yok — düz Kâğıt Beyazı */
-    [data-palette="corporate-light-plain"] .hero__bg,
-    [data-palette="corporate-light-plain"] .hero__shade { display: none; }
-    [data-palette="corporate-light-plain"] .hero { background: #F4F4F1; }
-    [data-palette="corporate-light-plain"] .site-header,
-    [data-palette="corporate-light-plain"] .site-header.is-scrolled { background: rgba(244, 244, 241, 0.94); }
-    /* Beyaz Sade: sayfa başında menü hero ile bütün (şeffaf, çizgisiz); kaydırınca buzlu zemin geri gelir */
-    [data-palette="corporate-light-plain"] .site-header:not(.is-scrolled) {
-      background: transparent;
-      -webkit-backdrop-filter: none; backdrop-filter: none;
-      border-bottom-color: transparent;
-    }
-    [data-palette="corporate-light-plain"] .site-header:not(.is-scrolled) .top-ribbon { background: transparent; border-bottom-color: rgba(94, 98, 104, 0.14); }
-
-    /* Beyaz kurumsal temalar: bölümler arası ritim — Kâğıt Beyazı ile Çelik Grisi'nin çok hafif tonu dönüşümlü,
-       aralarında ince Çelik Grisi çizgi (yalnızca kılavuz renkleri) */
-    [data-palette^="corporate-light"] {
-      --kk-tint: linear-gradient(rgba(94, 98, 104, 0.07), rgba(94, 98, 104, 0.07)), #F4F4F1;
-      --kk-rule: 1px solid rgba(94, 98, 104, 0.16);
-    }
-    [data-palette^="corporate-light"] #urunler,
-    [data-palette^="corporate-light"] #sektorler,
-    [data-palette^="corporate-light"] #makaleler,
-    [data-palette^="corporate-light"] .mns-footer { background: var(--kk-tint); }
-    [data-palette^="corporate-light"] #surec,
-    [data-palette^="corporate-light"] #referanslar,
-    [data-palette^="corporate-light"] #iletisim { background: #F4F4F1; }
-    [data-palette^="corporate-light"] #urunler,
-    [data-palette^="corporate-light"] #surec,
-    [data-palette^="corporate-light"] #sektorler,
-    [data-palette^="corporate-light"] #referanslar,
-    [data-palette^="corporate-light"] #makaleler,
-    [data-palette^="corporate-light"] #iletisim,
-    [data-palette^="corporate-light"] .mns-footer { border-top: var(--kk-rule); border-bottom: 0; }
-    /* Kayan logo bandının kenar karartması zemine uysun */
-    [data-palette^="corporate-light"] .co-ref-row { -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-
-    /* Beyaz temalar: hero zemini peteğe doğru hafif koyulaşan gradyan + peteğin arkasında altın ışıma,
-       arka plandaki boş petek çizgileri biraz daha belirgin (yalnızca kılavuz renkleri) */
-    [data-palette="corporate-light-plain"] .hero {
-      background:
-        radial-gradient(34% 48% at 74% 52%, rgba(190, 152, 66, 0.14), transparent 72%),
-        linear-gradient(90deg, rgba(94, 98, 104, 0) 0%, rgba(94, 98, 104, 0) 34%, rgba(94, 98, 104, 0.10) 62%, rgba(94, 98, 104, 0.20) 100%),
-        #F4F4F1;
-    }
-    [data-palette="corporate-light-plain"] .gh .hx-ring { stroke: rgba(94, 98, 104, 0.3); }
-    [data-palette="corporate-light-plain"] .gh--f { background: rgba(94, 98, 104, 0.09); }
-    [data-palette="corporate-light-plain"] .comb { filter: drop-shadow(0 18px 34px rgba(23, 25, 28, 0.28)); }
+    :root .cap-card .corp-ph[class*="media-"],
+    :root .pm-stage img,
+    :root .pm-thumb img { mix-blend-mode: multiply; }
+    :root .cap-card, :root .proc-card,
+    :root .mat-strip, :root .blog-card { border-color: rgba(94, 98, 104, 0.24); }
+    :root .sec-card { box-shadow: 0 0 0 1px rgba(94, 98, 104, 0.35); }
 
 /* Kaydırınca beyaz menü: zemin beyaz, yazılar Kauçuk Siyahı (#17191C), üzerine gelince Çelik Grisi (#5E6268).
    Logo amblemi altın kalır, logo yazıları siyah. Mobilde menü açıkken koyu tam ekran panel aynen kalır. */
-:root:not([data-palette^="corporate-light"]) .site-header.is-scrolled:not(:has(.nav-bar.open)) {
+:root .site-header.is-scrolled:not(:has(.nav-bar.open)) {
   background: rgba(255, 255, 255, 0.96);
   border-bottom-color: rgba(94, 98, 104, 0.18);
   box-shadow: 0 8px 24px rgba(23, 25, 28, 0.08);
 }
-:root:not([data-palette^="corporate-light"]) .site-header.is-scrolled:not(:has(.nav-bar.open)) .nav-links,
-:root:not([data-palette^="corporate-light"]) .site-header.is-scrolled:not(:has(.nav-bar.open)) .brand-sub,
-:root:not([data-palette^="corporate-light"]) .site-header.is-scrolled:not(:has(.nav-bar.open)) .menu-toggle,
-:root:not([data-palette^="corporate-light"]) .site-header.is-scrolled:not(:has(.nav-bar.open)) .lang-trigger {
+:root .site-header.is-scrolled:not(:has(.nav-bar.open)) .nav-links,
+:root .site-header.is-scrolled:not(:has(.nav-bar.open)) .brand-sub,
+:root .site-header.is-scrolled:not(:has(.nav-bar.open)) .menu-toggle,
+:root .site-header.is-scrolled:not(:has(.nav-bar.open)) .lang-trigger {
   color: #17191C;
 }
-:root:not([data-palette^="corporate-light"]) .site-header.is-scrolled:not(:has(.nav-bar.open)) .brand-title { color: #17191C; }
-:root:not([data-palette^="corporate-light"]) .site-header.is-scrolled:not(:has(.nav-bar.open)) .nav-links a:hover,
-:root:not([data-palette^="corporate-light"]) .site-header.is-scrolled:not(:has(.nav-bar.open)) .menu-toggle:hover { color: #5E6268; }
-:root:not([data-palette^="corporate-light"]) .site-header.is-scrolled:not(:has(.nav-bar.open)) .lang-trigger { border-color: rgba(94, 98, 104, 0.35); }
-:root:not([data-palette^="corporate-light"]) .site-header.is-scrolled:not(:has(.nav-bar.open)) .lang-trigger:hover,
-:root:not([data-palette^="corporate-light"]) .site-header.is-scrolled:not(:has(.nav-bar.open)) .lang-dd.is-open .lang-trigger {
+:root .site-header.is-scrolled:not(:has(.nav-bar.open)) .brand-title { color: #17191C; }
+:root .site-header.is-scrolled:not(:has(.nav-bar.open)) .nav-links a:hover,
+:root .site-header.is-scrolled:not(:has(.nav-bar.open)) .menu-toggle:hover { color: #5E6268; }
+:root .site-header.is-scrolled:not(:has(.nav-bar.open)) .lang-trigger { border-color: rgba(94, 98, 104, 0.35); }
+:root .site-header.is-scrolled:not(:has(.nav-bar.open)) .lang-trigger:hover,
+:root .site-header.is-scrolled:not(:has(.nav-bar.open)) .lang-dd.is-open .lang-trigger {
   background: rgba(94, 98, 104, 0.08); color: #5E6268;
 }
 
 /* Üst iletişim şeridi: beyaz bant yerine hero ile bütün — şeffaf zemin, ince soluk çizgi, soluk açık yazılar */
-:root:not([data-palette^="corporate-light"]) .top-ribbon {
+:root .top-ribbon {
   background: transparent;
   color: rgba(255, 255, 255, 0.62);
   border-bottom-color: rgba(255, 255, 255, 0.1);
 }
-:root:not([data-palette^="corporate-light"]) .top-ribbon__loc { color: rgba(255, 255, 255, 0.5); }
-:root:not([data-palette^="corporate-light"]) .top-ribbon__links a { color: rgba(255, 255, 255, 0.72); }
-:root:not([data-palette^="corporate-light"]) .top-ribbon__links a:hover { color: #E6C979; }
-:root:not([data-palette^="corporate-light"]) .top-ribbon__links svg { stroke: #C9A24E; }
-:root:not([data-palette^="corporate-light"]) .top-ribbon__links .social-links--ribbon { border-left-color: rgba(255, 255, 255, 0.16); }
-:root:not([data-palette^="corporate-light"]) .top-ribbon__links .social-link { color: rgba(255, 255, 255, 0.55); }
-:root:not([data-palette^="corporate-light"]) .top-ribbon__links .social-link:hover { color: #E6C979; }
-:root:not([data-palette^="corporate-light"]) .top-ribbon__links .social-link svg { stroke: currentColor; }
+:root .top-ribbon__loc { color: rgba(255, 255, 255, 0.5); }
+:root .top-ribbon__links a { color: rgba(255, 255, 255, 0.72); }
+:root .top-ribbon__links a:hover { color: #E6C979; }
+:root .top-ribbon__links svg { stroke: #C9A24E; }
+:root .top-ribbon__links .social-links--ribbon { border-left-color: rgba(255, 255, 255, 0.16); }
+:root .top-ribbon__links .social-link { color: rgba(255, 255, 255, 0.55); }
+:root .top-ribbon__links .social-link:hover { color: #E6C979; }
+:root .top-ribbon__links .social-link svg { stroke: currentColor; }
 
 /* Mobil menü açılışı: başlığın backdrop-filter geçişi sürerken position:fixed alt butonlar (Teklif Alın, dil)
    başlığa göre konumlanıp yukarıdan aşağı "uçuyordu". Menü açıkken geçişi kapat; alt iletişim çubuğunu da anında gizle. */
@@ -1876,6 +1700,5 @@
   body.nav-open .m-bar { transition: none; visibility: hidden; }
 }
 
-/* Kaydırınca beyaz menü ve beyaz paletler: yazı logosu düz siyah */
-:root:not([data-palette^="corporate-light"]) .site-header.is-scrolled:not(:has(.nav-bar.open)) .brand-title svg path,
-[data-palette^="corporate-light"] .brand-title svg path { fill: currentColor; }
+/* Kaydırınca beyaz menü: yazı logosu düz siyah */
+:root .site-header.is-scrolled:not(:has(.nav-bar.open)) .brand-title svg path { fill: currentColor; }
