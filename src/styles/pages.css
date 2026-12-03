@@ -1,0 +1,459 @@
+/* ==========================================================================
+   MNS Kauçuk — İç Sayfalar (Hakkımızda & Ürünler) — pages.css
+   Kurumsal Kimlik paleti: #17191C · #BE9842 · #5E6268 · #F4F4F1
+   ========================================================================== */
+
+.page-inner {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Aktif menü öğesi vurgusu (tüm alt sayfalarda ortak) */
+.nav-links a[aria-current="page"] {
+  color: var(--gold-hover);
+}
+.site-header.is-scrolled:not(:has(.nav-bar.open)) .nav-links a[aria-current="page"] {
+  color: #9A782C;
+}
+
+/* ==========================================================================
+   İÇ SAYFA HERO BANDI
+   ========================================================================== */
+.pg-hero {
+  position: relative;
+  background: var(--dark-deep);
+  color: var(--white);
+  padding: clamp(136px, 15vh, 168px) 0 clamp(56px, 7.5vh, 84px);
+  overflow: hidden;
+  isolation: isolate;
+}
+.pg-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 65% at 85% 25%, rgba(var(--gold-rgb), 0.14), transparent 72%),
+    radial-gradient(35% 50% at 10% 90%, rgba(94, 98, 104, 0.16), transparent 70%);
+}
+.pg-hero__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(244, 244, 241, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 244, 241, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(75% 80% at 70% 35%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(75% 80% at 70% 35%, #000 0%, transparent 78%);
+}
+.pg-hero__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.pg-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fog);
+}
+.pg-crumbs a {
+  color: var(--mist);
+  transition: color 0.16s ease;
+}
+.pg-crumbs a:hover {
+  color: var(--gold-hover);
+}
+.pg-crumbs span[aria-hidden] {
+  color: rgba(var(--gold-rgb), 0.55);
+}
+.pg-crumbs__cur {
+  color: var(--gold-hover);
+}
+
+.pg-hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--white);
+  max-width: 19ch;
+}
+.pg-hero h1 strong {
+  font-weight: 800;
+  color: var(--gold-hover);
+}
+.pg-lead {
+  margin: 20px 0 0;
+  max-width: 62ch;
+  font-size: clamp(1.02rem, 1.25vw, 1.15rem);
+  line-height: 1.65;
+  color: var(--mist);
+}
+
+/* ==========================================================================
+   HAKKIMIZDA — Özet Sayı Şeridi + Mühendislik Yaklaşımı + ISO Bandı + Tesisler
+   ========================================================================== */
+.ab-stats {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--bg-line);
+}
+.ab-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.ab-stat {
+  padding: 28px 24px;
+  border-right: 1px solid var(--bg-line);
+}
+.ab-stat:first-child { padding-left: 0; }
+.ab-stat:last-child { border-right: 0; padding-right: 0; }
+.ab-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.ab-stat span {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.pg-sec {
+  padding: clamp(48px, 7vh, 84px) 0;
+}
+.pg-sec--dark {
+  background: var(--dark);
+  color: var(--white);
+}
+.pg-sec--tint {
+  background: rgba(94, 98, 104, 0.06);
+  border-top: 1px solid var(--bg-line);
+  border-bottom: 1px solid var(--bg-line);
+}
+
+.ab-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: start;
+}
+.ab-story h2 {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.04;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.ab-story h2 strong {
+  font-weight: 800;
+  color: #9A782C;
+}
+.ab-story p {
+  margin: 0 0 16px;
+  font-size: 1.04rem;
+  line-height: 1.74;
+  color: var(--ink-body);
+}
+.ab-story p:last-child { margin-bottom: 0; }
+
+.ab-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.ab-pillar {
+  background: #FFFFFF;
+  border: 1px solid var(--bg-line);
+  border-top: 2px solid var(--dark);
+  border-radius: var(--r-md);
+  padding: 22px;
+}
+.ab-pillar span {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #9A782C;
+  margin-bottom: 8px;
+}
+.ab-pillar h3 {
+  margin: 0 0 8px;
+  font-size: 1.14rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.ab-pillar p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: var(--ink-muted);
+}
+
+/* ISO Sertifikaları Bandı */
+.iso-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 32px;
+}
+.iso-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.iso-head p {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--mist);
+  font-size: 0.96rem;
+}
+.iso-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+.iso-card {
+  background: rgba(244, 244, 241, 0.04);
+  border: 1px solid rgba(var(--gold-rgb), 0.3);
+  border-top: 2px solid var(--gold);
+  border-radius: var(--r-md);
+  padding: 20px 18px;
+}
+.iso-card strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: var(--gold-hover);
+  margin-bottom: 6px;
+}
+.iso-card span {
+  display: block;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--mist);
+}
+
+/* Tesisler */
+.fac-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: 760px;
+  gap: 20px;
+}
+.fac-card {
+  background: #FFFFFF;
+  border: 1px solid var(--bg-line);
+  border-radius: var(--r-md);
+  padding: 28px;
+}
+.fac-card__k {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #9A782C;
+  margin-bottom: 8px;
+}
+.fac-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.35rem;
+  color: var(--ink);
+}
+.fac-card p {
+  margin: 0 0 14px;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--ink-body);
+}
+.fac-card address {
+  font-style: normal;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  padding-top: 12px;
+  border-top: 1px solid var(--bg-line);
+}
+
+/* ==========================================================================
+   ÜRÜNLER — Filtre + Katalog Grid + Malzeme Şeridi
+   ========================================================================== */
+.prd-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.prd-filter {
+  border: 1px solid rgba(94, 98, 104, 0.3);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 9px 15px;
+  border-radius: var(--r-sm);
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.prd-filter:hover {
+  border-color: var(--gold);
+}
+.prd-filter.is-active {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: var(--gold-hover);
+}
+
+.prd-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.prd-card {
+  background: #FFFFFF;
+  border: 1px solid var(--bg-line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.prd-card[hidden] {
+  display: none;
+}
+.prd-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(23, 25, 28, 0.08);
+}
+.prd-card__media {
+  aspect-ratio: 4 / 3;
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  border-bottom: 1px solid var(--bg-line);
+}
+.prd-card__media img {
+  max-width: 86%;
+  max-height: 86%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.prd-card__body {
+  padding: 22px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.prd-card__mat {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #9A782C;
+  margin-bottom: 8px;
+}
+.prd-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.28rem;
+  line-height: 1.24;
+  color: var(--ink);
+}
+.prd-card p {
+  margin: 0 0 18px;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  flex: 1;
+}
+.prd-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+.prd-card__cta:hover {
+  color: #9A782C;
+}
+
+/* Malzeme rehberi grid */
+.mat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.mat-card {
+  background: #FFFFFF;
+  border: 1px solid var(--bg-line);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  padding: 20px 20px 18px;
+}
+.mat-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.mat-card strong {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--ink);
+}
+.mat-card span {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #9A782C;
+}
+.mat-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .ab-stats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ab-stat { padding: 20px 18px; border-bottom: 1px solid var(--bg-line); }
+  .ab-stat:nth-child(2n) { border-right: 0; }
+  .ab-stat:first-child { padding-left: 18px; }
+  .ab-split { grid-template-columns: 1fr; }
+  .iso-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prd-grid, .mat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 820px) {
+  .pg-hero { padding: 96px 0 44px; }
+  .pg-hero h1 { font-size: clamp(2.15rem, 9.5vw, 3rem); }
+  .ab-pillars, .fac-grid, .prd-grid, .mat-grid, .iso-grid { grid-template-columns: 1fr; }
+}

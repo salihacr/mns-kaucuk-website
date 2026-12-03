@@ -1,17 +1,35 @@
 # MNS Kauçuk — Web Sitesi
 
-MNS Kauçuk ve Makina'nın kurumsal web sitesi. Derleme adımı olmayan statik bir site; `master` dalına yapılan her push GitHub Pages'e otomatik yayınlanır (`.github/workflows/static.yml`).
+MNS Kauçuk ve Makina'nın **Next.js (App Router) + TypeScript** ile geliştirilmiş, tek kod tabanlı 3 dilli (TR / EN / DE) kurumsal web sitesidir. `output: "export"` ile statik HTML/CSS/JS çıktısı (`out/`) üretir; Cloudflare Pages, Cloudflare R2, Netlify, Vercel veya herhangi bir web sunucusunda yayınlanabilir.
 
-## Dosya yapısı
+## Proje yapısı
 
-| Dosya / klasör | İçerik |
+Tüm diller tek bir bileşen ve rota mimarisinden üretilir:
+
+| Yol | Açıklama |
 | --- | --- |
-| `index.html` | Tek sayfalık site |
-| `style.css` | Tüm stiller (renk değişkenleri en üstte `:root` içinde) |
-| `main.js` | Etkileşimler ve TR / EN / DE dil desteği |
-| `assets/` | Fontlar, görseller, logolar |
+| `src/app/[locale]/page.tsx` | Ana sayfa (`/tr/`, `/en/`, `/de/`) |
+| `src/app/[locale]/[section]/page.tsx` | Hakkımızda, Ürünler, İletişim (`/tr/hakkimizda/`, `/en/about/`, `/de/ueber-uns/` vb.) |
+| `src/app/[locale]/[section]/[slug]/page.tsx` | Teknik makaleler (`/tr/bloglar/...`, `/en/articles/...`, `/de/beitraege/...`) |
+| `src/i18n/config.ts`, `src/i18n/routes.ts` | Dil tanımları, yerelleştirilmiş slug haritası ve `hreflang` yardımcıları |
+| `src/data/translations.ts`, `src/data/articles.ts`, `src/data/site.ts` | Merkezi TR / EN / DE metinler, makaleler ve ortak sabitler |
+| `src/components/` | Ortak bileşenler (Header, Footer, HeroHoneycomb, ProductPortfolio, ProcessSteps, SectorsSection, ContactView, ArticleView vb.) |
+| `src/styles/` & `public/assets/` | Ortak stiller ve medya dosyaları |
 
-Yerelde önizleme için klasörde `python3 -m http.server` çalıştırıp http://localhost:8000 adresini açmak yeterli.
+## Geliştirme & Derleme
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run typecheck  # TypeScript kontrolü
+npm run build      # Statik üretim çıktısı (out/)
+```
+
+## Yeni makale ekleme
+
+1. `src/i18n/routes.ts` içindeki `ArticleId` tipi, `ARTICLE_SLUGS` ve `ARTICLE_IDS` listelerine yeni makaleyi ekleyin.
+2. `src/data/articles.ts` içine TR / EN / DE içeriğini ekleyin.
+3. `npm run build` çalıştırdığınızda 3 dildeki sayfalar, `hreflang` etiketleri ve ana sayfa kartları otomatik üretilir.
 
 ## Notlar: Renk temaları
 

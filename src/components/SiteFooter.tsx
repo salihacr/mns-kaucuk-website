@@ -1,0 +1,77 @@
+import Link from "next/link";
+import type { Locale } from "@/i18n/config";
+import { getHomePath, getSectionPath } from "@/i18n/routes";
+import { SITE_CONTACT } from "@/data/site";
+import { TRANSLATIONS } from "@/data/translations";
+import { BrandLogo } from "./BrandLogo";
+import { InstagramIcon, LinkedInIcon } from "./Icons";
+
+export function SiteFooter({
+  locale,
+  isHome = false,
+}: {
+  locale: Locale;
+  isHome?: boolean;
+}) {
+  const dict = TRANSLATIONS[locale];
+  const homeHref = getHomePath(locale);
+
+  return (
+    <footer className="mns-footer">
+      <div className="mns-footer__inner">
+        <div className="mns-footer__grid">
+          <div>
+            <BrandLogo
+              href={isHome ? "#ust" : homeHref}
+              className="mns-footer__brand-link brand"
+              ariaLabel="MNS Kauçuk"
+            />
+            <p className="mns-footer__intro">{dict.footer.intro}</p>
+            <div className="social-links social-links--footer">
+              <a
+                href={SITE_CONTACT.instagramHref}
+                className="social-link"
+                aria-label="Instagram"
+              >
+                <InstagramIcon />
+              </a>
+              <a
+                href={SITE_CONTACT.linkedinHref}
+                className="social-link"
+                aria-label="LinkedIn"
+              >
+                <LinkedInIcon />
+              </a>
+            </div>
+          </div>
+          <nav aria-label={dict.common.footerNavAriaLabel}>
+            <h3>{dict.footer.quickLinks}</h3>
+            <div className="mns-footer__links">
+              <Link href={homeHref}>{dict.common.nav.home}</Link>
+              <Link href={getSectionPath(locale, "about")}>
+                {dict.common.nav.about}
+              </Link>
+              <Link href={getSectionPath(locale, "products")}>
+                {dict.common.nav.products}
+              </Link>
+              <Link href={getSectionPath(locale, "contact")}>
+                {dict.common.nav.contact}
+              </Link>
+            </div>
+          </nav>
+          <div>
+            <h3>{dict.footer.contact}</h3>
+            <div className="mns-footer__contact">
+              <address>{dict.common.address}</address>
+              <a href={SITE_CONTACT.mobileHref}>{SITE_CONTACT.mobileDisplay}</a>
+              <a href={SITE_CONTACT.emailHref}>{SITE_CONTACT.email}</a>
+            </div>
+          </div>
+        </div>
+        <div className="mns-footer__bottom">
+          <span>{dict.footer.copyright}</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
