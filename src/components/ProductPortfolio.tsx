@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { HOME_PRODUCT_MEDIA } from "@/data/site";
 import { TRANSLATIONS } from "@/data/translations";
+import { withBasePath } from "@/lib/assetPath";
 
 export function ProductPortfolio({ locale }: { locale: Locale }) {
   const { home, common } = TRANSLATIONS[locale];
@@ -251,7 +252,7 @@ export function ProductPortfolio({ locale }: { locale: Locale }) {
             <div className="pm-stage">
               <img
                 id="pmImg"
-                src={currentMedia.img}
+                src={withBasePath(currentMedia.img)}
                 alt={currentProduct.title}
               />
               <div className="pm-nav">
@@ -300,7 +301,7 @@ export function ProductPortfolio({ locale }: { locale: Locale }) {
                   aria-label={home.products[i].title}
                   onClick={() => setModalIdx(i)}
                 >
-                  <img src={m.img} alt="" loading="lazy" />
+                  <img src={withBasePath(m.img)} alt="" loading="lazy" />
                 </button>
               ))}
             </div>

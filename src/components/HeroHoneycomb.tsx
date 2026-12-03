@@ -10,6 +10,7 @@ import {
   type SectorSlug,
 } from "@/data/site";
 import { TRANSLATIONS } from "@/data/translations";
+import { withBasePath } from "@/lib/assetPath";
 import { ArrowRightIcon, PhoneIcon, SectorIcon } from "./Icons";
 
 const HEX_POINTS = "86.6,0.9 172.4,50.5 172.4,149.5 86.6,199.1 0.8,149.5 0.8,50.5";
@@ -104,8 +105,8 @@ export function HeroHoneycomb({ locale }: { locale: Locale }) {
             data-bg={bg.id}
           >
             <img
-              src={bg.src}
-              srcSet={`${bg.src960} 960w, ${bg.src} 1920w`}
+              src={withBasePath(bg.src)}
+              srcSet={`${withBasePath(bg.src960)} 960w, ${withBasePath(bg.src)} 1920w`}
               sizes="100vw"
               width={1920}
               height={1080}
@@ -209,7 +210,7 @@ export function HeroHoneycomb({ locale }: { locale: Locale }) {
             >
               <img
                 className="cell__img"
-                src={cell.img}
+                src={withBasePath(cell.img)}
                 sizes="(min-width: 1100px) 220px, 160px"
                 width={cell.width}
                 height={cell.height}

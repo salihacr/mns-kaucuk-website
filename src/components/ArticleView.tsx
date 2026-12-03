@@ -11,6 +11,7 @@ import {
 } from "@/i18n/routes";
 import { ARTICLES } from "@/data/articles";
 import { TRANSLATIONS } from "@/data/translations";
+import { BASE_PATH } from "@/lib/assetPath";
 import { LinkChainIcon, LinkedInIcon, MailIcon } from "./Icons";
 
 interface ArticleViewProps {
@@ -218,7 +219,11 @@ export function ArticleView({ locale, articleId }: ArticleViewProps) {
         <div
           className="prose"
           ref={proseRef}
-          dangerouslySetInnerHTML={{ __html: article.bodyHtml }}
+          dangerouslySetInnerHTML={{
+            __html: BASE_PATH
+              ? article.bodyHtml.replace(/href="\//g, `href="${BASE_PATH}/`)
+              : article.bodyHtml,
+          }}
         />
 
         <footer className="post-foot">

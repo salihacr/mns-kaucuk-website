@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import { REFERENCE_ROWS } from "@/data/site";
 import { TRANSLATIONS } from "@/data/translations";
+import { withBasePath } from "@/lib/assetPath";
 
 export function ReferencesMarquee({ locale }: { locale: Locale }) {
   const { home } = TRANSLATIONS[locale];
@@ -33,7 +34,11 @@ export function ReferencesMarquee({ locale }: { locale: Locale }) {
                 >
                   {row.logos.map((logo) => (
                     <div key={logo.src} className="co-logo-tile">
-                      <img src={logo.src} alt={logo.alt} loading="lazy" />
+                      <img
+                        src={withBasePath(logo.src)}
+                        alt={logo.alt}
+                        loading="lazy"
+                      />
                     </div>
                   ))}
                 </div>

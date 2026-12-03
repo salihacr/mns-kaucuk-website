@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { getHomeAlternates } from "@/i18n/routes";
+import { BASE_PATH, withBasePath } from "@/lib/assetPath";
 
 export const metadata: Metadata = {
   title: "MNS Kauçuk ve Makina | Özel Elastomer & Kauçuk Parça Üretimi",
   alternates: {
-    canonical: "/tr/",
+    canonical: withBasePath("/tr/"),
     languages: getHomeAlternates(),
   },
 };
 
 export default function RootRedirectPage() {
+  const trHref = withBasePath("/tr/");
   const redirectScript = `
     (function () {
       var lang = 'tr';
@@ -17,7 +19,7 @@ export default function RootRedirectPage() {
         var saved = localStorage.getItem('mns_v1_lang');
         if (saved === 'en' || saved === 'de' || saved === 'tr') lang = saved;
       } catch (_) {}
-      window.location.replace('/' + lang + '/' + (window.location.hash || ''));
+      window.location.replace(${JSON.stringify(BASE_PATH)} + '/' + lang + '/' + (window.location.hash || ''));
     })();
   `;
 
@@ -35,10 +37,10 @@ export default function RootRedirectPage() {
     >
       <script dangerouslySetInnerHTML={{ __html: redirectScript }} />
       <noscript>
-        <meta httpEquiv="refresh" content="0; url=/tr/" />
+        <meta httpEquiv="refresh" content={`0; url=${trHref}`} />
       </noscript>
       <p>
-        <a href="/tr/" style={{ color: "#BE9842" }}>
+        <a href={trHref} style={{ color: "#BE9842" }}>
           MNS Kauçuk → /tr/
         </a>
       </p>

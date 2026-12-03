@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { withBasePath } from "@/lib/assetPath";
 import "@/styles/style.css";
 import "@/styles/pages.css";
 import "@/styles/blog.css";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
     "Numuneden seri üretime; kendi CNC kalıphanemiz ve Mitutoyo CMM ölçümüyle havacılık, savunma ve ağır sanayi için özel kauçuk ve poliüretan parçalar.",
   icons: {
     icon: {
-      url: "/assets/logos/mns/mns-emblem-gold.svg",
+      url: withBasePath("/assets/logos/mns/mns-emblem-gold.svg"),
       type: "image/svg+xml",
     },
   },

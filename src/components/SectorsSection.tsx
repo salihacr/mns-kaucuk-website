@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { SECTOR_MEDIA } from "@/data/site";
 import { TRANSLATIONS } from "@/data/translations";
+import { withBasePath } from "@/lib/assetPath";
 
 export function SectorsSection({ locale }: { locale: Locale }) {
   const { home, common } = TRANSLATIONS[locale];
@@ -218,7 +219,7 @@ export function SectorsSection({ locale }: { locale: Locale }) {
           <div className="sm-media">
             <img
               id="smImg"
-              src={currentMedia.img1920}
+              src={withBasePath(currentMedia.img1920)}
               alt={currentSector.ariaLabel}
             />
             <span className="sm-count" id="smCount">

@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { getHomePath, getSectionPath } from "@/i18n/routes";
 import { TRANSLATIONS, type ProductCategory } from "@/data/translations";
+import { withBasePath } from "@/lib/assetPath";
 
 export function ProductsView({ locale }: { locale: Locale }) {
   const { productsPage, common } = TRANSLATIONS[locale];
@@ -59,7 +60,11 @@ export function ProductsView({ locale }: { locale: Locale }) {
                   hidden={hidden}
                 >
                   <div className="prd-card__media">
-                    <img src={item.img} alt={item.title} loading="lazy" />
+                    <img
+                      src={withBasePath(item.img)}
+                      alt={item.title}
+                      loading="lazy"
+                    />
                   </div>
                   <div className="prd-card__body">
                     <span className="mono prd-card__mat">{item.mat}</span>
