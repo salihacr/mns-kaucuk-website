@@ -1,0 +1,236 @@
+/* =============================================================
+   DİJİTAL KARTVİZİT (/kartvizit/) — Yalnızca bu sayfada yüklenir.
+   Fontlar (Barlow, Barlow Condensed) style.css'teki @font-face tanımlarından gelir.
+   Kurumsal kimlik kılavuzu renkleri:
+   Kauçuk Siyahı #17191C · Altın #BE9842 · Çelik Grisi #5E6268 · Kâğıt Beyazı #F4F4F1
+   ============================================================= */
+
+/* ---------- Tasarım değişkenleri ---------- */
+.vc-stage{
+  /* Değişkenler bu sayfaya kapsamlıdır; sitenin :root değişkenlerini etkilemez */
+  --ink:#17191C;          /* Kauçuk Siyahı */
+  --gold:#BE9842;         /* Altın */
+  --gold-deep:#9C7A2E;    /* Kâğıt üzerinde okunur altın metin */
+  --steel:#5E6268;        /* Çelik Grisi */
+  --paper:#F4F4F1;        /* Kâğıt Beyazı */
+  --paper-pure:#FBFBF9;
+  --line:rgba(94,98,104,.18);
+  --line-dark:rgba(244,244,241,.12);
+  --mist:rgba(244,244,241,.72);
+
+  --f-sans:'Barlow',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --f-cond:'Barlow Condensed','Arial Narrow',sans-serif;
+
+  --pad:22px;
+  --r:6px;
+  --tap:46px;             /* min. dokunma hedefi (44px üzeri) */
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+.vc-stage{line-height:1.4;font-family:var(--f-sans);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;background:var(--ink)}
+:where(.vc-stage) *,:where(.vc-stage) *::before,:where(.vc-stage) *::after{box-sizing:border-box}
+:where(.vc-stage) a{color:inherit;text-decoration:none}
+:where(.vc-stage) button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:where(.vc-stage) svg{display:block;flex:none}
+:where(.vc-stage) :focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:3px}
+.vc-stage .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Sahne ve kart çerçevesi ---------- */
+.vc-stage{min-height:100dvh;display:flex;justify-content:center}
+.vc-card{
+  position:relative;width:100%;
+  height:100vh;height:100dvh;          /* tam bir ekran: tarayıcı çubukları dahil görünür alan */
+  overflow-y:auto;scrollbar-width:none; /* yalnızca çok kısa ekranlarda devreye girer */
+  display:flex;flex-direction:column;
+  background:var(--paper);overflow:hidden;
+}
+
+/* Masaüstü: ortalanmış dikey kartvizit çerçevesi */
+@media (min-width:640px) and (min-height:620px){
+  .vc-stage{
+    align-items:center;padding:24px;
+    background:
+      radial-gradient(120% 80% at 50% 0%,#23262a 0%,var(--ink) 60%) fixed;
+  }
+  .vc-card{
+    width:min(420px,calc((100dvh - 48px) * .5));
+    min-height:0;height:min(880px,calc(100dvh - 48px));
+    border-radius:22px;
+    box-shadow:0 0 0 1px rgba(244,244,241,.06),0 30px 80px -20px rgba(0,0,0,.6);
+    overflow-y:auto;scrollbar-width:none;
+  }
+  .vc-card::-webkit-scrollbar{display:none}
+}
+
+/* ---------- Üst bölge: Kimlik ---------- */
+.vc-identity{
+  position:relative;flex:none;isolation:isolate;
+  padding:calc(12px + env(safe-area-inset-top)) var(--pad) 12px;
+  background:linear-gradient(180deg,var(--paper-pure) 0%,var(--paper) 100%);
+}
+.vc-watermark{
+  position:absolute;z-index:-1;pointer-events:none;
+  top:18px;right:-62px;width:210px;height:auto;opacity:.045;
+}
+
+.vc-brand{display:flex;align-items:center;justify-content:space-between;min-height:var(--tap)}
+.vc-brand__logo{display:flex;align-items:center;gap:9px}
+.vc-brand__emblem{width:19px;height:auto}
+.vc-brand__wordmark{height:14px;width:auto}
+.vc-iconbtn{
+  width:var(--tap);height:var(--tap);margin-right:-12px;
+  display:grid;place-items:center;border-radius:50%;color:var(--steel);
+  transition:background-color .2s,color .2s;
+}
+.vc-iconbtn svg{width:20px;height:20px}
+.vc-iconbtn:hover{color:var(--ink)}
+.vc-iconbtn:active{background:rgba(94,98,104,.1)}
+
+.vc-name{
+  margin:4px 0 0;color:var(--ink);font-family:var(--f-cond);font-weight:600;
+  font-size:clamp(34px,10vw,40px);line-height:1;letter-spacing:-.005em;
+}
+.vc-role{margin:7px 0 0;font-size:14.5px;font-weight:500;color:var(--gold-deep)}
+.vc-rule{width:30px;height:2px;margin:16px 0 0;background:var(--gold);border:0}
+.vc-summary{display:none;margin:12px 0 0;max-width:34ch;font-size:13.5px;line-height:1.5;color:var(--steel)}
+
+@media (max-width:639px) and (min-height:900px){ .vc-summary{display:block} }
+
+/* Hızlı aksiyonlar */
+.vc-actions{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;margin-top:16px}
+.vc-action{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  min-height:var(--tap);padding:0 10px;border-radius:var(--r);
+  font-size:14px;font-weight:600;letter-spacing:.01em;white-space:nowrap;
+  border:1px solid rgba(94,98,104,.28);background:var(--paper-pure);
+  transition:transform .15s var(--ease),background-color .2s,border-color .2s;
+}
+.vc-action:hover{border-color:var(--steel)}
+.vc-action:active{transform:scale(.97)}
+.vc-action--primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.vc-action--primary:hover{background:#25282c;border-color:#25282c}
+.vc-action svg{width:17px;height:17px}
+
+/* İletişim listesi */
+.vc-list{list-style:none;margin:10px 0 0;padding:0}
+.vc-row{
+  display:grid;grid-template-columns:22px 1fr auto;align-items:center;
+  min-height:var(--tap);border-top:1px solid var(--line);
+}
+.vc-row:last-child{border-bottom:0}
+.vc-row__key{font-family:var(--f-cond);font-weight:600;font-size:12px;color:var(--gold);letter-spacing:.04em}
+.vc-row__val{
+  display:flex;align-items:center;min-height:var(--tap);min-width:0;
+  font-size:15.5px;font-weight:500;font-variant-numeric:tabular-nums;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  transition:color .2s;
+}
+.vc-row__val small{margin-left:8px;font-size:12px;font-weight:400;color:var(--steel)}
+a.vc-row__val:active{color:var(--gold-deep)}
+.vc-row__btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  min-width:var(--tap);height:var(--tap);margin-right:-10px;padding:0 10px;
+  color:var(--steel);font-size:12.5px;font-weight:500;border-radius:var(--r);
+  transition:color .2s,background-color .2s;
+}
+.vc-row__btn:hover{color:var(--ink)}
+.vc-row__btn:active{background:rgba(94,98,104,.1)}
+.vc-row__btn svg{width:17px;height:17px}
+.vc-row__btn.is-done{color:var(--gold-deep)}
+
+/* ---------- Alt bölge: Konum / Harita ---------- */
+/* Harita kenardan kenara kalan alanı doldurur; yol tarifi haritanın üzerinde, adres altındaki ince şeritte. */
+.vc-map{
+  position:relative;flex:1 1 auto;min-height:0;
+  display:flex;flex-direction:column;
+  background:var(--ink);color:var(--paper);
+}
+.vc-map__frame{position:relative;flex:1 1 auto;min-height:140px;background:#E5E3DF}
+.vc-map__loading{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-size:12.5px;letter-spacing:.06em;color:var(--steel);
+}
+/* Harita her zaman görünür; "yükleniyor" yazısı yalnızca arkada kalır. */
+.vc-map__frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+.vc-map__route{
+  position:absolute;top:12px;right:12px;z-index:1;
+  display:flex;align-items:center;gap:8px;
+  min-height:var(--tap);padding:0 16px 0 13px;border-radius:var(--r);
+  background:var(--ink);color:var(--paper);
+  font-size:14px;font-weight:600;letter-spacing:.01em;
+  box-shadow:0 8px 22px -8px rgba(23,25,28,.6),0 0 0 1px rgba(255,255,255,.06);
+  transition:transform .15s var(--ease),background-color .2s;
+}
+.vc-map__route svg{width:17px;height:17px;color:var(--gold)}
+.vc-map__route:hover{background:#25282c}
+.vc-map__route:active{transform:scale(.97)}
+
+.vc-map__sheet{
+  flex:none;display:grid;grid-template-columns:22px 1fr auto;align-items:center;column-gap:0;
+  min-height:var(--tap);
+  padding:9px calc(var(--pad) - 10px) calc(9px + env(safe-area-inset-bottom)) var(--pad);
+  background:var(--ink);
+}
+.vc-map__key{font-family:var(--f-cond);font-weight:600;font-size:12px;color:var(--gold);letter-spacing:.04em}
+.vc-map__addr{margin:0;font-style:normal;font-size:13px;line-height:1.4;color:var(--mist)}
+.vc-map__addr span:first-child{color:var(--paper);font-weight:500}
+.vc-map__copy{margin-right:0;color:rgba(244,244,241,.6)}
+.vc-map__copy:hover{color:var(--paper)}
+.vc-map__copy:active{background:rgba(244,244,241,.08)}
+.vc-map__copy.is-done{color:var(--gold)}
+
+/* ---------- Geri bildirim (toast) ---------- */
+.vc-toast{
+  position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));z-index:10;
+  display:flex;align-items:center;gap:8px;
+  padding:11px 16px;border-radius:999px;
+  background:var(--paper);color:var(--ink);font-size:13.5px;font-weight:500;
+  box-shadow:0 10px 30px -8px rgba(0,0,0,.45);
+  transform:translate(-50%,-14px);opacity:0;pointer-events:none;
+  transition:opacity .25s var(--ease),transform .3s var(--ease);
+}
+.vc-toast svg{width:16px;height:16px;color:var(--gold-deep)}
+.vc-toast.is-visible{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Açılış hareketi ---------- */
+.vc-reveal{animation:vcUp .55s var(--ease) both;animation-delay:calc(var(--i,0) * 55ms)}
+@keyframes vcUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .vc-reveal{animation:none}
+  *{transition-duration:.01ms!important}
+}
+
+/* ---------- Kısa ekranlar: her şey tek ekrana sığsın ---------- */
+@media (max-height:780px){
+  .vc-stage{--tap:44px}
+  .vc-identity{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:8px}
+  .vc-name{font-size:clamp(30px,9vw,34px)}
+  .vc-role{margin-top:5px;font-size:14px}
+  .vc-rule{margin-top:12px}
+  .vc-actions{margin-top:14px}
+  .vc-list{margin-top:10px}
+  .vc-row__val{font-size:15px}
+}
+@media (max-height:640px){
+  .vc-brand{min-height:40px}
+  .vc-brand .vc-iconbtn{height:40px}
+  .vc-name{font-size:28px;margin-top:2px}
+  .vc-rule{display:none}
+  .vc-actions{margin-top:12px}
+  .vc-map__frame{min-height:120px}
+}
+@media (max-height:600px){
+  .vc-identity{padding-bottom:10px}
+  .vc-actions{margin-top:10px}
+  .vc-list{margin-top:8px}
+  .vc-map__frame{min-height:100px}
+  .vc-map__addr{font-size:13px}
+}
+
+/* Dar ekranlar (ör. iPhone SE) */
+@media (max-width:359px){
+  .vc-stage{--pad:18px}
+  .vc-action{font-size:13px;gap:5px;padding:0 6px}
+  .vc-action svg{display:none}
+}

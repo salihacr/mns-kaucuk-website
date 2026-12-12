@@ -225,3 +225,17 @@ Not: Kurumsal temaya özgü bazı ince ayarlar (ürün fotoğraflarında `mix-bl
 kenarlıkları) artık koşulsuz uygulanıyor; bu tema geri getirilirse gözden geçirilmeli.
 
 </details>
+
+## Dijital Kartvizit (`/kartvizit/`)
+
+Kartvizitteki QR kodun açtığı sayfa. Sitenin menü/alt bilgisinden bağımsızdır, dil klasörlerinin dışında durur.
+
+| Ne değişecek? | Nereden? |
+|---|---|
+| Telefonlar, e-posta | `src/data/site.ts` → `SITE_CONTACT` (site ile ortak) |
+| Ad soyad, unvan | `src/data/card.ts` → `person` |
+| Şirket adı, kısa tanıtım | `src/data/card.ts` → `company` |
+| Web adresi, WhatsApp mesajı | `src/data/card.ts` → `contact` |
+| Adres, harita koordinatı | `src/data/card.ts` → `location` (`coords` girilirse iğne binaya tam oturur) |
+
+Dosyalar: `src/app/kartvizit/page.tsx` (sayfa + meta), `src/components/card/` (görünüm ve etkileşimler), `src/lib/card.ts` (link ve rehber kaydı üretimi), `src/styles/kartvizit.css` (yalnızca bu sayfanın stili).
