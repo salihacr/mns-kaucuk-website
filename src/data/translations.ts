@@ -69,8 +69,14 @@ export interface SiteDictionary {
     copyright: string;
   };
   home: {
+    heroVersionLabel: string;
+    sealingEyebrow: string;
+    sealingTitle: [string, string];
+    sealingLead: string;
+    sealingProducts: string;
     heroH1Top: string;
     heroH1Sub: string;
+    heroLead: string;
     heroQuote: string;
     heroCall: string;
     combAriaLabel: string;
@@ -253,8 +259,14 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       copyright: "© 2026 MNS Kauçuk ve Makina · Tüm hakları saklıdır.",
     },
     home: {
+      heroVersionLabel: "Hero sürümü",
+      sealingEyebrow: "Numuneden Seri Üretime",
+      sealingTitle: ["Kritik Noktalarda", "Kusursuz Sızdırmazlık"],
+      sealingLead: "Çizime özel kauçuk parçalar, conta ve sızdırmazlık elemanları.",
+      sealingProducts: "Ürünleri İnceleyin",
       heroH1Top: "Numuneden Seri Üretime.",
       heroH1Sub: "Özel Elastomerde Çözüm Ortağınız.",
+      heroLead: "Kritik noktalarda kusursuz sızdırmazlık.",
       heroQuote: "Teklif Alın",
       heroCall: "Hemen Ara",
       combAriaLabel: "Sektör seçimi",
@@ -724,8 +736,14 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       copyright: "© 2026 MNS Rubber & Machinery · All rights reserved.",
     },
     home: {
+      heroVersionLabel: "Hero version",
+      sealingEyebrow: "From Sample to Series Production",
+      sealingTitle: ["Flawless Sealing", "at Critical Points"],
+      sealingLead: "Custom-engineered rubber parts, gaskets, and sealing elements.",
+      sealingProducts: "Explore Products",
       heroH1Top: "From Sample to Series Production.",
       heroH1Sub: "Your Partner in Custom Elastomers.",
+      heroLead: "Flawless sealing at critical points.",
       heroQuote: "Get a Quote",
       heroCall: "Call Now",
       combAriaLabel: "Sector selection",
@@ -1192,8 +1210,14 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "© 2026 MNS Kautschuk & Maschinenbau · Alle Rechte vorbehalten.",
     },
     home: {
+      heroVersionLabel: "Hero-Version",
+      sealingEyebrow: "Vom Muster zur Serie",
+      sealingTitle: ["Perfekte Abdichtung", "an kritischen Stellen"],
+      sealingLead: "Zeichnungsspezifische Gummiteile, Dichtungen und Elastomere.",
+      sealingProducts: "Produkte ansehen",
       heroH1Top: "Vom Muster zur Serie.",
       heroH1Sub: "Ihr Partner für Spezial-Elastomere.",
+      heroLead: "Perfekte Abdichtung an kritischen Stellen.",
       heroQuote: "Angebot anfordern",
       heroCall: "Jetzt anrufen",
       combAriaLabel: "Branchenauswahl",

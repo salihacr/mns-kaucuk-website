@@ -10,7 +10,7 @@ import {
 import { ARTICLES } from "@/data/articles";
 import { TRANSLATIONS } from "@/data/translations";
 import { SiteShell } from "@/components/SiteShell";
-import { HeroHoneycomb } from "@/components/HeroHoneycomb";
+import { HomeHero } from "@/components/HomeHero";
 import { ProductPortfolio } from "@/components/ProductPortfolio";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { SectorsSection } from "@/components/SectorsSection";
@@ -45,7 +45,7 @@ export default async function HomePage({
 
   return (
     <SiteShell locale={locale} activeNav="home" isHome>
-      <HeroHoneycomb locale={locale} />
+      <HomeHero locale={locale} />
       <ProductPortfolio locale={locale} />
       <ProcessSteps locale={locale} />
       <SectorsSection locale={locale} />

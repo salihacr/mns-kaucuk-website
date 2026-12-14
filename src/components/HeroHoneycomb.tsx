@@ -1,28 +1,34 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
 import {
   GHOST_HEXES,
   HERO_BACKGROUNDS,
   HONEYCOMB_CELLS,
-  SITE_CONTACT,
   type SectorSlug,
 } from "@/data/site";
 import { TRANSLATIONS } from "@/data/translations";
 import { withBasePath } from "@/lib/assetPath";
-import { ArrowRightIcon, PhoneIcon } from "./Icons";
 import { SectorIcon } from "./sector-icons/SectorIcon";
 
 const HEX_POINTS = "86.6,0.9 172.4,50.5 172.4,149.5 86.6,199.1 0.8,149.5 0.8,50.5";
 
-export function HeroHoneycomb({ locale }: { locale: Locale }) {
+export function HeroHoneycomb({
+  locale,
+  lead,
+  actions,
+}: {
+  locale: Locale;
+  lead: ReactNode;
+  actions: ReactNode;
+}) {
   const { home } = TRANSLATIONS[locale];
   const [activeBg, setActiveBg] = useState<string>("default");
   const [selectedSlug, setSelectedSlug] = useState<SectorSlug | null>(null);
   const [isFast, setIsFast] = useState(false);
 
-  const heroRef = useRef<HTMLElement>(null);
+  const backgroundRef = useRef<HTMLDivElement>(null);
   const cellRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const hoveringRef = useRef(false);
   const inViewRef = useRef(true);
@@ -65,12 +71,11 @@ export function HeroHoneycomb({ locale }: { locale: Locale }) {
     setIsFast(true);
     if (fastTimerRef.current) clearTimeout(fastTimerRef.current);
     fastTimerRef.current = setTimeout(() => setIsFast(false), 700);
-    scheduleCycle(15000);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) scheduleCycle(15000);
   };
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const heroEl = heroRef.current;
+    const heroEl = backgroundRef.current;
     let obs: IntersectionObserver | null = null;
     if (heroEl && typeof IntersectionObserver !== "undefined") {
       obs = new IntersectionObserver(
@@ -81,7 +86,7 @@ export function HeroHoneycomb({ locale }: { locale: Locale }) {
       );
       obs.observe(heroEl);
     }
-    scheduleCycle(4500);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) scheduleCycle(4500);
     return () => {
       obs?.disconnect();
       if (timerRef.current) clearTimeout(timerRef.current);
@@ -91,14 +96,8 @@ export function HeroHoneycomb({ locale }: { locale: Locale }) {
   }, []);
 
   return (
-    <section
-      id="ust"
-      className="hero"
-      data-hero=""
-      aria-labelledby="hero-h1"
-      ref={heroRef}
-    >
-      <div className={`hero__bg${isFast ? " is-fast" : ""}`} aria-hidden="true">
+    <>
+      <div ref={backgroundRef} className={`hero__bg${isFast ? " is-fast" : ""}`} aria-hidden="true">
         {HERO_BACKGROUNDS.map((bg) => (
           <div
             key={bg.id}
@@ -415,19 +414,11 @@ export function HeroHoneycomb({ locale }: { locale: Locale }) {
             <h1 id="hero-h1">
               {home.heroH1Top} <strong>{home.heroH1Sub}</strong>
             </h1>
-            <div className="hero-actions">
-              <a href="#iletisim" className="btn-gold ha-primary">
-                <span>{home.heroQuote}</span>
-                <ArrowRightIcon />
-              </a>
-              <a href={SITE_CONTACT.mobileHref} className="ha-secondary">
-                <PhoneIcon />
-                <span>{home.heroCall}</span>
-              </a>
-            </div>
+            {lead}
+            {actions}
           </div>
         </div>
       </div>
-    </section>
+    </>
   );
 }

@@ -18,14 +18,16 @@ export interface HeroBackground {
   priority?: boolean;
 }
 
+export const HERO_OPENING_IMAGE = {
+  id: "default",
+  src: "/assets/hero/mns-kaucuk-hero-1920.webp",
+  src960: "/assets/hero/mns-kaucuk-hero-960.webp",
+  objectPosition: "67% 50%",
+  priority: true,
+} satisfies HeroBackground;
+
 export const HERO_BACKGROUNDS: HeroBackground[] = [
-  {
-    id: "default",
-    src: "/assets/hero/workshop-grey-1920.webp",
-    src960: "/assets/hero/workshop-grey-960.webp",
-    objectPosition: "62% 50%",
-    priority: true,
-  },
+  HERO_OPENING_IMAGE,
   {
     id: "havacilik",
     src: "/assets/sectors/aerospace-1920.webp",

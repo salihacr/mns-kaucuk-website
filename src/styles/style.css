@@ -199,9 +199,11 @@
       min-height: 44px; padding: 0 22px;
       background: var(--gold-metal);
       color: var(--dark-deep); border: 0; border-radius: var(--r-sm);
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+    .btn-gold, .hero-action-text {
       font-family: var(--font-display); font-weight: 700; font-size: 1.02rem;
       letter-spacing: 0.06em; text-transform: uppercase;
-      transition: filter 0.2s ease, transform 0.2s ease;
     }
     .btn-gold:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .nav-right .btn-gold {
@@ -240,6 +242,7 @@
       width: 100%; height: 100%; object-fit: cover; display: block;
       filter: brightness(0.58) saturate(0.58) contrast(1.06);
     }
+    .bg[data-bg="default"] img { filter: none; }
     .bg.is-on img, .bg.is-top img {
       animation: factory-zoom 18s ease-in-out infinite alternate;
       will-change: transform;
@@ -435,7 +438,7 @@
     .hero h1 {
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(3.5rem, min(5.9vw, 9.2vh), 6.1rem);
+      font-size: clamp(3.3rem, min(5.4vw, 8.5vh), 5.5rem);
       font-weight: 800;
       line-height: 0.98;
       letter-spacing: 0.01em;
@@ -446,6 +449,7 @@
       font-weight: 800;
       display: block;
       margin-top: 0.08em;
+      text-wrap: balance;
       color: var(--gold);
       background: var(--gold-metal);
       -webkit-background-clip: text; background-clip: text;
@@ -1007,6 +1011,9 @@
     }
     @media (min-width: 821px) {
       .site-header .nav-bar { height: calc(82px - 10px * var(--nav-p)); }
+      .site-header .brand { gap: 11px; }
+      .site-header .brand-title { width: 148px; }
+      .site-header .brand-sub { font-size: 0.615rem; letter-spacing: 0.022em; }
     }
     .hero { height: 100vh; height: 100svh; min-height: 600px; }
     @media (max-width: 1080px) {
@@ -1362,23 +1369,13 @@
       .sec-card-body::after { display: none; }
     }
 
-    /* Mobil/tablet hero: arka plan fotoğrafı yok — sade koyu zemin, hafif altın ışık ve teknik ızgara */
+    /* Mobil ve tablette açılış görseli sabit kalır. */
     @media (max-width: 1080px) {
-      .hero__bg, .hero__shade { display: none; }
-      .hero {
-        background:
-          radial-gradient(110% 55% at 80% 100%, rgba(var(--gold-rgb), 0.16), transparent 62%),
-          radial-gradient(90% 45% at 0% 0%, rgba(255, 255, 255, 0.05), transparent 60%),
-          var(--dark-deep);
-      }
-      .hero::before {
-        content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-        background-image:
-          linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-        background-size: 32px 32px;
-        -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%, #000 70%, transparent 100%);
-        mask-image: linear-gradient(180deg, transparent 0%, #000 35%, #000 70%, transparent 100%);
+      .hero__bg .bg { display: none; }
+      .hero__bg .bg[data-bg="default"] { display: block; opacity: 1; }
+      .hero__bg .bg[data-bg="default"] img { animation: none; }
+      .hero__shade {
+        background: linear-gradient(95deg, rgba(var(--dark-rgb), .82), rgba(var(--dark-rgb), .46) 70%, rgba(var(--dark-rgb), .28));
       }
       .hero-grid { padding-top: 152px; padding-bottom: 24px; }
       .hero-comb-m { padding-top: 20px; }
@@ -1388,7 +1385,8 @@
     @media (max-width: 820px) {
       .top-ribbon { display: none; }
       .nav-bar {
-        height: 64px; min-height: 64px; padding: 0;
+        height: calc(84px - 20px * var(--nav-p)); min-height: 64px;
+        padding: calc(20px * (1 - var(--nav-p))) 0 0;
         flex-wrap: nowrap; align-items: center; gap: 12px;
       }
       .brand { gap: 11px; }
@@ -1420,7 +1418,7 @@
         box-shadow: none; border-bottom-color: rgba(255, 255, 255, 0.08);
       }
       .nav-bar.open nav {
-        position: fixed; left: 0; right: 0; top: 64px; bottom: 0; z-index: 95;
+        position: fixed; left: 0; right: 0; top: calc(84px - 20px * var(--nav-p)); bottom: 0; z-index: 95;
         background: var(--dark-deep); padding: 12px 20px 120px; overflow-y: auto;
       }
       .nav-bar.open .nav-links {
@@ -1458,6 +1456,7 @@
         -webkit-background-clip: text; background-clip: text;
       }
       .hero-actions { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; margin-top: 22px; }
+      .hero .btn-gold, .hero .hero-action-text { font-size: 1rem; }
       .hero-actions a {
         height: 52px; min-height: 52px; border-radius: var(--r-md);
         display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -1559,22 +1558,6 @@
     }
     /* Altın gradyanlı başlıkta Ö/Ç işaretleri kırpılmasın (gradyan yalnızca kutu içine boyanır) */
     @media (max-width: 820px) { .hero h1 strong { margin-top: -0.1em; padding: 0.24em 0 0.08em; line-height: 1; } }
-
-    /* Mobil hero: arka planda soluk teknik çizim (dişliler, ölçüler, O-ring kesiti) — palet altınına uyar */
-    @media (max-width: 1080px) {
-      .hero::after {
-        content: ""; position: absolute; z-index: 0; pointer-events: none;
-        top: 24px; right: -26%;
-        width: min(120vw, 720px); aspect-ratio: 600 / 900;
-        background: var(--gold);
-        opacity: 0.16;
-        -webkit-mask: url('/assets/illustrations/hero-blueprint-m.svg') center / contain no-repeat, linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
-        -webkit-mask-composite: source-in;
-        mask: url('/assets/illustrations/hero-blueprint-m.svg') center / contain no-repeat, linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
-        mask-composite: intersect;
-      }
-    }
-    @media (max-width: 1080px) { .hero::before { display: none; } }
 
     /* MOBİL — vitrin göstergesi, süreç ileri/geri */
     .car-dots, .proc-nav { display: none; }
