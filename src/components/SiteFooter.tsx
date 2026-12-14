@@ -30,6 +30,8 @@ export function SiteFooter({
             <div className="social-links social-links--footer">
               <a
                 href={SITE_CONTACT.instagramHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="social-link"
                 aria-label="Instagram"
               >
@@ -37,6 +39,8 @@ export function SiteFooter({
               </a>
               <a
                 href={SITE_CONTACT.linkedinHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="social-link"
                 aria-label="LinkedIn"
               >

@@ -5,8 +5,8 @@ export const SITE_CONTACT = {
   landlineHref: "tel:+902622630278",
   email: "info@mnskaucuk.com",
   emailHref: "mailto:info@mnskaucuk.com",
-  instagramHref: "#",
-  linkedinHref: "#",
+  instagramHref: "https://www.instagram.com/mnskaucuk",
+  linkedinHref: "https://www.linkedin.com/company/mns-kaucuk/",
   formEndpoint: "",
 } as const;
 
@@ -175,7 +175,7 @@ export const HOME_PRODUCT_MEDIA: HomeProductMedia[] = [
   {
     mediaClass: "media-oring",
     img: "/assets/products/white-background/oring.webp",
-    mat: "EPDM · NBR · FKM",
+    mat: "FKM · VMQ · EPDM · NBR",
   },
   {
     mediaClass: "media-vibration",
@@ -188,8 +188,8 @@ export const HOME_PRODUCT_MEDIA: HomeProductMedia[] = [
     mat: "VMQ · EPDM · NBR",
   },
   {
-    mediaClass: "media-rubber-metal",
-    img: "/assets/products/white-background/rubber-metal.webp",
+    mediaClass: "media-coupling",
+    img: "/assets/products/white-background/coupling.webp",
     mat: "NBR · PU · NR",
   },
   {
@@ -198,9 +198,9 @@ export const HOME_PRODUCT_MEDIA: HomeProductMedia[] = [
     mat: "PU · FKM · NBR",
   },
   {
-    mediaClass: "media-extrusion",
-    img: "/assets/products/white-background/extrusion.webp",
-    mat: "EPDM · CR · VMQ",
+    mediaClass: "media-wheel-roller",
+    img: "/assets/products/white-background/wheel-roller.webp",
+    mat: "PU · NBR · EPDM",
   },
   {
     mediaClass: "media-cable",

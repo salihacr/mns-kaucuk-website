@@ -125,6 +125,14 @@ export interface SiteDictionary {
     h1Lead: string;
     h1Strong: string;
     lead: string;
+    founder: {
+      eyebrow: string;
+      title: string;
+      name: string;
+      role: string;
+      photoAlt: string;
+      paragraphs: string[];
+    };
     stats: Array<{ value: string; label: string }>;
     storyH2Lead: string;
     storyH2Strong: string;
@@ -297,28 +305,28 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       ],
       products: [
         {
-          title: "Kelebek Vana Contası",
-          desc: "DN40–DN1200 arası proses ve denizcilik vanaları için yüksek sıkıştırma geri kazanımlı EPDM, NBR ve FKM contalar.",
+          title: "Vana Contası & O-Ring",
+          desc: "DN40–DN1200 arası proses ve denizcilik vanaları için Viton (FKM), Silikon (VMQ), EPDM ve NBR esaslı yüksek sızdırmazlık contaları ve O-ringler.",
         },
         {
-          title: "Konik Takoz",
-          desc: "İş makinaları, jeneratörler ve gemi motorları için eksenel ve radyal şok emici vulkanize metal-kauçuk takozlar.",
+          title: "Titreşim & Konik Takozlar",
+          desc: "İş makinaları, jeneratörler ve gemi motorları için eksenel ve radyal şok emici vulkanize metal-kauçuk titreşim ve konik takozlar.",
         },
         {
           title: "Silikon & Kauçuk Diyafram",
           desc: "Regülatör, pompa ve endüstriyel valf sistemleri için yüksek esneklik ve sızdırmazlık sunan özel kalıp silikon ve kauçuk diyaframlar.",
         },
         {
-          title: "Pimli Kaplin & Burç",
-          desc: "Pompa, kompresör ve ağır tahrik gruplarında tork aktarımını koruyan aşınmaya dayanıklı kaplin lastikleri ve burçlar.",
+          title: "Pimli & Fıçı Kaplinler",
+          desc: "Pompa, kompresör ve ağır tahrik gruplarında tork aktarımını koruyan aşınmaya dayanıklı pimli, fıçı kaplin lastikleri ve burçlar.",
         },
         {
-          title: "Poliüretan Keçe & O-Ring",
-          desc: "Yüksek basınçlı hidrolik silindirler için yırtılma direnci yüksek döküm poliüretan keçeler ve özel O-ringler.",
+          title: "NBR & Poliüretan Keçeler",
+          desc: "Yüksek basınçlı hidrolik ve pnömatik sistemler için yırtılma direnci yüksek NBR keçeler, döküm poliüretan keçeler ve özel O-ringler.",
         },
         {
-          title: "Körük & Koruma Elemanları",
-          desc: "Hareketli milleri toz, su ve agresif ortamdan koruyan çok boğumlu elastomer körükler ve mafsal burçları.",
+          title: "Tekerlek & Merdane Kaplama",
+          desc: "Ağır yük ve konveyör hatları için çelik/alüminyum göbekli döküm poliüretan tekerlekler ile aşınmaya dayanıklı kauçuk kaplı merdaneler.",
         },
         {
           title: "Metal-Kauçuk Yapıştırma",
@@ -460,11 +468,22 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       h1Lead: "Tek Çatı Altında ",
       h1Strong: "Elastomer Mühendisliği.",
       lead: "MNS Kauçuk ve Makina olarak; numune analizinden 3D CAD modellemeye, kurum içi CNC kalıphaneden Mitutoyo CMM ölçüm onaylı seri üretime kadar tüm süreci tek merkezden yönetiyoruz.",
+      founder: {
+        eyebrow: "KURUCU · MNS KAUÇUK",
+        title: "40 yıllık üretim birikimi, yeni nesil üretim vizyonu.",
+        name: "Munise Aktağ",
+        role: "Kurucu / Firma Sahibi",
+        photoAlt: "MNS Kauçuk Kurucusu Munise Aktağ",
+        paragraphs: [
+          "2026 yılında Munise Aktağ tarafından kurulan MNS Kauçuk, yaklaşık 40 yıllık aile üretim birikimini modern üretim yaklaşımıyla geleceğe taşıyor. Üretimin temel aşamalarından başlayarak 7 yıl boyunca sahada yetişen Aktağ; makina kullanımı, üretim süreçleri ve işletme yönetiminde doğrudan deneyim kazandı.",
+          "Aile işletmesindeki çalışma döneminde atölye anlayışından daha sistemli ve kapasite odaklı bir üretim yapısına geçişte aktif rol üstlendi; üretim kapasitesinin ve müşteri portföyünün geliştirilmesine katkı sağladı. 2026 itibarıyla kendi vizyonunu üretime doğrudan yansıtmak amacıyla MNS Kauçuk’u kurdu.",
+        ],
+      },
       stats: [
-        { value: "Tuzla", label: "İstanbul · Tek Çatı Altında" },
-        { value: "5 ISO", label: "Uluslararası Yönetim Sertifikası" },
-        { value: "CMM", label: "Mitutoyo Koordinat Ölçüm Doğrulaması" },
-        { value: "6+ Sektör", label: "Havacılık, Savunma, Denizcilik & Sanayi" },
+        { value: "1.200 m²", label: "Toplam Üretim Alanı" },
+        { value: "3", label: "Üretim Birimi" },
+        { value: "17", label: "Kişilik Uzman Ekip" },
+        { value: "7–10 Ton", label: "Aylık Üretim Kapasitesi" },
       ],
       storyH2Lead: "Kalıptan Seri Üretime ",
       storyH2Strong: "Tam Kontrol.",
@@ -518,46 +537,60 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       filters: [
         { key: "all", label: "Tümü" },
         { key: "seal", label: "Sızdırmazlık" },
-        { key: "vib", label: "Titreşim & Metal-Kauçuk" },
-        { key: "bellows", label: "Körük & Profil" },
-        { key: "pu", label: "Poliüretan & Keçe" },
+        { key: "vib", label: "Titreşim & Kaplin" },
+        { key: "pu", label: "Tekerlek & Keçe" },
+        { key: "bellows", label: "Profil & Kablo" },
       ],
       ctaLabel: "Teklif isteyin →",
       items: [
         {
           cat: "seal",
           img: "/assets/products/white-background/oring.webp",
-          mat: "EPDM · NBR · FKM",
-          title: "O-Ring ve Özel Sızdırmazlık Contaları",
-          desc: "Hidrolik, pnömatik ve kimyasal hatlar için yüksek basınç ve sıcaklık dayanımlı özel kesit contalar.",
+          mat: "FKM · VMQ · EPDM · NBR",
+          title: "Vana Contaları, O-Ring ve Sızdırmazlık",
+          desc: "Hidrolik, pnömatik ve proses hatları için Viton (FKM), Silikon (VMQ), EPDM ve NBR esaslı yüksek dayanımlı vana contaları ve O-ringler.",
         },
         {
           cat: "vib",
           img: "/assets/products/white-background/vibration.webp",
           mat: "NR · CR · SBR",
-          title: "Titreşim Takozları ve İzolatörler",
-          desc: "Ağır makina, jeneratör ve araç şasileri için dinamik yük ve titreşim sönümleyici takozlar.",
+          title: "Titreşim & Konik Takozlar",
+          desc: "Ağır makina, jeneratör ve araç şasileri için eksenel ve radyal dinamik yük sönümleyici titreşim ve konik takozlar.",
         },
         {
-          cat: "bellows",
-          img: "/assets/products/white-background/bellows.webp",
-          mat: "VMQ · FKM · EPDM",
-          title: "Körükler ve Esnek Koruma Elemanları",
-          desc: "Toz, nem ve kimyasal sıçramalara karşı hareketli milleri ve eklemleri koruyan özel kalıp körükler.",
+          cat: "seal",
+          img: "/assets/products/white-background/diaphragm.webp",
+          mat: "VMQ · EPDM · NBR",
+          title: "Silikon & Kauçuk Diyaframlar",
+          desc: "Regülatör, pompa ve endüstriyel valf sistemleri için yüksek esneklik ve sızdırmazlık sunan özel kalıp silikon ve kauçuk diyaframlar.",
+        },
+        {
+          cat: "vib",
+          img: "/assets/products/white-background/coupling.webp",
+          mat: "NBR · PU · NR",
+          title: "Pimli, Fıçı & Yıldız Kaplinler",
+          desc: "Pompa, kompresör ve ağır tahrik gruplarında tork aktarımını koruyan aşınmaya dayanıklı pimli, fıçı ve yıldız kaplin lastikleri.",
+        },
+        {
+          cat: "pu",
+          img: "/assets/products/white-background/oil-seal.webp",
+          mat: "PU · FKM · NBR",
+          title: "NBR & Poliüretan Keçeler / Yağ Keçeleri",
+          desc: "Döner ve doğrusal hidrolik millerde yüksek aşınma, yırtılma ve ekstrüzyon direnci sunan NBR ve döküm poliüretan keçeler.",
+        },
+        {
+          cat: "pu",
+          img: "/assets/products/white-background/wheel-roller.webp",
+          mat: "PU · NBR · EPDM + Çelik / Al",
+          title: "Tekerlek ve Merdane Kaplama",
+          desc: "Ağır yük, forklift ve konveyör hatları için metal göbekli döküm poliüretan tekerlekler ile yüksek aşınma dirençli kauçuk kaplı merdaneler.",
         },
         {
           cat: "vib",
           img: "/assets/products/white-background/rubber-metal.webp",
           mat: "NBR · PU · NR + Çelik / Al",
           title: "Kauçuk-Metal Bağlı Burç ve Parçalar",
-          desc: "Yüksek yapışma dayanımlı vulkanizasyon ile çelik veya alüminyum çekirdeğe bağlı kompozit parçalar.",
-        },
-        {
-          cat: "pu",
-          img: "/assets/products/white-background/oil-seal.webp",
-          mat: "PU · FKM · NBR",
-          title: "Yağ Keçeleri ve Hidrolik Sıyırıcılar",
-          desc: "Döner ve doğrusal millerde yüksek aşınma ve ekstrüzyon direnci sunan hidrolik sızdırmazlık elemanları.",
+          desc: "Yüksek yapışma dayanımlı vulkanizasyon ile çelik veya alüminyum çekirdeğe bağlı kompozit burç ve bağlantı parçaları.",
         },
         {
           cat: "bellows",
@@ -565,6 +598,13 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           mat: "EPDM · CR · VMQ",
           title: "Ekstrüzyon Profilleri ve Fitiller",
           desc: "Kabin, kapak, gemi ve endüstriyel muhafazalar için özel kesitli sürekli ekstrüzyon profilleri.",
+        },
+        {
+          cat: "bellows",
+          img: "/assets/products/white-background/cable-grommet.webp",
+          mat: "EPDM · NBR · CR · VMQ",
+          title: "Kablo Geçit Lastikleri & Kelepçeleri",
+          desc: "Elektrik panoları, makina gövdeleri ve araç tesisatları için IP sızdırmaz kademeli, çok delikli kablo geçit lastikleri ve kauçuk kablo kelepçeleri.",
         },
         {
           cat: "vib",
@@ -774,28 +814,28 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       ],
       products: [
         {
-          title: "Butterfly Valve Liners",
-          desc: "High compression-set recovery EPDM, NBR, and FKM liners for DN40–DN1200 process and marine valves.",
+          title: "Valve Gaskets & O-Rings",
+          desc: "High compression-set recovery Viton (FKM), Silicone (VMQ), EPDM, and NBR valve gaskets and O-rings for DN40–DN1200 process and marine lines.",
         },
         {
-          title: "Conical Mounts",
-          desc: "Axial and radial shock-absorbing rubber-to-metal bonded mounts for generators, marine engines, and heavy equipment.",
+          title: "Anti-Vibration & Conical Mounts",
+          desc: "Axial and radial shock-absorbing rubber-to-metal bonded cylindrical and conical mounts for generators, marine engines, and heavy equipment.",
         },
         {
           title: "Silicone & Rubber Diaphragms",
           desc: "Custom-molded silicone and rubber diaphragms delivering high flexibility and tight sealing for regulators, pumps, and industrial valves.",
         },
         {
-          title: "Pin Couplings & Bushings",
-          desc: "Wear-resistant flexible coupling inserts and bushings protecting torque transmission in pumps and heavy drives.",
+          title: "Pin & Barrel Couplings",
+          desc: "Wear-resistant pin and barrel flexible coupling inserts and bushings protecting torque transmission in pumps and heavy drives.",
         },
         {
-          title: "Polyurethane Seals & O-Rings",
-          desc: "High tear-strength cast polyurethane hydraulic seals and custom O-rings for high-pressure cylinders.",
+          title: "NBR & Polyurethane Seals",
+          desc: "High tear-strength NBR seals, cast polyurethane hydraulic seals, and custom O-rings for high-pressure systems.",
         },
         {
-          title: "Bellows & Protective Boots",
-          desc: "Multi-convolution elastomer bellows and joint boots shielding moving shafts from dust, water, and aggressive media.",
+          title: "PU Wheels & Rubber Rollers",
+          desc: "Heavy-duty cast polyurethane load wheels with steel/aluminum hubs and wear-resistant rubber-coated industrial rollers.",
         },
         {
           title: "Rubber-to-Metal Bonding",
@@ -933,11 +973,22 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       h1Lead: "Elastomer Engineering ",
       h1Strong: "Under One Roof.",
       lead: "At MNS Rubber & Machinery, we control every stage from sample analysis and 3D CAD reconstruction to in-house CNC tooling and Mitutoyo CMM-verified series production.",
+      founder: {
+        eyebrow: "FOUNDER · MNS RUBBER",
+        title: "40 years of manufacturing heritage, next-generation vision.",
+        name: "Munise Aktağ",
+        role: "Founder / Owner",
+        photoAlt: "MNS Rubber Founder Munise Aktağ",
+        paragraphs: [
+          "Founded in 2026 by Munise Aktağ, MNS Rubber carries nearly 40 years of family manufacturing heritage forward with a modern industrial approach. Having trained hands-on on the shop floor for 7 years from the fundamentals upward, Aktağ gained direct expertise in machine operation, production workflows, and plant management.",
+          "During her years in the family business, she played an active role in transitioning from a traditional workshop model to a systematic, capacity-driven manufacturing structure—expanding both production output and the industrial client portfolio. In 2026, she established MNS Rubber to bring her own engineering and quality vision directly to production.",
+        ],
+      },
       stats: [
-        { value: "Tuzla", label: "Istanbul · Integrated Facility" },
-        { value: "5 ISO", label: "Certified Management Systems" },
-        { value: "CMM", label: "Mitutoyo Coordinate Metrology" },
-        { value: "6+ Sectors", label: "Aerospace, Defense, Marine & Industry" },
+        { value: "1,200 m²", label: "Total Production Area" },
+        { value: "3", label: "Production Units" },
+        { value: "17", label: "Specialists on Team" },
+        { value: "7–10 Tons", label: "Monthly Capacity" },
       ],
       storyH2Lead: "Full Control from ",
       storyH2Strong: "Tooling to Series.",
@@ -991,32 +1042,53 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       filters: [
         { key: "all", label: "All" },
         { key: "seal", label: "Sealing" },
-        { key: "vib", label: "Vibration & Bonded" },
-        { key: "bellows", label: "Bellows & Profiles" },
-        { key: "pu", label: "Polyurethane & Seals" },
+        { key: "vib", label: "Vibration & Couplings" },
+        { key: "pu", label: "Wheels & Seals" },
+        { key: "bellows", label: "Profiles & Cables" },
       ],
       ctaLabel: "Request quote →",
       items: [
         {
           cat: "seal",
           img: "/assets/products/white-background/oring.webp",
-          mat: "EPDM · NBR · FKM",
-          title: "O-Rings & Custom Sealing Gaskets",
-          desc: "Precision-molded seals for hydraulic, pneumatic, and chemical lines under demanding pressure and temperature.",
+          mat: "FKM · VMQ · EPDM · NBR",
+          title: "Valve Gaskets, O-Rings & Seals",
+          desc: "Precision-molded Viton (FKM), Silicone (VMQ), EPDM, and NBR valve gaskets and seals for hydraulic, pneumatic, and process lines.",
         },
         {
           cat: "vib",
           img: "/assets/products/white-background/vibration.webp",
           mat: "NR · CR · SBR",
-          title: "Anti-Vibration Mounts & Isolators",
-          desc: "Dynamic load and vibration damping mounts for heavy machinery, powertrains, and industrial frames.",
+          title: "Anti-Vibration & Conical Mounts",
+          desc: "Dynamic axial and radial load-damping cylindrical and conical mounts for heavy machinery, generators, and industrial frames.",
         },
         {
-          cat: "bellows",
-          img: "/assets/products/white-background/bellows.webp",
-          mat: "VMQ · FKM · EPDM",
-          title: "Bellows & Flexible Protective Boots",
-          desc: "Custom-molded elastomeric bellows shielding moving shafts and joints from dust, moisture, and chemicals.",
+          cat: "seal",
+          img: "/assets/products/white-background/diaphragm.webp",
+          mat: "VMQ · EPDM · NBR",
+          title: "Silicone & Rubber Diaphragms",
+          desc: "Custom-molded silicone and rubber diaphragms delivering high flexibility and tight sealing for regulators, pumps, and industrial valves.",
+        },
+        {
+          cat: "vib",
+          img: "/assets/products/white-background/coupling.webp",
+          mat: "NBR · PU · NR",
+          title: "Pin, Barrel & Star Couplings",
+          desc: "Wear-resistant pin, barrel, and spider flexible coupling inserts protecting torque transmission in pumps, compressors, and heavy drives.",
+        },
+        {
+          cat: "pu",
+          img: "/assets/products/white-background/oil-seal.webp",
+          mat: "PU · FKM · NBR",
+          title: "NBR & Polyurethane Oil Seals",
+          desc: "High-wear, tear- and extrusion-resistant NBR and cast polyurethane sealing elements for rotary and reciprocating hydraulic shafts.",
+        },
+        {
+          cat: "pu",
+          img: "/assets/products/white-background/wheel-roller.webp",
+          mat: "PU · NBR · EPDM + Steel / Al",
+          title: "PU Wheels & Rubber-Coated Rollers",
+          desc: "Heavy-duty cast polyurethane load wheels with metal hubs and wear-resistant rubber-coated industrial rollers for conveyor and handling lines.",
         },
         {
           cat: "vib",
@@ -1026,18 +1098,18 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           desc: "High-adhesion vulcanized assemblies bonded to precision-machined steel or aluminum inserts.",
         },
         {
-          cat: "pu",
-          img: "/assets/products/white-background/oil-seal.webp",
-          mat: "PU · FKM · NBR",
-          title: "Oil Seals & Hydraulic Wipers",
-          desc: "High-wear, extrusion-resistant sealing elements for rotary and reciprocating hydraulic shafts.",
-        },
-        {
           cat: "bellows",
           img: "/assets/products/white-background/extrusion.webp",
           mat: "EPDM · CR · VMQ",
           title: "Extruded Profiles & Sealing Strips",
           desc: "Continuous custom-section profiles for enclosures, marine hatches, cabins, and industrial doors.",
+        },
+        {
+          cat: "bellows",
+          img: "/assets/products/white-background/cable-grommet.webp",
+          mat: "EPDM · NBR · CR · VMQ",
+          title: "Cable Grommets & Rubber Clamps",
+          desc: "Stepped membrane grommets, multi-hole cable entry seals, and heavy-duty rubber cable clamps providing tight IP protection for panels and machinery.",
         },
         {
           cat: "vib",
@@ -1248,28 +1320,28 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       ],
       products: [
         {
-          title: "Absperrklappen-Manschetten",
-          desc: "EPDM-, NBR- und FKM-Dichtungen mit hoher Rückstellkraft für Prozess- und Schiffsarmaturen von DN40 bis DN1200.",
+          title: "Ventildichtungen & O-Ringe",
+          desc: "Viton- (FKM), Silikon- (VMQ), EPDM- und NBR-Ventildichtungen sowie O-Ringe mit hoher Rückstellkraft für Prozess- und Schiffsarmaturen.",
         },
         {
-          title: "Konuslager & Schwingungsdämpfer",
-          desc: "Axial und radial schockabsorbierende Gummi-Metall-Verbindungen für Generatoren, Schiffsmotoren und Maschinen.",
+          title: "Schwingungs- & Konuslager",
+          desc: "Axial und radial schockabsorbierende Gummi-Metall-Verbindungen und Konuslager für Generatoren, Schiffsmotoren und Schwermaschinen.",
         },
         {
           title: "Silikon- & Gummimembranen",
           desc: "Kundenspezifisch geformte Silikon- und Gummimembranen mit hoher Flexibilität und Dichtheit für Regler, Pumpen und Industrieventile.",
         },
         {
-          title: "Bolzenkupplungen & Buchsen",
-          desc: "Verschleißfeste Kupplungselemente und Buchsen zur sicheren Drehmomentübertragung in Pumpen und Antrieben.",
+          title: "Bolzen- & Fasskupplungen",
+          desc: "Verschleißfeste Bolzen- und Fasskupplungselemente sowie Buchsen zur sicheren Drehmomentübertragung in Pumpen und Antrieben.",
         },
         {
-          title: "Polyurethan-Dichtungen & O-Ringe",
-          desc: "Weiterreißfeste gegossene Polyurethan-Hydraulikdichtungen und Sonder-O-Ringe für Hochdruckzylinder.",
+          title: "NBR- & Polyurethan-Dichtungen",
+          desc: "Weiterreißfeste NBR-Dichtungen, gegossene Polyurethan-Hydraulikdichtungen und Sonder-O-Ringe für Hochdrucksysteme.",
         },
         {
-          title: "Faltenbälge & Schutzelemente",
-          desc: "Mehrwellige Elastomer-Faltenbälge zum Schutz beweglicher Wellen vor Staub, Wasser und aggressiven Medien.",
+          title: "PU-Räder & Gummiwalzen",
+          desc: "Schwerlast-Polyurethanräder mit Stahl-/Alu-Kern sowie verschleißfeste gummibeschichtete Industriewalzen für Förder- und Produktionslinien.",
         },
         {
           title: "Gummi-Metall-Verbindungen",
@@ -1411,14 +1483,22 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       h1Lead: "Elastomertechnik ",
       h1Strong: "unter einem Dach.",
       lead: "Bei MNS Kautschuk & Maschinenbau steuern wir den gesamten Weg — von der Musteranalyse über 3D-CAD und eigenen CNC-Formenbau bis zur CMM-geprüften Serienfertigung.",
+      founder: {
+        eyebrow: "GRÜNDERIN · MNS KAUTSCHUK",
+        title: "40 Jahre Fertigungserfahrung, moderne Produktionsvision.",
+        name: "Munise Aktağ",
+        role: "Gründerin / Inhaberin",
+        photoAlt: "MNS Kautschuk Gründerin Munise Aktağ",
+        paragraphs: [
+          "Das 2026 von Munise Aktağ gegründete Unternehmen MNS Kautschuk führt rund 40 Jahre familiäre Fertigungstradition mit einem modernen Produktionsansatz in die Zukunft. Über 7 Jahre hinweg wuchs Aktağ von den Grundlagen an direkt in der Fertigung auf und sammelte praxisnahe Erfahrung in Maschinenbedienung, Produktionsprozessen und Betriebsführung.",
+          "Im Familienbetrieb gestaltete sie den Übergang von einer handwerklichen Werkstatt hin zu einer systematischen, kapazitätsorientierten Industriestruktur aktiv mit und baute Produktionsleistung sowie Kundenportfolio aus. 2026 gründete sie MNS Kautschuk, um ihre eigene Qualitäts- und Fertigungsvision unmittelbar umzusetzen.",
+        ],
+      },
       stats: [
-        { value: "Tuzla", label: "Istanbul · Alles unter einem Dach" },
-        { value: "5 ISO", label: "Zertifizierte Managementsysteme" },
-        { value: "CMM", label: "Mitutoyo Koordinatenmesstechnik" },
-        {
-          value: "6+ Branchen",
-          label: "Luftfahrt, Verteidigung, Marine & Industrie",
-        },
+        { value: "1.200 m²", label: "Gesamtproduktionsfläche" },
+        { value: "3", label: "Fertigungsbereiche" },
+        { value: "17", label: "Fachkräfte im Team" },
+        { value: "7–10 t", label: "Monatskapazität" },
       ],
       storyH2Lead: "Volle Kontrolle vom ",
       storyH2Strong: "Werkzeug bis zur Serie.",
@@ -1472,32 +1552,53 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       filters: [
         { key: "all", label: "Alle" },
         { key: "seal", label: "Dichtungen" },
-        { key: "vib", label: "Schwingung & Verbund" },
-        { key: "bellows", label: "Bälge & Profile" },
-        { key: "pu", label: "Polyurethan & Ringe" },
+        { key: "vib", label: "Schwingung & Kupplung" },
+        { key: "pu", label: "Räder & Ringe" },
+        { key: "bellows", label: "Profile & Kabel" },
       ],
       ctaLabel: "Angebot anfordern →",
       items: [
         {
           cat: "seal",
           img: "/assets/products/white-background/oring.webp",
-          mat: "EPDM · NBR · FKM",
-          title: "O-Ringe & Spezialdichtungen",
-          desc: "Präzisionsdichtungen für Hydraulik-, Pneumatik- und Chemieanlagen unter hoher Druck- und Temperaturbelastung.",
+          mat: "FKM · VMQ · EPDM · NBR",
+          title: "Ventildichtungen, O-Ringe & Dichtelemente",
+          desc: "Präzisionsdichtungen aus Viton (FKM), Silikon (VMQ), EPDM und NBR für Hydraulik-, Pneumatik- und Prozessanlagen.",
         },
         {
           cat: "vib",
           img: "/assets/products/white-background/vibration.webp",
           mat: "NR · CR · SBR",
-          title: "Schwingungsdämpfer & Lager",
-          desc: "Dynamische Schwingungs- und Stoßdämpfer für Schwermaschinen, Aggregate und Fahrzeugrahmen.",
+          title: "Schwingungs- & Konuslager",
+          desc: "Dynamische Schwingungs-, Stoß- und Konuslager für Schwermaschinen, Aggregate und Fahrzeugrahmen.",
         },
         {
-          cat: "bellows",
-          img: "/assets/products/white-background/bellows.webp",
-          mat: "VMQ · FKM · EPDM",
-          title: "Faltenbälge & Schutzmanschetten",
-          desc: "Kundenspezifische Faltenbälge zum Schutz beweglicher Wellen und Gelenke vor Staub, Feuchtigkeit und Medien.",
+          cat: "seal",
+          img: "/assets/products/white-background/diaphragm.webp",
+          mat: "VMQ · EPDM · NBR",
+          title: "Silikon- & Gummimembranen",
+          desc: "Kundenspezifisch geformte Silikon- und Gummimembranen mit hoher Flexibilität und Dichtheit für Regler, Pumpen und Industrieventile.",
+        },
+        {
+          cat: "vib",
+          img: "/assets/products/white-background/coupling.webp",
+          mat: "NBR · PU · NR",
+          title: "Bolzen-, Fass- & Sternkupplungen",
+          desc: "Verschleißfeste Bolzen-, Fass- und Sternkupplungselemente zur sicheren Drehmomentübertragung in Pumpen und Antrieben.",
+        },
+        {
+          cat: "pu",
+          img: "/assets/products/white-background/oil-seal.webp",
+          mat: "PU · FKM · NBR",
+          title: "NBR- & Polyurethan-Wellendichtringe",
+          desc: "Hochverschleißfeste NBR- und Polyurethan-Dicht- sowie Abstreifelemente für rotierende und lineare Hydraulikwellen.",
+        },
+        {
+          cat: "pu",
+          img: "/assets/products/white-background/wheel-roller.webp",
+          mat: "PU · NBR · EPDM + Stahl / Al",
+          title: "PU-Räder & Gummiwalzen-Beschichtung",
+          desc: "Hochbelastbare Polyurethanräder mit Metallkern sowie verschleißfeste gummibeschichtete Industriewalzen für Förder- und Schwerlastanlagen.",
         },
         {
           cat: "vib",
@@ -1507,18 +1608,18 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           desc: "Hochfeste Vulkanisationsverbindungen auf präzisionsgefertigten Stahl- oder Aluminiumkernen.",
         },
         {
-          cat: "pu",
-          img: "/assets/products/white-background/oil-seal.webp",
-          mat: "PU · FKM · NBR",
-          title: "Wellendichtringe & Abstreifer",
-          desc: "Hochverschleißfeste Dicht- und Abstreifelemente für rotierende und lineare Hydraulikwellen.",
-        },
-        {
           cat: "bellows",
           img: "/assets/products/white-background/extrusion.webp",
           mat: "EPDM · CR · VMQ",
           title: "Extrusionsprofile & Dichtbänder",
           desc: "Kundenspezifische Endlosprofile für Kabinen, Luken, Schaltschränke und Industriegehäuse.",
+        },
+        {
+          cat: "bellows",
+          img: "/assets/products/white-background/cable-grommet.webp",
+          mat: "EPDM · NBR · CR · VMQ",
+          title: "Kabeldurchführungen & Gummischellen",
+          desc: "Stufen- und Mehrfach-Kabeldurchführungen sowie robuste Gummikabelschellen für zuverlässigen IP-Schutz in Schaltschränken und Maschinen.",
         },
         {
           cat: "vib",

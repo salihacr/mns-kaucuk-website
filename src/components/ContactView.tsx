@@ -6,7 +6,11 @@ import type { Locale } from "@/i18n/config";
 import { getHomePath } from "@/i18n/routes";
 import { SITE_CONTACT } from "@/data/site";
 import { TRANSLATIONS } from "@/data/translations";
-import { MailIcon, PhoneIcon } from "./Icons";
+import { TuzlaMap } from "./TuzlaMap";
+
+const MAP_LAT = 40.8396482;
+const MAP_LNG = 29.2959073;
+const OSM_DIRECTIONS_URL = `https://www.openstreetmap.org/?mlat=${MAP_LAT}&mlon=${MAP_LNG}#map=17/${MAP_LAT}/${MAP_LNG}`;
 
 export function ContactView({ locale }: { locale: Locale }) {
   const { contactPage, common } = TRANSLATIONS[locale];
@@ -114,36 +118,25 @@ export function ContactView({ locale }: { locale: Locale }) {
   };
 
   return (
-    <>
-      <header className="ct-hero">
-        <div className="ct-hero__grid" aria-hidden="true" />
-        <div className="wrap ct-hero__inner">
-          <nav className="ct-crumbs mono" aria-label="Breadcrumb">
-            <Link href={getHomePath(locale)}>{common.nav.home}</Link>
-            <span aria-hidden="true">/</span>
-            <span className="ct-crumbs__cur">{contactPage.breadcrumb}</span>
-          </nav>
-          <span className="ct-kicker mono">{contactPage.kicker}</span>
-          <h1 id="ct-title">
-            {contactPage.h1Lead}
-            <strong>{contactPage.h1Strong}</strong>
-          </h1>
-          <p className="ct-lead">{contactPage.lead}</p>
-        </div>
-      </header>
-
+    <div className="ct-page">
       <section
         id="teklif-formu"
         className="ct-section"
         aria-labelledby="form-h2"
       >
-        <div className="wrap ct-grid">
-          <div className="ct-form-card">
-            <div className="ct-form-head">
-              <span className="mono ct-form-k">{contactPage.formKicker}</span>
-              <h2 id="form-h2">{contactPage.formTitle}</h2>
-              <p>{contactPage.formSub}</p>
-            </div>
+        <div className="wrap">
+          <nav className="prd-crumbs mono" aria-label="Breadcrumb">
+            <Link href={getHomePath(locale)}>{common.nav.home}</Link>
+            <span aria-hidden="true">/</span>
+            <span className="prd-crumbs__cur">{contactPage.breadcrumb}</span>
+          </nav>
+
+          <div className="ct-grid">
+            <div className="ct-form-card">
+              <div className="ct-form-head">
+                <h1 id="form-h2">{contactPage.formTitle}</h1>
+                <p>{contactPage.formSub}</p>
+              </div>
 
             <form
               className="ct-form"
@@ -273,60 +266,54 @@ export function ContactView({ locale }: { locale: Locale }) {
             className="ct-aside"
             aria-label={contactPage.asideAriaLabel}
           >
-            <div className="ct-direct">
-              <span className="mono ct-direct__k">
-                {contactPage.directKicker}
-              </span>
-              <h2>{contactPage.directTitle}</h2>
-              <div className="ct-channels">
-                <a className="ct-chan" href={SITE_CONTACT.mobileHref}>
-                  <span className="ct-chan__ic">
-                    <PhoneIcon />
-                  </span>
-                  <span className="ct-chan__body">
-                    <small className="mono">{contactPage.chanMob}</small>
-                    <strong>{SITE_CONTACT.mobileDisplay}</strong>
-                  </span>
-                </a>
-                <a className="ct-chan" href={SITE_CONTACT.landlineHref}>
-                  <span className="ct-chan__ic">
-                    <PhoneIcon />
-                  </span>
-                  <span className="ct-chan__body">
-                    <small className="mono">{contactPage.chanPlant}</small>
-                    <strong>{SITE_CONTACT.landlineDisplay}</strong>
-                  </span>
-                </a>
-                <div className="ct-chan ct-chan--mail">
-                  <a className="ct-chan__link" href={SITE_CONTACT.emailHref}>
-                    <span className="ct-chan__ic">
-                      <MailIcon />
-                    </span>
-                    <span className="ct-chan__body">
-                      <small className="mono">{contactPage.chanMail}</small>
-                      <strong>{SITE_CONTACT.email}</strong>
-                    </span>
-                  </a>
-                  <button
-                    type="button"
-                    className={`ct-copy mono${copied ? " is-ok" : ""}`}
-                    id="copyMailBtn"
-                    onClick={handleCopyEmail}
-                  >
-                    {copied ? contactPage.copied : contactPage.copy}
-                  </button>
-                </div>
-              </div>
-              <div className="ct-hours mono">
-                <span>{contactPage.hoursK}</span>
-                <strong>{contactPage.hoursV}</strong>
-              </div>
-            </div>
+            <TuzlaMap locale={locale} directionsUrl={OSM_DIRECTIONS_URL} />
 
-            <div className="ct-locs" />
+            <div className="ct-meta">
+              <div className="ct-meta__addr">
+                <address>{common.address}</address>
+              </div>
+
+              <dl className="ct-ledger">
+                <div className="ct-ledger__row">
+                  <dt className="mono">{contactPage.chanMob}</dt>
+                  <dd>
+                    <a href={SITE_CONTACT.mobileHref}>
+                      {SITE_CONTACT.mobileDisplay}
+                    </a>
+                  </dd>
+                </div>
+                <div className="ct-ledger__row">
+                  <dt className="mono">{contactPage.chanPlant}</dt>
+                  <dd>
+                    <a href={SITE_CONTACT.landlineHref}>
+                      {SITE_CONTACT.landlineDisplay}
+                    </a>
+                  </dd>
+                </div>
+                <div className="ct-ledger__row">
+                  <dt className="mono">{contactPage.chanMail}</dt>
+                  <dd className="ct-ledger__mail">
+                    <a href={SITE_CONTACT.emailHref}>{SITE_CONTACT.email}</a>
+                    <button
+                      type="button"
+                      className={`ct-copy mono${copied ? " is-ok" : ""}`}
+                      id="copyMailBtn"
+                      onClick={handleCopyEmail}
+                    >
+                      {copied ? contactPage.copied : contactPage.copy}
+                    </button>
+                  </dd>
+                </div>
+                <div className="ct-ledger__row">
+                  <dt className="mono">{contactPage.hoursK}</dt>
+                  <dd>{contactPage.hoursV}</dd>
+                </div>
+              </dl>
+            </div>
           </aside>
+          </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -149,6 +149,8 @@ export function SiteHeader({
             <div className="social-links social-links--ribbon">
               <a
                 href={SITE_CONTACT.instagramHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="social-link"
                 aria-label="Instagram"
               >
@@ -156,6 +158,8 @@ export function SiteHeader({
               </a>
               <a
                 href={SITE_CONTACT.linkedinHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="social-link"
                 aria-label="LinkedIn"
               >
@@ -226,6 +230,8 @@ export function SiteHeader({
             <div className="social-links social-links--menu">
               <a
                 href={SITE_CONTACT.instagramHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="social-link"
                 aria-label="Instagram"
               >
@@ -233,6 +239,8 @@ export function SiteHeader({
               </a>
               <a
                 href={SITE_CONTACT.linkedinHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="social-link"
                 aria-label="LinkedIn"
               >
