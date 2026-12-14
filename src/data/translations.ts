@@ -305,8 +305,8 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           desc: "İş makinaları, jeneratörler ve gemi motorları için eksenel ve radyal şok emici vulkanize metal-kauçuk takozlar.",
         },
         {
-          title: "Kort Bezli & Silikon Diyafram",
-          desc: "Havacılık, regülatör ve endüstriyel valf sistemleri için Nomex veya polyester kort bez takviyeli diyaframlar.",
+          title: "Silikon & Kauçuk Diyafram",
+          desc: "Regülatör, pompa ve endüstriyel valf sistemleri için yüksek esneklik ve sızdırmazlık sunan özel kalıp silikon ve kauçuk diyaframlar.",
         },
         {
           title: "Pimli Kaplin & Burç",
@@ -782,8 +782,8 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           desc: "Axial and radial shock-absorbing rubber-to-metal bonded mounts for generators, marine engines, and heavy equipment.",
         },
         {
-          title: "Fabric & Silicone Diaphragms",
-          desc: "Nomex or polyester fabric-reinforced diaphragms for aerospace, pressure regulators, and industrial valve assemblies.",
+          title: "Silicone & Rubber Diaphragms",
+          desc: "Custom-molded silicone and rubber diaphragms delivering high flexibility and tight sealing for regulators, pumps, and industrial valves.",
         },
         {
           title: "Pin Couplings & Bushings",
@@ -1256,8 +1256,8 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           desc: "Axial und radial schockabsorbierende Gummi-Metall-Verbindungen für Generatoren, Schiffsmotoren und Maschinen.",
         },
         {
-          title: "Gewebe- & Silikonmembranen",
-          desc: "Nomex- oder polyesterverstärkte Membranen für Luftfahrt, Druckregler und industrielle Ventilsysteme.",
+          title: "Silikon- & Gummimembranen",
+          desc: "Kundenspezifisch geformte Silikon- und Gummimembranen mit hoher Flexibilität und Dichtheit für Regler, Pumpen und Industrieventile.",
         },
         {
           title: "Bolzenkupplungen & Buchsen",

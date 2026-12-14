@@ -531,6 +531,101 @@
     .cap-card:hover { border-color: var(--gold); transform: translateY(-2px); }
     .kb-nav .cap-card--item:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     .cap-card .corp-ph, .ac-draw { min-height: 204px; border-bottom: 1px solid var(--bg-line); }
+    .cap-card .corp-ph { position: relative; }
+    .cap-badge {
+      position: absolute; bottom: 10px; right: 10px; z-index: 2;
+      display: inline-flex; align-items: center; gap: 7px;
+      line-height: 1; white-space: nowrap; pointer-events: none;
+      color: var(--ink);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .cap-badge__emblem {
+      display: block; height: 15px; width: auto; flex-shrink: 0;
+    }
+    .cap-badge__emblem--lg { height: 24px; }
+    .cap-badge__rule {
+      width: 1px; height: 12px; flex-shrink: 0;
+      background: rgba(184, 146, 56, 0.42);
+    }
+
+    /* A: Flush Mimari Köşe Plakası (CAD başlık bloğu hissi) */
+    .cap-badge--a {
+      bottom: 0; right: 0;
+      padding: 6px 11px 6px 9px; gap: 7px;
+      background: rgba(250, 249, 246, 0.96);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      border-top: 1px solid var(--bg-line);
+      border-left: 1px solid var(--bg-line);
+      border-top-left-radius: 6px;
+      font-size: 0.66rem; font-weight: 600; letter-spacing: 0.015em;
+      color: var(--ink);
+    }
+    .cap-card:hover .cap-badge--a {
+      border-top-color: rgba(201, 162, 75, 0.55);
+      border-left-color: rgba(201, 162, 75, 0.55);
+    }
+
+    /* B: Koyu Antrasit Mühendislik Plakası (Anodize plaka stili — sol üst) */
+    .cap-badge--b {
+      top: 10px; left: 10px; bottom: auto; right: auto;
+      padding: 6px 10px 6px 8px; gap: 7px;
+      background: rgba(22, 22, 24, 0.94);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 2px solid var(--gold);
+      border-radius: 2px;
+      font-size: 0.6rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    }
+    .cap-badge--b .cap-badge__rule {
+      background: rgba(201, 162, 75, 0.35);
+    }
+
+    /* C: Kutusuz Katalog Damgası (Referansın üst segment kurumsal yorumu — sol üst) */
+    .cap-badge--c {
+      top: 9px; left: 11px; bottom: auto; right: auto; gap: 8px;
+      padding: 4px 6px;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.96) 58%, rgba(255, 255, 255, 0) 100%);
+    }
+    .cap-badge--c .cap-badge__rule {
+      height: 22px;
+      background: rgba(184, 146, 56, 0.45);
+    }
+    .cap-badge__stack {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+    }
+    .cap-badge__wordmark {
+      display: block; width: 68px; line-height: 0;
+      color: var(--ink);
+    }
+    .cap-badge__wordmark svg {
+      display: block; width: 100%; height: auto;
+    }
+    .cap-badge__sub {
+      font-size: 0.62rem; font-weight: 600; letter-spacing: 0.01em;
+      color: var(--gold-text);
+    }
+
+    /* D: Şeffaf Cam Teknik Etiket (Minimal & zamansız) */
+    .cap-badge--d {
+      bottom: 10px; right: 10px;
+      padding: 5px 9px 5px 8px; gap: 6px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(24, 24, 27, 0.12);
+      border-radius: 3px;
+      font-size: 0.66rem; font-weight: 600; letter-spacing: 0.01em;
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    .cap-card:hover .cap-badge--d {
+      border-color: rgba(201, 162, 75, 0.6);
+    }
+    .cap-badge__icon {
+      width: 13px; height: 13px; flex-shrink: 0; color: var(--gold-text);
+    }
     .ac-draw {
       display: grid; align-content: center; gap: 8px;
       padding: 10px 18px;
@@ -578,6 +673,7 @@
     .media-rubber-metal { background: url('/assets/products/white-background/rubber-metal.webp') center / cover; }
     .media-vibration { background: url('/assets/products/white-background/vibration.webp') center / cover; }
     .media-bellows { background: url('/assets/products/white-background/bellows.webp') center / cover; }
+    .media-diaphragm { background: url('/assets/products/white-background/diaphragm.webp') center / cover; }
     .media-extrusion { background: url('/assets/products/white-background/extrusion.webp') center / cover; }
     .media-oil-seal { background: url('/assets/products/white-background/oil-seal.webp') center / cover; }
     .media-cable { background: url('/assets/products/white-background/rubber-metal-2.webp') center / cover; }

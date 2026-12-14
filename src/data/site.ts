@@ -183,9 +183,9 @@ export const HOME_PRODUCT_MEDIA: HomeProductMedia[] = [
     mat: "NR · CR · SBR",
   },
   {
-    mediaClass: "media-bellows",
-    img: "/assets/products/white-background/bellows.webp",
-    mat: "VMQ · FKM",
+    mediaClass: "media-diaphragm",
+    img: "/assets/products/white-background/diaphragm.webp",
+    mat: "VMQ · EPDM · NBR",
   },
   {
     mediaClass: "media-rubber-metal",

@@ -5,6 +5,91 @@ import type { Locale } from "@/i18n/config";
 import { HOME_PRODUCT_MEDIA } from "@/data/site";
 import { TRANSLATIONS } from "@/data/translations";
 import { withBasePath } from "@/lib/assetPath";
+import { MnsWordmarkSvg } from "./Icons";
+
+const BADGE_COPY: Record<
+  Locale,
+  { customProd: string; tailored: string; monoCustom: string }
+> = {
+  tr: {
+    customProd: "Size Özel Üretim",
+    tailored: "Size Özel Çözümler",
+    monoCustom: "ÖZEL ÜRETİM",
+  },
+  en: {
+    customProd: "Custom-Made",
+    tailored: "Tailored Solutions",
+    monoCustom: "CUSTOM-MADE",
+  },
+  de: {
+    customProd: "Maßanfertigung",
+    tailored: "Maßgeschneidert",
+    monoCustom: "SONDERFERTIGUNG",
+  },
+};
+
+function renderProductBadge(idx: number, locale: Locale) {
+  const copy = BADGE_COPY[locale];
+  const emblemSrc = withBasePath("/assets/logos/mns/mns-emblem-gold-gradient.svg");
+
+  if (idx === 0) {
+    return (
+      <span className="cap-badge cap-badge--a" aria-hidden="true">
+        <img src={emblemSrc} alt="" className="cap-badge__emblem" />
+        <span className="cap-badge__rule" />
+        <span className="cap-badge__label">{copy.customProd}</span>
+      </span>
+    );
+  }
+  if (idx === 1) {
+    return (
+      <span className="cap-badge cap-badge--b" aria-hidden="true">
+        <img src={emblemSrc} alt="" className="cap-badge__emblem" />
+        <span className="cap-badge__rule" />
+        <span className="cap-badge__label mono">{copy.customProd}</span>
+      </span>
+    );
+  }
+  if (idx === 2) {
+    return (
+      <span className="cap-badge cap-badge--c" aria-hidden="true">
+        <img
+          src={emblemSrc}
+          alt=""
+          className="cap-badge__emblem cap-badge__emblem--lg"
+        />
+        <span className="cap-badge__rule" />
+        <span className="cap-badge__stack">
+          <span className="cap-badge__wordmark">
+            <MnsWordmarkSvg />
+          </span>
+          <span className="cap-badge__sub">{copy.tailored}</span>
+        </span>
+      </span>
+    );
+  }
+  if (idx === 3) {
+    return (
+      <span className="cap-badge cap-badge--d" aria-hidden="true">
+        <svg
+          className="cap-badge__icon"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.35"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <circle cx="8" cy="8" r="4.5" />
+          <path d="M8 1.5V4M8 12v2.5M1.5 8H4M12 8h2.5" />
+          <circle cx="8" cy="8" r="1.15" fill="currentColor" stroke="none" />
+        </svg>
+        <span className="cap-badge__label">{copy.customProd}</span>
+      </span>
+    );
+  }
+  return null;
+}
 
 export function ProductPortfolio({ locale }: { locale: Locale }) {
   const { home, common } = TRANSLATIONS[locale];
@@ -157,7 +242,9 @@ export function ProductPortfolio({ locale }: { locale: Locale }) {
                     className={`corp-ph ${media.mediaClass}`}
                     role="img"
                     aria-label={prod.title}
-                  />
+                  >
+                    {renderProductBadge(i, locale)}
+                  </div>
                   <div className="cap-body">
                     <h3>{prod.title}</h3>
                     <div className="cap-foot">
