@@ -45,15 +45,15 @@ export const HERO_BACKGROUNDS: HeroBackground[] = [
     objectPosition: "50% 55%",
   },
   {
-    id: "otomotiv",
-    src: "/assets/sectors/automotive-1920.webp",
-    src960: "/assets/sectors/automotive-960.webp",
+    id: "lojistik",
+    src: "/assets/sectors/logistics-1920.webp",
+    src960: "/assets/sectors/logistics-960.webp",
     objectPosition: "44% 50%",
   },
   {
-    id: "enerji",
-    src: "/assets/sectors/energy-1920.webp",
-    src960: "/assets/sectors/energy-960.webp",
+    id: "demir-celik",
+    src: "/assets/sectors/steel-1920.webp",
+    src960: "/assets/sectors/steel-960.webp",
     objectPosition: "42% 54%",
   },
   {
@@ -68,8 +68,8 @@ export type SectorSlug =
   | "havacilik"
   | "savunma"
   | "denizcilik"
-  | "otomotiv"
-  | "enerji"
+  | "lojistik"
+  | "demir-celik"
   | "agir-sanayi";
 
 export interface HoneycombCellConfig {
@@ -115,8 +115,8 @@ export const HONEYCOMB_CELLS: HoneycombCellConfig[] = [
     t: "47.8662%",
   },
   {
-    slug: "otomotiv",
-    img: "/assets/sectors/automotive-960.webp",
+    slug: "lojistik",
+    img: "/assets/sectors/logistics-960.webp",
     width: 960,
     height: 640,
     objectPosition: "40% 50%",
@@ -124,8 +124,8 @@ export const HONEYCOMB_CELLS: HoneycombCellConfig[] = [
     t: "47.8662%",
   },
   {
-    slug: "enerji",
-    img: "/assets/sectors/energy-960.webp",
+    slug: "demir-celik",
+    img: "/assets/sectors/steel-960.webp",
     width: 960,
     height: 640,
     objectPosition: "38% 56%",
@@ -211,8 +211,8 @@ export const SECTOR_MEDIA = [
   { mediaClass: "media-aerospace", img1920: "/assets/sectors/aerospace-1920.webp" },
   { mediaClass: "media-defense", img1920: "/assets/sectors/defense-1920.webp" },
   { mediaClass: "media-marine", img1920: "/assets/sectors/marine-1920.webp" },
-  { mediaClass: "media-auto", img1920: "/assets/sectors/automotive-1920.webp" },
-  { mediaClass: "media-energy", img1920: "/assets/sectors/energy-1920.webp" },
+  { mediaClass: "media-logistics", img1920: "/assets/sectors/logistics-1920.webp" },
+  { mediaClass: "media-steel", img1920: "/assets/sectors/steel-1920.webp" },
   { mediaClass: "media-machinery", img1920: "/assets/sectors/heavy-industry-1920.webp" },
 ] as const;
 

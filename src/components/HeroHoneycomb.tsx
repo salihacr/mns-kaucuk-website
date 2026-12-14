@@ -11,7 +11,8 @@ import {
 } from "@/data/site";
 import { TRANSLATIONS } from "@/data/translations";
 import { withBasePath } from "@/lib/assetPath";
-import { ArrowRightIcon, PhoneIcon, SectorIcon } from "./Icons";
+import { ArrowRightIcon, PhoneIcon } from "./Icons";
+import { SectorIcon } from "./sector-icons/SectorIcon";
 
 const HEX_POINTS = "86.6,0.9 172.4,50.5 172.4,149.5 86.6,199.1 0.8,149.5 0.8,50.5";
 
@@ -414,7 +415,6 @@ export function HeroHoneycomb({ locale }: { locale: Locale }) {
             <h1 id="hero-h1">
               {home.heroH1Top} <strong>{home.heroH1Sub}</strong>
             </h1>
-            <p className="hero-lead">{home.heroLead}</p>
             <div className="hero-actions">
               <a href="#iletisim" className="btn-gold ha-primary">
                 <span>{home.heroQuote}</span>

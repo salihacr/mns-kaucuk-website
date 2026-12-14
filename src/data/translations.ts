@@ -71,7 +71,6 @@ export interface SiteDictionary {
   home: {
     heroH1Top: string;
     heroH1Sub: string;
-    heroLead: string;
     heroQuote: string;
     heroCall: string;
     combAriaLabel: string;
@@ -254,10 +253,8 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       copyright: "© 2026 MNS Kauçuk ve Makina · Tüm hakları saklıdır.",
     },
     home: {
-      heroH1Top: "Kalıptan Seri Üretime.",
+      heroH1Top: "Numuneden Seri Üretime.",
       heroH1Sub: "Özel Elastomerde Çözüm Ortağınız.",
-      heroLead:
-        "Numuneden seri üretime; kendi CNC kalıphanemiz ve Mitutoyo CMM ölçümüyle havacılık, savunma ve ağır sanayi için özel kauçuk ve poliüretan parçalar.",
       heroQuote: "Teklif Alın",
       heroCall: "Hemen Ara",
       combAriaLabel: "Sektör seçimi",
@@ -265,8 +262,8 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "Havacılık",
         "Savunma Sanayi",
         "Denizcilik & Gemi İnşa",
-        "Otomotiv",
-        "Enerji & Proses",
+        "Lojistik",
+        "Demir Çelik",
         "Ağır Sanayi",
       ],
       certsAriaLabel:
@@ -418,14 +415,14 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           ariaLabel: "Denizcilik ve Gemi İnşa uygulaması",
         },
         {
-          title: "Otomotiv",
-          desc: "Süspansiyon burçları, koruma körükleri ve kumlama-primer kontrollü metal-kauçuk birleşimlerde tekrarlanabilir seri üretim.",
-          ariaLabel: "Otomotiv uygulaması",
+          title: "Lojistik",
+          desc: "Yükleme ve taşıma ekipmanları için darbe emici takozlar, titreşim izolatörleri ve aşınmaya dayanıklı poliüretan parçalar.",
+          ariaLabel: "Lojistik uygulaması",
         },
         {
-          title: "Enerji & Proses",
-          desc: "DN40–DN1200 kelebek vana contaları, sıcak su/buhar ve kimyasal proses hatları için FKM, EPDM ve VMQ çözümler.",
-          ariaLabel: "Enerji & Proses uygulaması",
+          title: "Demir Çelik",
+          desc: "Haddehane ve çelik tesisi ekipmanları için aşınmaya dayanıklı poliüretan parçalar, hidrolik keçeler ve koruyucu körükler.",
+          ariaLabel: "Demir Çelik uygulaması",
         },
         {
           title: "Ağır Sanayi",
@@ -727,10 +724,8 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       copyright: "© 2026 MNS Rubber & Machinery · All rights reserved.",
     },
     home: {
-      heroH1Top: "From Tooling to Series.",
+      heroH1Top: "From Sample to Series Production.",
       heroH1Sub: "Your Partner in Custom Elastomers.",
-      heroLead:
-        "From sample to series production: custom rubber and polyurethane parts for aerospace, defense and heavy industry, backed by our in-house CNC mold shop and Mitutoyo CMM metrology.",
       heroQuote: "Get a Quote",
       heroCall: "Call Now",
       combAriaLabel: "Sector selection",
@@ -738,8 +733,8 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "Aerospace",
         "Defense",
         "Marine & Shipbuilding",
-        "Automotive",
-        "Energy & Process",
+        "Logistics",
+        "Iron & Steel",
         "Heavy Industry",
       ],
       certsAriaLabel:
@@ -887,14 +882,14 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           ariaLabel: "Marine and shipbuilding application",
         },
         {
-          title: "Automotive",
-          desc: "Repeatable series production for suspension bushings, protective boots, and grit-blasted rubber-to-metal assemblies.",
-          ariaLabel: "Automotive application",
+          title: "Logistics",
+          desc: "Impact buffers, vibration isolators, and wear-resistant polyurethane parts for loading and material handling equipment.",
+          ariaLabel: "Logistics application",
         },
         {
-          title: "Energy & Process",
-          desc: "DN40–DN1200 butterfly valve liners and FKM, EPDM, and VMQ seals for hot water, steam, and chemical process lines.",
-          ariaLabel: "Energy and process application",
+          title: "Iron & Steel",
+          desc: "Wear-resistant polyurethane parts, hydraulic seals, and protective bellows for rolling mill and steel plant equipment.",
+          ariaLabel: "Iron and steel application",
         },
         {
           title: "Heavy Industry",
@@ -1197,10 +1192,8 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "© 2026 MNS Kautschuk & Maschinenbau · Alle Rechte vorbehalten.",
     },
     home: {
-      heroH1Top: "Vom Werkzeug zur Serie.",
+      heroH1Top: "Vom Muster zur Serie.",
       heroH1Sub: "Ihr Partner für Spezial-Elastomere.",
-      heroLead:
-        "Vom Muster zur Serie: kundenspezifische Kautschuk- und Polyurethanteile für Luftfahrt, Verteidigung und Schwerindustrie – mit eigenem CNC-Formenbau und Mitutoyo-CMM-Messtechnik.",
       heroQuote: "Angebot anfordern",
       heroCall: "Jetzt anrufen",
       combAriaLabel: "Branchenauswahl",
@@ -1208,8 +1201,8 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "Luftfahrt",
         "Verteidigung",
         "Schiffbau & Marine",
-        "Automobil",
-        "Energie & Prozess",
+        "Logistik",
+        "Eisen & Stahl",
         "Schwerindustrie",
       ],
       certsAriaLabel:
@@ -1361,14 +1354,14 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           ariaLabel: "Schiffbau- und Marine-Anwendung",
         },
         {
-          title: "Automobilindustrie",
-          desc: "Wiederholbare Serienfertigung für Fahrwerksbuchsen, Schutzbälge und gestrahlte Gummi-Metall-Baugruppen.",
-          ariaLabel: "Automobil-Anwendung",
+          title: "Logistik",
+          desc: "Stoßpuffer, Schwingungsisolatoren und verschleißfeste Polyurethanteile für Verlade- und Fördertechnik.",
+          ariaLabel: "Logistikanwendung",
         },
         {
-          title: "Energie & Prozesstechnik",
-          desc: "DN40–DN1200 Klappenmanschetten sowie FKM-, EPDM- und VMQ-Lösungen für Heißwasser, Dampf und Chemieanlagen.",
-          ariaLabel: "Energie- und Prozesstechnik-Anwendung",
+          title: "Eisen & Stahl",
+          desc: "Verschleißfeste Polyurethanteile, Hydraulikdichtungen und Schutzbälge für Walzwerke und Stahlwerksanlagen.",
+          ariaLabel: "Anwendung in der Eisen- und Stahlindustrie",
         },
         {
           title: "Schwerindustrie",

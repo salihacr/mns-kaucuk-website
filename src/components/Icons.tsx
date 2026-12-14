@@ -1,5 +1,3 @@
-import type { SectorSlug } from "@/data/site";
-
 export function PhoneIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -105,67 +103,4 @@ export function MnsWordmarkSvg() {
       />
     </svg>
   );
-}
-
-export function SectorIcon({ slug }: { slug: SectorSlug }) {
-  switch (slug) {
-    case "havacilik":
-      return (
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M16 3.5L18.2 12.2L27.5 17.5V20L18 17.6L17.4 24.4L21.5 26.8V28.5L16 27.1L10.5 28.5V26.8L14.6 24.4L14 17.6L4.5 20V17.5L13.8 12.2L16 3.5Z" fill="currentColor" fillOpacity="0.16" />
-          <path d="M16 7.5V16.5" strokeWidth="1.2" opacity="0.8" />
-          <path d="M11.2 15.8L11.2 13.8M20.8 15.8L20.8 13.8" strokeWidth="1.4" />
-        </svg>
-      );
-    case "savunma":
-      return (
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M16 3.5L26 7.4V14.8C26 21.4 21.7 26.2 16 28.6C10.3 26.2 6 21.4 6 14.8V7.4L16 3.5Z" />
-          <path d="M16 9.5L17.18 12.58L20.47 12.75L17.9 14.82L18.76 18L16 16.2L13.24 18L14.1 14.82L11.53 12.75L14.82 12.58Z" fill="currentColor" fillOpacity="0.18" strokeWidth="1.4" />
-          <path d="M11.6 21L16 23.4L20.4 21" strokeWidth="1.2" opacity="0.72" />
-        </svg>
-      );
-    case "denizcilik":
-      return (
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="16" cy="6.8" r="2.7" fill="currentColor" fillOpacity="0.18" />
-          <path d="M16 9.5V25.5" />
-          <path d="M10.5 13H21.5" />
-          <path d="M6.5 18.2C6.5 23.2 10.8 26.2 16 26.2C21.2 26.2 25.5 23.2 25.5 18.2" />
-          <path d="M4.5 19.6L6.5 17.5L8.7 19.4M27.5 19.6L25.5 17.5L23.3 19.4" />
-          <path d="M9 28.8C11.2 27.6 13.8 27.6 16 28.8C18.2 30 20.8 30 23 28.8" strokeWidth="1.2" opacity="0.72" />
-        </svg>
-      );
-    case "otomotiv":
-      return (
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M5.5 16L8.2 9.4C8.8 8 10.1 7.2 11.6 7.2H20.4C21.9 7.2 23.2 8 23.8 9.4L26.5 16" fill="currentColor" fillOpacity="0.12" />
-          <path d="M4 16H28V22.2C28 23.1 27.3 23.8 26.4 23.8H5.6C4.7 23.8 4 23.1 4 22.2V16Z" fill="currentColor" fillOpacity="0.18" />
-          <path d="M3.2 14.2H5.8M26.2 14.2H28.8" />
-          <circle cx="8.8" cy="19.9" r="1.5" />
-          <circle cx="23.2" cy="19.9" r="1.5" />
-          <path d="M13.2 19.9H18.8" />
-          <path d="M6.4 23.8V26.8H10.4V23.8M21.6 23.8V26.8H25.6V23.8" />
-        </svg>
-      );
-    case "enerji":
-      return (
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="16" cy="16" r="11.2" strokeWidth="1.35" strokeDasharray="14 4.5" opacity="0.82" />
-          <path d="M17.5 6.8L10.4 17.2H15.8L14.5 25.2L21.6 14.8H16.2L17.5 6.8Z" fill="currentColor" fillOpacity="0.24" />
-          <circle cx="16" cy="4.8" r="1" fill="currentColor" stroke="none" />
-          <circle cx="16" cy="27.2" r="1" fill="currentColor" stroke="none" />
-          <circle cx="4.8" cy="16" r="1" fill="currentColor" stroke="none" />
-          <circle cx="27.2" cy="16" r="1" fill="currentColor" stroke="none" />
-        </svg>
-      );
-    case "agir-sanayi":
-      return (
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M13.6 4.2H18.4L19.1 7.3C20 7.6 20.8 8.1 21.5 8.7L24.5 7.6L26.9 11.8L24.5 13.9C24.7 14.6 24.8 15.3 24.8 16C24.8 16.7 24.7 17.4 24.5 18.1L26.9 20.2L24.5 24.4L21.5 23.3C20.8 23.9 20 24.4 19.1 24.7L18.4 27.8H13.6L12.9 24.7C12 24.4 11.2 23.9 10.5 23.3L7.5 24.4L5.1 20.2L7.5 18.1C7.3 17.4 7.2 16.7 7.2 16C7.2 15.3 7.3 14.6 7.5 13.9L5.1 11.8L7.5 7.6L10.5 8.7C11.2 8.1 12 7.6 12.9 7.3L13.6 4.2Z" fill="currentColor" fillOpacity="0.16" />
-          <circle cx="16" cy="16" r="4.8" strokeWidth="1.5" />
-          <circle cx="16" cy="16" r="1.8" fill="currentColor" stroke="none" />
-        </svg>
-      );
-  }
 }
