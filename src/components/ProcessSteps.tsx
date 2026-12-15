@@ -159,7 +159,6 @@ export function ProcessSteps({ locale }: { locale: Locale }) {
                   <span className="p-ic" aria-hidden="true">
                     <ProcessStepIcon index={i} />
                   </span>
-                  <span className="mono p-no">{step.code}</span>
                   <span className="p-name">{step.title}</span>
                   <span className="mono p-gate-mini">{step.gateMini}</span>
                 </button>

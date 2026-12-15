@@ -184,7 +184,7 @@ body:has(.prd-sec, .ab-sec, .ct-section) .top-ribbon__links .social-link {
   background: var(--paper);
 }
 .ab-sec--top {
-  padding-top: clamp(128px, 14vh, 148px);
+  padding-top: clamp(156px, 17vh, 180px);
 }
 
 /* Hasçelik tarzı sessiz arka plan watermark başlık */
@@ -881,7 +881,7 @@ body:has(.prd-sec, .ab-sec, .ct-section) .top-ribbon__links .social-link {
 @media (max-width: 820px) {
   .pg-hero { padding: 96px 0 44px; }
   .pg-hero h1 { font-size: clamp(2.15rem, 9.5vw, 3rem); }
-  .prd-sec, .ab-sec--top { padding-top: 98px; }
+  .prd-sec, .ab-sec--top { padding-top: 124px; }
   .ab-cap-grid { grid-template-columns: 1fr; }
   .ab-cert-row, .prd-el-row { grid-template-columns: 1fr; gap: 4px; }
   .ab-stain__ghost { font-size: 2.3rem; }

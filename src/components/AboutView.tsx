@@ -99,11 +99,8 @@ export function AboutView({ locale }: { locale: Locale }) {
           </div>
 
           <div className="ab-cap-grid">
-            {about.pillars.map((pillar, i) => (
+            {about.pillars.map((pillar) => (
               <article key={pillar.kicker} className="ab-cap">
-                <span className="ab-cap__num mono">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 <h3>{pillar.title}</h3>
                 <p>{pillar.desc}</p>
               </article>

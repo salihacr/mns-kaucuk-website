@@ -11,7 +11,7 @@
 
 .ct-section {
   background: #FFFFFF;
-  padding: clamp(128px, 14vh, 148px) 0 clamp(64px, 9vh, 104px);
+  padding: clamp(156px, 17vh, 180px) 0 clamp(64px, 9vh, 104px);
 }
 
 .ct-grid {
@@ -400,7 +400,7 @@
 
 @media (max-width: 820px) {
   .ct-section {
-    padding-top: 98px;
+    padding-top: 124px;
   }
   .ct-row-2 {
     grid-template-columns: 1fr;
