@@ -74,7 +74,6 @@ export function SectorsSection({ locale }: { locale: Locale }) {
       document.body.style.overflow = "";
       document.removeEventListener("keydown", onKeyDown);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [modalOpen, modalIdx]);
 
   useEffect(() => {
@@ -160,29 +159,22 @@ export function SectorsSection({ locale }: { locale: Locale }) {
             {SECTOR_MEDIA.map((media, i) => {
               const sector = home.sectors[i];
               return (
-                <article
-                  key={media.mediaClass}
-                  className="sec-card"
-                  tabIndex={0}
-                  role="button"
-                  aria-haspopup="dialog"
-                  onClick={(e) => openModal(i, e.currentTarget)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      openModal(i, e.currentTarget);
-                    }
-                  }}
-                >
+                <article key={media.mediaClass} className="sec-card">
                   <div
                     className={`corp-ph ${media.mediaClass}`}
-                    role="img"
-                    aria-label={sector.ariaLabel}
+                    aria-hidden="true"
                   />
                   <div className="sec-card-body">
                     <h3>{sector.title}</h3>
                     <p>{sector.desc}</p>
                   </div>
+                  <button
+                    type="button"
+                    className="card-hit"
+                    aria-haspopup="dialog"
+                    aria-label={sector.title}
+                    onClick={(e) => openModal(i, e.currentTarget)}
+                  />
                 </article>
               );
             })}

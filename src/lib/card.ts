@@ -27,7 +27,6 @@ export function buildLinks(d: CardData) {
     whatsapp: wa.enabled
       ? `https://wa.me/${wa.e164.replace(/\D/g, "")}${wa.message ? `?text=${encodeURIComponent(wa.message)}` : ""}`
       : null,
-    mapEmbed: `https://maps.google.com/maps?q=${encodeURIComponent(target)}&z=${loc.zoom}&hl=tr&output=embed`,
     directions:
       `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(target)}` +
       (loc.placeId ? `&destination_place_id=${encodeURIComponent(loc.placeId)}` : ""),

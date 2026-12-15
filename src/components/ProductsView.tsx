@@ -3,45 +3,38 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
-import { getHomePath, getSectionPath } from "@/i18n/routes";
-import { TRANSLATIONS, type ProductCategory } from "@/data/translations";
+import { getSectionPath } from "@/i18n/routes";
+import { TRANSLATIONS } from "@/data/translations";
+import {
+  CUSTOM_PROJECT,
+  PRODUCTS,
+  PRODUCT_TEXT,
+  type ProductFilter,
+} from "@/data/products";
+import { UI } from "@/data/ui";
 import { withBasePath } from "@/lib/assetPath";
-import { MnsWordmarkSvg } from "./Icons";
-
-const SIGNATURE_COPY: Record<Locale, string> = {
-  tr: "Size Özel Çözümler",
-  en: "Tailored Solutions",
-  de: "Maßgeschneidert",
-};
-
-const PRD_META: Record<Locale, { countSuffix: string }> = {
-  tr: { countSuffix: "ürün grubu" },
-  en: { countSuffix: "product lines" },
-  de: { countSuffix: "Produktgruppen" },
-};
+import { PageHead } from "./PageHead";
+import { ProductBadge } from "./ProductBadge";
 
 export function ProductsView({ locale }: { locale: Locale }) {
   const { productsPage, home, common } = TRANSLATIONS[locale];
-  const [filter, setFilter] = useState<ProductCategory>("all");
+  const [filter, setFilter] = useState<ProductFilter>("all");
   const [modalIdx, setModalIdx] = useState<number | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
 
   const contactHref = getSectionPath(locale, "contact");
-  const emblemSrc = withBasePath(
-    "/assets/logos/mns/mns-emblem-gold-gradient.svg"
-  );
-  const signatureLabel = SIGNATURE_COPY[locale];
-  const meta = PRD_META[locale];
+  const ui = UI[locale];
+  const items = PRODUCTS.map((p) => ({ ...p, ...PRODUCT_TEXT[locale][p.id] }));
 
-  const visibleItems = productsPage.items
+  const visibleItems = items
     .map((item, idx) => ({ item, idx }))
     .filter(({ item }) => filter === "all" || item.cat === filter);
 
-  const countFor = (key: ProductCategory) =>
+  const countFor = (key: ProductFilter) =>
     key === "all"
-      ? productsPage.items.length
-      : productsPage.items.filter((it) => it.cat === key).length;
+      ? items.length
+      : items.filter((it) => it.cat === key).length;
 
   const openModal = (idx: number, trigger: HTMLElement | null) => {
     lastTriggerRef.current = trigger;
@@ -66,12 +59,12 @@ export function ProductsView({ locale }: { locale: Locale }) {
         setModalIdx((cur) =>
           cur === null
             ? null
-            : (cur - 1 + productsPage.items.length) % productsPage.items.length
+            : (cur - 1 + items.length) % items.length
         );
       } else if (e.key === "ArrowRight") {
         e.preventDefault();
         setModalIdx((cur) =>
-          cur === null ? null : (cur + 1) % productsPage.items.length
+          cur === null ? null : (cur + 1) % items.length
         );
       }
     };
@@ -81,20 +74,22 @@ export function ProductsView({ locale }: { locale: Locale }) {
       document.body.style.overflow = "";
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [modalIdx, productsPage.items.length]);
+  }, [modalIdx, items.length]);
 
-  const activeItem = modalIdx !== null ? productsPage.items[modalIdx] : null;
-  const customProject = home.products[7];
+  const activeItem = modalIdx !== null ? items[modalIdx] : null;
+  const customProject = CUSTOM_PROJECT[locale];
 
   return (
     <div className="prd-page">
       <section className="ab-sec ab-sec--white ab-sec--top prd-sec">
         <div className="wrap">
-          <nav className="prd-crumbs mono" aria-label="Breadcrumb">
-            <Link href={getHomePath(locale)}>{common.nav.home}</Link>
-            <span aria-hidden="true">/</span>
-            <span className="prd-crumbs__cur">{productsPage.breadcrumb}</span>
-          </nav>
+          <PageHead
+            locale={locale}
+            crumbs={[{ label: productsPage.breadcrumb }]}
+            titleLead={productsPage.h1Lead}
+            titleStrong={productsPage.h1Strong}
+            lead={productsPage.lead}
+          />
 
           <div className="prd-bar">
             <div
@@ -118,16 +113,16 @@ export function ProductsView({ locale }: { locale: Locale }) {
             </div>
             <div className="prd-bar__count mono" aria-live="polite">
               <strong>{String(visibleItems.length).padStart(2, "0")}</strong>{" "}
-              {meta.countSuffix}
+              {ui.productCount}
             </div>
           </div>
 
           <div className="prd-grid">
-            {productsPage.items.map((item, idx) => {
+            {items.map((item, idx) => {
               const hidden = filter !== "all" && item.cat !== filter;
               return (
                 <article
-                  key={item.title}
+                  key={item.id}
                   className="prd-card"
                   data-cat={item.cat}
                   hidden={hidden}
@@ -143,20 +138,7 @@ export function ProductsView({ locale }: { locale: Locale }) {
                       alt={item.title}
                       loading="lazy"
                     />
-                    <span className="cap-badge cap-badge--c" aria-hidden="true">
-                      <img
-                        src={emblemSrc}
-                        alt=""
-                        className="cap-badge__emblem cap-badge__emblem--lg"
-                      />
-                      <span className="cap-badge__rule" />
-                      <span className="cap-badge__stack">
-                        <span className="cap-badge__wordmark">
-                          <MnsWordmarkSvg />
-                        </span>
-                        <span className="cap-badge__sub">{signatureLabel}</span>
-                      </span>
-                    </span>
+                    <ProductBadge locale={locale} />
                   </button>
 
                   <div className="prd-card__body">
@@ -253,8 +235,8 @@ export function ProductsView({ locale }: { locale: Locale }) {
                     aria-label={home.modalPrevAria}
                     onClick={() =>
                       setModalIdx(
-                        (modalIdx - 1 + productsPage.items.length) %
-                          productsPage.items.length
+                        (modalIdx - 1 + items.length) %
+                          items.length
                       )
                     }
                   >
@@ -265,7 +247,7 @@ export function ProductsView({ locale }: { locale: Locale }) {
                     className="pm-arrow"
                     aria-label={home.modalNextAria}
                     onClick={() =>
-                      setModalIdx((modalIdx + 1) % productsPage.items.length)
+                      setModalIdx((modalIdx + 1) % items.length)
                     }
                   >
                     →
@@ -275,17 +257,15 @@ export function ProductsView({ locale }: { locale: Locale }) {
 
               <div
                 className="pm-thumbs"
-                role="tablist"
+                role="group"
                 aria-label={home.modalGalleryAria}
-                aria-orientation="vertical"
-              >
-                {productsPage.items.map((it, i) => (
+                >
+                {items.map((it, i) => (
                   <button
-                    key={it.title}
+                    key={it.id}
                     type="button"
                     className="pm-thumb"
-                    role="tab"
-                    aria-selected={i === modalIdx}
+                    aria-pressed={i === modalIdx}
                     aria-label={it.title}
                     onClick={() => setModalIdx(i)}
                   >

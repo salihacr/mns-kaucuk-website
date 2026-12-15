@@ -9,7 +9,6 @@ export interface ArticleContent {
   lead: string;
   author: string;
   datePublished: string;
-  readMinutes: number;
   tags: string[];
   bodyHtml: string;
 }
@@ -20,11 +19,10 @@ export const ARTICLES: Record<ArticleId, Record<Locale, ArticleContent>> = {
       "pageTitle": "Elastomer Seçiminde Çalışma Koşulu Nasıl Okunur? | MNS Kauçuk",
       "description": "Sıcaklık çevrimi, akışkan teması, basınç ve dinamik yük verilerini birlikte değerlendirerek EPDM, NBR, FKM, VMQ ve PU arasında doğru polimeri seçme rehberi.",
       "category": "Malzeme Seçimi",
-      "title": "Elastomer seçiminde çalışma koşulu nasıl okunur?",
+      "title": "Elastomer Seçiminde Çalışma Koşulu Nasıl Okunur?",
       "lead": "Sıcaklık çevrimi, akışkan teması, basınç ve dinamik yük verilerini birlikte değerlendirerek EPDM, NBR, FKM, VMQ ve PU arasında doğru polimeri seçme rehberi.",
       "author": "MNS Mühendislik Ekibi",
       "datePublished": "2026-11-18",
-      "readMinutes": 2,
       "tags": [
         "#malzeme-seçimi",
         "#EPDM",
@@ -38,11 +36,10 @@ export const ARTICLES: Record<ArticleId, Record<Locale, ArticleContent>> = {
       "pageTitle": "How to Read Operating Conditions for Elastomer Selection | MNS Kauçuk",
       "description": "Evaluating temperature cycles, fluid contact, pressure, and motion together to choose between EPDM, NBR, FKM, VMQ, and polyurethane.",
       "category": "Material Selection",
-      "title": "How to read operating conditions for elastomer selection",
+      "title": "How to Read Operating Conditions for Elastomer Selection",
       "lead": "Evaluating temperature cycles, fluid contact, pressure, and motion together to choose between EPDM, NBR, FKM, VMQ, and polyurethane.",
       "author": "MNS Engineering Team",
       "datePublished": "2026-11-18",
-      "readMinutes": 2,
       "tags": [
         "#material-selection",
         "#EPDM",
@@ -60,7 +57,6 @@ export const ARTICLES: Record<ArticleId, Record<Locale, ArticleContent>> = {
       "lead": "Temperaturzyklen, Medienkontakt, Druck und dynamische Belastung gemeinsam bewerten, um zwischen EPDM, NBR, FKM, VMQ und Polyurethan richtig zu wählen.",
       "author": "MNS Ingenieurteam",
       "datePublished": "2026-11-18",
-      "readMinutes": 2,
       "tags": [
         "#werkstoffwahl",
         "#EPDM",
@@ -76,11 +72,10 @@ export const ARTICLES: Record<ArticleId, Record<Locale, ArticleContent>> = {
       "pageTitle": "Tersine Mühendislikte CMM ile Ölçülebilirlik | MNS Kauçuk",
       "description": "Teknik resmi bulunmayan veya aşınmış bir numuneden 3D CMM taramasıyla 3D CAD geometrisine ve ilk parça onayına giden doğrulama adımları.",
       "category": "Metroloji & CAD",
-      "title": "Tersine mühendislikte CMM ile ölçülebilirlik",
+      "title": "Tersine Mühendislikte CMM ile Ölçülebilirlik",
       "lead": "Teknik resmi bulunmayan veya aşınmış bir numuneden 3D CMM taramasıyla 3D CAD geometrisine ve ilk parça onayına giden doğrulama adımları.",
       "author": "MNS Mühendislik Ekibi",
       "datePublished": "2026-11-24",
-      "readMinutes": 2,
       "tags": [
         "#CMM",
         "#tersine-mühendislik",
@@ -94,11 +89,10 @@ export const ARTICLES: Record<ArticleId, Record<Locale, ArticleContent>> = {
       "pageTitle": "CMM Measurability in Reverse Engineering | MNS Kauçuk",
       "description": "Verification steps from an undocumented or worn sample to 3D CAD geometry and first-article approval using 3D CMM metrology.",
       "category": "Metrology & CAD",
-      "title": "CMM measurability in reverse engineering",
+      "title": "CMM Measurability in Reverse Engineering",
       "lead": "Verification steps from an undocumented or worn sample to 3D CAD geometry and first-article approval using 3D CMM metrology.",
       "author": "MNS Engineering Team",
       "datePublished": "2026-11-24",
-      "readMinutes": 2,
       "tags": [
         "#CMM",
         "#reverse-engineering",
@@ -116,7 +110,6 @@ export const ARTICLES: Record<ArticleId, Record<Locale, ArticleContent>> = {
       "lead": "Prüfschritte vom zeichnungslosen oder verschlissenen Muster über 3D-CMM-Scan zur 3D-CAD-Geometrie und Erstmusterfreigabe.",
       "author": "MNS Ingenieurteam",
       "datePublished": "2026-11-24",
-      "readMinutes": 1,
       "tags": [
         "#CMM",
         "#Reverse-Engineering",
@@ -132,11 +125,10 @@ export const ARTICLES: Record<ArticleId, Record<Locale, ArticleContent>> = {
       "pageTitle": "Kalıp Tasarımı ve Seri Üretim Arasında Tolerans Yönetimi | MNS Kauçuk",
       "description": "Elastomer çekme payı hesabı, ayrım hattı konumu, çapak kontrolü ve hidrolik pres parametrelerinin tekrarlanabilir parça kalitesine etkisi.",
       "category": "Kalıp & Proses",
-      "title": "Kalıp tasarımı ve seri üretim arasında tolerans yönetimi",
+      "title": "Kalıp Tasarımı ve Seri Üretim Arasında Tolerans Yönetimi",
       "lead": "Elastomer çekme payı hesabı, ayrım hattı konumu, çapak kontrolü ve hidrolik pres parametrelerinin tekrarlanabilir parça kalitesine etkisi.",
       "author": "MNS Mühendislik Ekibi",
       "datePublished": "2026-12-01",
-      "readMinutes": 2,
       "tags": [
         "#kalıp-tasarımı",
         "#tolerans",
@@ -150,11 +142,10 @@ export const ARTICLES: Record<ArticleId, Record<Locale, ArticleContent>> = {
       "pageTitle": "Tolerance Control Between Mold Design and Series Production | MNS Kauçuk",
       "description": "How elastomer shrinkage compensation, parting line placement, flash control, and press parameters govern repeatable part quality.",
       "category": "Tooling & Process",
-      "title": "Tolerance control between mold design and series production",
+      "title": "Tolerance Control Between Mold Design and Series Production",
       "lead": "How elastomer shrinkage compensation, parting line placement, flash control, and press parameters govern repeatable part quality.",
       "author": "MNS Engineering Team",
       "datePublished": "2026-12-01",
-      "readMinutes": 2,
       "tags": [
         "#mold-design",
         "#tolerances",
@@ -172,7 +163,6 @@ export const ARTICLES: Record<ArticleId, Record<Locale, ArticleContent>> = {
       "lead": "Wie Schwindungsberechnung, Trennebene, Gratkontrolle und Pressparameter über reproduzierbare Bauteilqualität in der Serie entscheiden.",
       "author": "MNS Ingenieurteam",
       "datePublished": "2026-12-01",
-      "readMinutes": 1,
       "tags": [
         "#Formenbau",
         "#Toleranzen",

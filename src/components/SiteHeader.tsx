@@ -12,6 +12,7 @@ import {
 } from "@/i18n/routes";
 import { SITE_CONTACT } from "@/data/site";
 import { TRANSLATIONS } from "@/data/translations";
+import { UI } from "@/data/ui";
 import { BrandLogo } from "./BrandLogo";
 import {
   ChevronDownIcon,
@@ -130,6 +131,7 @@ export function SiteHeader({
   const aboutHref = getSectionPath(locale, "about");
   const productsHref = getSectionPath(locale, "products");
   const contactHref = getSectionPath(locale, "contact");
+  const articlesHref = getSectionPath(locale, "articles");
   const ctaHref = isContact ? "#teklif-formu" : contactHref;
 
   return (
@@ -215,6 +217,15 @@ export function SiteHeader({
                   onClick={() => setMenuOpen(false)}
                 >
                   {dict.common.nav.products}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={articlesHref}
+                  aria-current={activeNav === "articles" ? "page" : undefined}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {UI[locale].nav.articles}
                 </Link>
               </li>
               <li>

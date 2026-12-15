@@ -7,11 +7,12 @@ import {
   ARTICLE_IDS,
   getArticlePath,
   getHomePath,
+  getSectionPath,
   type ArticleId,
 } from "@/i18n/routes";
 import { ARTICLES } from "@/data/articles";
 import { TRANSLATIONS } from "@/data/translations";
-import { BASE_PATH } from "@/lib/assetPath";
+import { articleBodyHtml, readMinutes } from "@/lib/articles";
 import { LinkChainIcon, LinkedInIcon, MailIcon } from "./Icons";
 
 interface ArticleViewProps {
@@ -58,7 +59,7 @@ export function ArticleProgressBar() {
 
 export function ArticleView({ locale, articleId }: ArticleViewProps) {
   const article = ARTICLES[articleId][locale];
-  const { articleUi, common, meta } = TRANSLATIONS[locale];
+  const { articleUi, common } = TRANSLATIONS[locale];
   const proseRef = useRef<HTMLDivElement>(null);
 
   const [shareUrl, setShareUrl] = useState("");
@@ -67,19 +68,6 @@ export function ArticleView({ locale, articleId }: ArticleViewProps) {
   useEffect(() => {
     setShareUrl(window.location.href.split("#")[0]);
   }, []);
-
-  useEffect(() => {
-    const prose = proseRef.current;
-    if (!prose) return;
-    prose.querySelectorAll("table").forEach((tbl) => {
-      if (tbl.parentElement?.classList.contains("prose-table-wrap")) return;
-      const wrap = document.createElement("div");
-      wrap.className = "prose-table-wrap";
-      wrap.setAttribute("tabindex", "0");
-      tbl.parentNode?.insertBefore(wrap, tbl);
-      wrap.appendChild(tbl);
-    });
-  }, [article.bodyHtml]);
 
   const formattedDate = (() => {
     const d = new Date(`${article.datePublished}T00:00:00`);
@@ -135,29 +123,14 @@ export function ArticleView({ locale, articleId }: ArticleViewProps) {
   const relatedIds = ARTICLE_IDS.filter((id) => id !== articleId);
   const homeHref = getHomePath(locale);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    headline: article.title,
-    inLanguage: locale,
-    datePublished: article.datePublished,
-    author: { "@type": "Organization", name: meta.siteName },
-    publisher: { "@type": "Organization", name: meta.siteName },
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-
       <header className="post-hero">
         <div className="post-hero__inner">
           <nav className="crumbs mono" aria-label="Breadcrumb">
             <Link href={homeHref}>{common.nav.home}</Link>
             <span aria-hidden="true">/</span>
-            <Link href={`${homeHref}#makaleler`}>{articleUi.crumbBlog}</Link>
+            <Link href={getSectionPath(locale, "articles")}>{articleUi.crumbBlog}</Link>
             <span aria-hidden="true">/</span>
             <span className="crumbs__cat">{article.category}</span>
           </nav>
@@ -180,7 +153,7 @@ export function ArticleView({ locale, articleId }: ArticleViewProps) {
                 ·
               </span>
               <span>
-                <span>{article.readMinutes}</span>{" "}
+                <span>{readMinutes(locale, articleId)}</span>{" "}
                 <span>{articleUi.minutes}</span>
               </span>
             </div>
@@ -219,11 +192,7 @@ export function ArticleView({ locale, articleId }: ArticleViewProps) {
         <div
           className="prose"
           ref={proseRef}
-          dangerouslySetInnerHTML={{
-            __html: BASE_PATH
-              ? article.bodyHtml.replace(/href="\//g, `href="${BASE_PATH}/`)
-              : article.bodyHtml,
-          }}
+          dangerouslySetInnerHTML={{ __html: articleBodyHtml(locale, articleId) }}
         />
 
         <footer className="post-foot">
@@ -275,7 +244,7 @@ export function ArticleView({ locale, articleId }: ArticleViewProps) {
               <strong>{articleUi.moreStrong}</strong>
             </h2>
             <Link
-              href={`${homeHref}#makaleler`}
+              href={getSectionPath(locale, "articles")}
               className="post-more__all mono"
             >
               {articleUi.moreAll}

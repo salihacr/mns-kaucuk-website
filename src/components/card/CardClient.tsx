@@ -1,9 +1,13 @@
 "use client";
 
+import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
 import { cardData } from "@/data/card";
 import { buildVCard, fullName, slugify } from "@/lib/card";
 import { CardIcon } from "./CardIcons";
+import { useMapLibre } from "@/lib/useMapLibre";
+import { withBasePath } from "@/lib/assetPath";
+import { MapAttribution } from "../MapAttribution";
 
 /* ---------- Bildirim (toast) ---------- */
 const TOAST_EVENT = "vc-toast";
@@ -148,11 +152,29 @@ export function ShareButton() {
 }
 
 /* ---------- Harita çerçevesi ---------- */
-export function MapFrame({ src, title }: { src: string; title: string }) {
+/* ---------- Harita: OpenFreeMap (MapLibre) ---------- */
+export function MapFrame({ title }: { title: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const pos = cardData.location.coords ?? { lat: 40.8396482, lng: 29.2959073 };
+  const { ready, failed } = useMapLibre(ref, {
+    center: pos,
+    zoom: cardData.location.zoom,
+    locale: "tr",
+    createMarker: () => {
+      const el = document.createElement("div");
+      el.className = "vc-map__pin";
+      el.innerHTML = '<span class="vc-map__badge"><img alt="" /></span>';
+      el.querySelector("img")!.setAttribute("src", withBasePath(cardData.assets.emblem));
+      return el;
+    },
+  });
   return (
-    <div className="vc-map__frame">
-      <span className="vc-map__loading">Harita yükleniyor…</span>
-      <iframe title={title} src={src} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+    <div className="vc-map__frame" role="region" aria-label={title}>
+      {!ready && (
+        <span className="vc-map__loading">{failed ? "Harita yüklenemedi" : "Harita yükleniyor…"}</span>
+      )}
+      <div ref={ref} className="vc-map__canvas" />
+      <MapAttribution className="vc-map__attr" />
     </div>
   );
 }

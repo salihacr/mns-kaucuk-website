@@ -1,3 +1,46 @@
+/**
+ * Sitenin yayınlanacağı tam adres (alan adı). Canonical, hreflang, sitemap ve
+ * paylaşım (Open Graph) bağlantıları bu adresle üretilir. Derlemede
+ * NEXT_PUBLIC_SITE_URL ile değiştirilebilir. Sonunda "/" olmamalı.
+ */
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://mnskaucuk.com"
+).replace(/\/+$/, "");
+
+/**
+ * Şirketin resmî bilgileri — Künye / Impressum ve KVKK metinlerinde kullanılır.
+ * BOŞ alanları yayından önce doldurun: Almanya'ya yönelik sayfalarda (Impressum)
+ * vergi ve sicil bilgileri yasal olarak beklenir. Boş bırakılan satır sayfada
+ * gösterilmez ve derleme sırasında uyarı verir.
+ */
+export const COMPANY = {
+  legalName:
+    "MNS Kauçuk ve Makina Teçhizat İthalat İhracat Sanayi Ticaret Limited Şirketi",
+  shortName: "MNS Kauçuk ve Makina",
+  brand: "MNS Kauçuk",
+  street: "Evliya Çelebi Mh. Cömert Sk. Tuzla Gemi Yan. San. Sit. F-Blok No: 32",
+  /** Posta kodu (biliniyorsa) */
+  postalCode: "",
+  city: "Tuzla / İstanbul",
+  country: { tr: "Türkiye", en: "Türkiye", de: "Türkei" },
+  manager: "Munise Aktağ",
+  /** Örn. "İstanbul Ticaret Sicili Müdürlüğü, Sicil No: 123456-5" */
+  tradeRegistry: "",
+  /** 16 haneli MERSİS numarası */
+  mersisNo: "",
+  /** Örn. "Tuzla Vergi Dairesi" */
+  taxOffice: "",
+  taxNo: "",
+  /** Varsa AB KDV numarası; yoksa boş kalsın */
+  vatId: "",
+  /** Sitenin barındırıldığı hizmet (gizlilik metninde adı geçer) */
+  hostingProvider: "GitHub Pages (GitHub, Inc., ABD)",
+} as const;
+
+export const MISSING_COMPANY_FIELDS = (
+  ["tradeRegistry", "mersisNo", "taxOffice", "taxNo"] as const
+).filter((k) => !COMPANY[k]);
+
 export const SITE_CONTACT = {
   mobileDisplay: "+90 541 148 28 41",
   mobileHref: "tel:+905411482841",
@@ -172,50 +215,6 @@ export const GHOST_HEXES: Array<{ l: string; t: string; filled?: boolean }> = [
   { l: "27.5199%", t: "79.7770%" },
 ];
 
-export interface HomeProductMedia {
-  mediaClass: string;
-  img: string;
-  mat: string;
-}
-
-export const HOME_PRODUCT_MEDIA: HomeProductMedia[] = [
-  {
-    mediaClass: "media-oring",
-    img: "/assets/products/white-background/oring.webp",
-    mat: "FKM · VMQ · EPDM · NBR",
-  },
-  {
-    mediaClass: "media-vibration",
-    img: "/assets/products/white-background/vibration.webp",
-    mat: "NR · CR · SBR",
-  },
-  {
-    mediaClass: "media-diaphragm",
-    img: "/assets/products/white-background/diaphragm.webp",
-    mat: "VMQ · EPDM · NBR",
-  },
-  {
-    mediaClass: "media-coupling",
-    img: "/assets/products/white-background/coupling.webp",
-    mat: "NBR · PU · NR",
-  },
-  {
-    mediaClass: "media-oil-seal",
-    img: "/assets/products/white-background/oil-seal.webp",
-    mat: "PU · FKM · NBR",
-  },
-  {
-    mediaClass: "media-wheel-roller",
-    img: "/assets/products/white-background/wheel-roller.webp",
-    mat: "PU · NBR · EPDM",
-  },
-  {
-    mediaClass: "media-rubber-metal-2",
-    img: "/assets/products/white-background/rubber-metal-2.webp",
-    mat: "Çelik / Al · Elastomer",
-  },
-];
-
 export const SECTOR_MEDIA = [
   { mediaClass: "media-aerospace", img1920: "/assets/sectors/aerospace-1920.webp" },
   { mediaClass: "media-defense", img1920: "/assets/sectors/defense-1920.webp" },
@@ -233,31 +232,31 @@ export const REFERENCE_ROWS: Array<{
     dir: "dir-l",
     logos: [
       { src: "/assets/logos/references/tusas.svg", alt: "TUSAŞ" },
-      { src: "/assets/logos/references/baykar.png", alt: "Baykar" },
-      { src: "/assets/logos/references/tei.png", alt: "TEI" },
+      { src: "/assets/logos/references/baykar.webp", alt: "Baykar" },
+      { src: "/assets/logos/references/tei.webp", alt: "TEI" },
       { src: "/assets/logos/references/mke.svg", alt: "MKE" },
       { src: "/assets/logos/references/altinay.svg", alt: "Altınay Savunma" },
       { src: "/assets/logos/references/taac.svg", alt: "TAAC" },
-      { src: "/assets/logos/references/sarkuysan.png", alt: "Sarkuysan" },
+      { src: "/assets/logos/references/sarkuysan.webp", alt: "Sarkuysan" },
     ],
   },
   {
     dir: "dir-r",
     logos: [
-      { src: "/assets/logos/references/sedef.png", alt: "Sedef Shipyard" },
+      { src: "/assets/logos/references/sedef.webp", alt: "Sedef Shipyard" },
       { src: "/assets/logos/references/tersan.svg", alt: "Tersan" },
       { src: "/assets/logos/references/sefine.svg", alt: "Sefine Shipyard" },
-      { src: "/assets/logos/references/anadolu.png", alt: "Anadolu Shipyard" },
-      { src: "/assets/logos/references/netlog.png", alt: "Netlog Lojistik" },
+      { src: "/assets/logos/references/anadolu.webp", alt: "Anadolu Shipyard" },
+      { src: "/assets/logos/references/netlog.webp", alt: "Netlog Lojistik" },
     ],
   },
   {
     dir: "dir-s",
     logos: [
       { src: "/assets/logos/references/hascelik.svg", alt: "Hasçelik" },
-      { src: "/assets/logos/references/karmetal.png", alt: "Karmetal" },
-      { src: "/assets/logos/references/sima.png", alt: "Sima Alüminyum" },
-      { src: "/assets/logos/references/inci.png", alt: "İnci Endüstri" },
+      { src: "/assets/logos/references/karmetal.webp", alt: "Karmetal" },
+      { src: "/assets/logos/references/sima.webp", alt: "Sima Alüminyum" },
+      { src: "/assets/logos/references/inci.webp", alt: "İnci Endüstri" },
       { src: "/assets/logos/references/saritas.svg", alt: "Sarıtaş" },
       { src: "/assets/logos/references/ulker.webp", alt: "Ülker" },
     ],

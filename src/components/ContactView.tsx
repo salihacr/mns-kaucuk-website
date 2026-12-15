@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import type { Locale } from "@/i18n/config";
-import { getHomePath } from "@/i18n/routes";
+import { getSectionPath } from "@/i18n/routes";
+import { UI } from "@/data/ui";
+import { PageHead } from "./PageHead";
 import { SITE_CONTACT } from "@/data/site";
 import { TRANSLATIONS } from "@/data/translations";
 import { TuzlaMap } from "./TuzlaMap";
@@ -15,6 +17,10 @@ const DIRECTIONS_URL = buildLinks(cardData).directions;
 
 export function ContactView({ locale }: { locale: Locale }) {
   const { contactPage, common } = TRANSLATIONS[locale];
+  const ui = UI[locale];
+  const privacyHref = getSectionPath(locale, "privacy");
+  const useService = Boolean(SITE_CONTACT.web3formsKey);
+  const [consent, setConsent] = useState(false);
 
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
@@ -116,12 +122,18 @@ export function ContactView({ locale }: { locale: Locale }) {
       return;
     }
 
+    if (useService && !consent) {
+      setInvalid({ ...nextInvalid, consent: true });
+      setStatus({ msg: ui.form.errConsent, isErr: true, showCopy: true });
+      return;
+    }
+
     // Bot tuzağı: insanlar bu gizli kutuyu görmez, dolduruluysa gönderme
     if (botcheck) return;
 
     const { subject, body } = buildMessage();
 
-    if (SITE_CONTACT.web3formsKey) {
+    if (useService) {
       setSubmitting(true);
       try {
         const res = await fetch("https://api.web3forms.com/submit", {
@@ -180,16 +192,18 @@ export function ContactView({ locale }: { locale: Locale }) {
         aria-labelledby="form-h2"
       >
         <div className="wrap">
-          <nav className="prd-crumbs mono" aria-label="Breadcrumb">
-            <Link href={getHomePath(locale)}>{common.nav.home}</Link>
-            <span aria-hidden="true">/</span>
-            <span className="prd-crumbs__cur">{contactPage.breadcrumb}</span>
-          </nav>
+          <PageHead
+            locale={locale}
+            crumbs={[{ label: contactPage.breadcrumb }]}
+            titleLead={contactPage.h1Lead}
+            titleStrong={contactPage.h1Strong}
+            lead={contactPage.lead}
+          />
 
           <div className="ct-grid">
             <div className="ct-form-card">
               <div className="ct-form-head">
-                <h1 id="form-h2">{contactPage.formTitle}</h1>
+                <h2 id="form-h2">{contactPage.formTitle}</h2>
                 <p>{contactPage.formSub}</p>
               </div>
 
@@ -292,6 +306,29 @@ export function ContactView({ locale }: { locale: Locale }) {
                   onChange={(e) => setMessage(e.target.value)}
                 />
               </label>
+
+              {useService ? (
+                <label
+                  className={`ct-consent${invalid.consent ? " is-invalid" : ""}`}
+                >
+                  <input
+                    type="checkbox"
+                    name="consent"
+                    checked={consent}
+                    onChange={(e) => setConsent(e.target.checked)}
+                  />
+                  <span>
+                    {ui.form.consentBefore}
+                    <Link href={privacyHref}>{ui.form.consentLink}</Link>
+                    {ui.form.consentAfter}
+                  </span>
+                </label>
+              ) : (
+                <p className="ct-files">
+                  {ui.form.notice}{" "}
+                  <Link href={privacyHref}>{ui.nav.privacy}</Link>.
+                </p>
+              )}
 
               <p
                 className={`ct-status${status?.isErr ? " is-err" : ""}`}

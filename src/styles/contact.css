@@ -42,7 +42,7 @@
 }
 .ct-form-head p {
   margin: 0;
-  font-size: 0.94rem;
+  font-size: 0.9375rem;
   color: var(--ink-muted);
   line-height: 1.62;
 }
@@ -61,7 +61,7 @@
   gap: 7px;
 }
 .ct-field > span {
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   color: var(--ink);
 }
@@ -70,7 +70,7 @@
 .ct-field textarea {
   width: 100%;
   font: inherit;
-  font-size: 0.94rem;
+  font-size: 1rem;
   color: var(--ink);
   background: #FFFFFF;
   border: 1px solid var(--bg-line);
@@ -102,7 +102,7 @@
 .ct-status {
   margin: 0;
   padding: 12px 15px;
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   background: var(--paper);
   border-left: 2px solid var(--gold);
@@ -123,7 +123,7 @@
 /* CAD/STEP dosyaları için e-posta yönlendirmesi */
 .ct-files {
   margin: 0;
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: var(--ink-muted);
 }
@@ -156,7 +156,7 @@
   border-radius: 0;
 }
 .ct-sla {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   color: var(--ink-muted);
 }
@@ -171,95 +171,97 @@
 .ct-omap {
   position: relative;
   width: 100%;
-  height: 368px;
+  height: 420px;
   border: 1px solid var(--bg-line);
-  background: #ECECE8;
+  background: #F4F4F1;
   overflow: hidden;
-  user-select: none;
-  touch-action: none;
-  cursor: grab;
-}
-.ct-omap.is-dragging {
-  cursor: grabbing;
 }
 
-.ct-omap__canvas {
+/* OpenFreeMap (MapLibre) harita alanı; kurumsal tona hafifçe yaklaştırılır */
+/* .ct-omap ile nitelenir: MapLibre'nin .maplibregl-map { position: relative } kuralını ezmek için */
+.ct-omap .ct-omap__canvas {
   position: absolute;
-  left: 50%;
-  top: 50%;
+  inset: 0;
+}
+.ct-omap .maplibregl-canvas:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+/* İki parmak / Ctrl+kaydırma uyarısı kurumsal tonda */
+.ct-omap .maplibregl-cooperative-gesture-screen {
+  background: rgba(23, 25, 28, 0.62);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+}
+
+/* Özel MNS Altın & Antrasit Konum İşaretçisi */
+/* Konum işaretçisi. Öğe 0×0'dır ve MapLibre tarafından tam konuma yerleştirilir;
+   rozetin sivri ucu (0,0) noktasına, yani firmanın konumuna denk gelir. */
+.ct-omap__pin {
   width: 0;
   height: 0;
   pointer-events: none;
 }
-.ct-omap__tile {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 256px;
-  height: 256px;
-  max-width: none;
-  filter: sepia(10%) contrast(1.03) brightness(0.99);
-}
-
-/* Özel MNS Altın & Antrasit Konum İşaretçisi */
-.ct-omap__pin {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 4;
-  pointer-events: none;
-}
 .ct-omap__pulse {
   position: absolute;
-  left: -18px;
-  top: -18px;
-  width: 36px;
-  height: 36px;
+  left: -14px;
+  top: -7px;
+  width: 28px;
+  height: 14px;
   border-radius: 50%;
-  background: rgba(var(--gold-rgb), 0.22);
-  border: 1px solid rgba(var(--gold-rgb), 0.55);
+  background: rgba(var(--gold-rgb), 0.28);
+  border: 1px solid rgba(var(--gold-rgb), 0.6);
   animation: ctPinPulse 2.6s ease-out infinite;
 }
 @keyframes ctPinPulse {
-  0% { transform: scale(0.65); opacity: 0.9; }
-  75% { transform: scale(1.45); opacity: 0; }
-  100% { transform: scale(1.45); opacity: 0; }
+  0% { transform: scale(0.6); opacity: 0.95; }
+  75% { transform: scale(1.7); opacity: 0; }
+  100% { transform: scale(1.7); opacity: 0; }
 }
-.ct-omap__dot {
+.ct-omap__badge {
   position: absolute;
-  left: -7px;
-  top: -7px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--gold);
-  border: 2.5px solid var(--dark-deep);
-  box-shadow: 0 2px 8px rgba(23, 25, 28, 0.32);
+  left: -21px;
+  top: -54px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: var(--dark-deep);
+  border: 1.5px solid var(--gold);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 10px 22px rgba(23, 25, 28, 0.32);
+}
+.ct-omap__badge img {
+  width: 15px;
+  height: auto;
+  transform: rotate(45deg);
 }
 .ct-omap__label {
   position: absolute;
-  left: 14px;
-  top: -22px;
+  left: 30px;
+  top: -62px;
   background: var(--dark-deep);
   color: var(--white);
   border-left: 2px solid var(--gold);
-  padding: 7px 11px;
+  padding: 8px 12px 9px;
   white-space: nowrap;
-  box-shadow: 0 8px 22px rgba(23, 25, 28, 0.22);
+  box-shadow: 0 10px 24px rgba(23, 25, 28, 0.24);
 }
 .ct-omap__label strong {
   display: block;
-  font-size: 0.72rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--gold-hover);
-  line-height: 1.15;
+  line-height: 1.1;
 }
 .ct-omap__label span {
   display: block;
-  font-size: 0.68rem;
-  color: rgba(255, 255, 255, 0.82);
-  margin-top: 2px;
+  margin-top: 3px;
+  font-size: 0.75rem;
+  color: rgba(244, 244, 241, 0.82);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-omap__pulse { animation: none; }
 }
 
 /* Sağ üst minimal kontrol butonları */
@@ -275,8 +277,8 @@
   box-shadow: 0 4px 12px rgba(23, 25, 28, 0.08);
 }
 .ct-omap__btn {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border: 0;
   border-bottom: 1px solid var(--bg-line);
   background: #FFFFFF;
@@ -301,7 +303,7 @@
   cursor: default;
 }
 .ct-omap__btn--reset {
-  font-size: 0.92rem;
+  font-size: 0.9375rem;
 }
 
 /* Alt koordinat & yol tarifi şeridi */
@@ -319,12 +321,12 @@
   padding: 6px 11px;
 }
 .ct-omap__coords {
-  font-size: 0.66rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.05em;
   color: var(--ink-muted);
 }
 .ct-omap__dir {
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -337,17 +339,19 @@
   color: var(--gold-text);
 }
 
+/* Lisans gereği kaynak gösterimi: küçük, kutusuz, sol üstte */
 .ct-omap__attr {
   position: absolute;
-  right: 8px;
-  bottom: 6px;
+  left: 10px;
+  top: 8px;
   z-index: 5;
-  font-size: 0.6rem;
-  color: rgba(23, 25, 28, 0.48);
-  background: rgba(255, 255, 255, 0.72);
-  padding: 1px 5px;
-  pointer-events: none;
+  font-size: 0.625rem;
+  letter-spacing: 0.01em;
+  color: rgba(94, 98, 104, 0.8);
+  text-shadow: 0 0 3px #F4F4F1, 0 0 3px #F4F4F1;
 }
+.ct-omap__attr a { color: inherit; }
+.ct-omap__attr a:hover { color: var(--ink); }
 
 .ct-meta__addr {
   padding-bottom: 14px;
@@ -355,7 +359,7 @@
 .ct-meta__addr address {
   margin: 0;
   font-style: normal;
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   line-height: 1.55;
   color: var(--ink-muted);
 }
@@ -366,14 +370,14 @@
 }
 .ct-ledger__row {
   display: grid;
-  grid-template-columns: 124px minmax(0, 1fr);
+  grid-template-columns: 152px minmax(0, 1fr);
   align-items: baseline;
   gap: 8px 16px;
   padding: 13px 0;
   border-bottom: 1px solid var(--bg-line);
 }
 .ct-ledger__row dt {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -381,11 +385,14 @@
 }
 .ct-ledger__row dd {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--ink);
 }
 .ct-ledger__row dd a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
   color: var(--ink);
   transition: color 0.16s ease;
 }
@@ -405,7 +412,7 @@
   background: transparent;
   border: 1px solid var(--bg-line);
   color: var(--ink-muted);
-  font-size: 0.66rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 4px 9px;
@@ -421,7 +428,7 @@
 /* ==========================================================================
    RESPONSIVE
    ========================================================================== */
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .ct-grid {
     grid-template-columns: 1fr;
   }
@@ -445,3 +452,13 @@
     text-align: center;
   }
 }
+
+
+/* Açık rıza kutusu (form hizmeti etkinse) */
+.ct-consent {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start;
+  font-size: 0.875rem; line-height: 1.5; color: var(--ink-body); cursor: pointer;
+}
+.ct-consent input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--gold); }
+.ct-consent a, .ct-files a { color: var(--gold-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ct-consent.is-invalid { color: #7A271A; }

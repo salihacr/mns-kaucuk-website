@@ -17,6 +17,8 @@ export const metadata: Metadata = {
     locale: "tr_TR",
   },
   formatDetection: { telephone: false },
+  // QR koddan açılan kişisel kartvizit: arama sonuçlarında görünmesin
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {

@@ -145,7 +145,7 @@ export function HeroHoneycomb({
 
       <div
         className="comb"
-        role="tablist"
+        role="group"
         aria-label={home.combAriaLabel}
         style={
           {
@@ -166,8 +166,6 @@ export function HeroHoneycomb({
       >
         {HONEYCOMB_CELLS.map((cell, i) => {
           const isSelected = selectedSlug === cell.slug;
-          const tabIndex =
-            selectedSlug === null ? (i === 0 ? 0 : -1) : isSelected ? 0 : -1;
 
           return (
             <button
@@ -177,9 +175,7 @@ export function HeroHoneycomb({
               }}
               className="cell"
               type="button"
-              role="tab"
-              aria-selected={isSelected}
-              tabIndex={tabIndex}
+              aria-pressed={isSelected}
               data-s={cell.slug}
               style={
                 {

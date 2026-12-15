@@ -4,10 +4,7 @@ import { BASE_PATH, withBasePath } from "@/lib/assetPath";
 
 export const metadata: Metadata = {
   title: "MNS Kauçuk ve Makina | Özel Elastomer & Kauçuk Parça Üretimi",
-  alternates: {
-    canonical: withBasePath("/tr/"),
-    languages: getHomeAlternates(),
-  },
+  alternates: getHomeAlternates("tr"),
 };
 
 export default function RootRedirectPage() {

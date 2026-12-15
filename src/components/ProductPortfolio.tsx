@@ -2,97 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
-import { HOME_PRODUCT_MEDIA } from "@/data/site";
+import { CUSTOM_PROJECT, FEATURED_PRODUCTS, PRODUCT_TEXT } from "@/data/products";
 import { TRANSLATIONS } from "@/data/translations";
 import { withBasePath } from "@/lib/assetPath";
-import { MnsWordmarkSvg } from "./Icons";
-
-const BADGE_COPY: Record<
-  Locale,
-  { customProd: string; tailored: string; monoCustom: string }
-> = {
-  tr: {
-    customProd: "Size Özel Üretim",
-    tailored: "Size Özel Çözümler",
-    monoCustom: "ÖZEL ÜRETİM",
-  },
-  en: {
-    customProd: "Custom-Made",
-    tailored: "Tailored Solutions",
-    monoCustom: "CUSTOM-MADE",
-  },
-  de: {
-    customProd: "Maßanfertigung",
-    tailored: "Maßgeschneidert",
-    monoCustom: "SONDERFERTIGUNG",
-  },
-};
-
-function renderProductBadge(idx: number, locale: Locale) {
-  const copy = BADGE_COPY[locale];
-  const emblemSrc = withBasePath("/assets/logos/mns/mns-emblem-gold-gradient.svg");
-
-  if (idx === 0) {
-    return (
-      <span className="cap-badge cap-badge--a" aria-hidden="true">
-        <img src={emblemSrc} alt="" className="cap-badge__emblem" />
-        <span className="cap-badge__rule" />
-        <span className="cap-badge__label">{copy.customProd}</span>
-      </span>
-    );
-  }
-  if (idx === 1) {
-    return (
-      <span className="cap-badge cap-badge--b" aria-hidden="true">
-        <img src={emblemSrc} alt="" className="cap-badge__emblem" />
-        <span className="cap-badge__rule" />
-        <span className="cap-badge__label mono">{copy.customProd}</span>
-      </span>
-    );
-  }
-  if (idx === 2) {
-    return (
-      <span className="cap-badge cap-badge--c" aria-hidden="true">
-        <img
-          src={emblemSrc}
-          alt=""
-          className="cap-badge__emblem cap-badge__emblem--lg"
-        />
-        <span className="cap-badge__rule" />
-        <span className="cap-badge__stack">
-          <span className="cap-badge__wordmark">
-            <MnsWordmarkSvg />
-          </span>
-          <span className="cap-badge__sub">{copy.tailored}</span>
-        </span>
-      </span>
-    );
-  }
-  if (idx === 3) {
-    return (
-      <span className="cap-badge cap-badge--d" aria-hidden="true">
-        <svg
-          className="cap-badge__icon"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.35"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <circle cx="8" cy="8" r="4.5" />
-          <path d="M8 1.5V4M8 12v2.5M1.5 8H4M12 8h2.5" />
-          <circle cx="8" cy="8" r="1.15" fill="currentColor" stroke="none" />
-        </svg>
-        <span className="cap-badge__label">{copy.customProd}</span>
-      </span>
-    );
-  }
-  return null;
-}
+import { ProductBadge } from "./ProductBadge";
 
 export function ProductPortfolio({ locale }: { locale: Locale }) {
   const { home, common } = TRANSLATIONS[locale];
+  const texts = PRODUCT_TEXT[locale];
+  const custom = CUSTOM_PROJECT[locale];
   const [modalOpen, setModalOpen] = useState(false);
   const [modalIdx, setModalIdx] = useState(0);
   const [activeDot, setActiveDot] = useState(0);
@@ -101,7 +19,7 @@ export function ProductPortfolio({ locale }: { locale: Locale }) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
 
-  const totalCards = HOME_PRODUCT_MEDIA.length + 1;
+  const totalCards = FEATURED_PRODUCTS.length + 1;
 
   const openModal = (idx: number, trigger: HTMLElement | null) => {
     lastTriggerRef.current = trigger;
@@ -125,11 +43,11 @@ export function ProductPortfolio({ locale }: { locale: Locale }) {
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
         setModalIdx(
-          (i) => (i - 1 + HOME_PRODUCT_MEDIA.length) % HOME_PRODUCT_MEDIA.length
+          (i) => (i - 1 + FEATURED_PRODUCTS.length) % FEATURED_PRODUCTS.length
         );
       } else if (e.key === "ArrowRight") {
         e.preventDefault();
-        setModalIdx((i) => (i + 1) % HOME_PRODUCT_MEDIA.length);
+        setModalIdx((i) => (i + 1) % FEATURED_PRODUCTS.length);
       }
     };
 
@@ -194,8 +112,8 @@ export function ProductPortfolio({ locale }: { locale: Locale }) {
     });
   };
 
-  const currentMedia = HOME_PRODUCT_MEDIA[modalIdx];
-  const currentProduct = home.products[modalIdx];
+  const currentMedia = FEATURED_PRODUCTS[modalIdx];
+  const currentProduct = texts[currentMedia.id];
 
   return (
     <>
@@ -220,30 +138,12 @@ export function ProductPortfolio({ locale }: { locale: Locale }) {
           </div>
 
           <div className="cap-grid" ref={trackRef}>
-            {HOME_PRODUCT_MEDIA.map((media, i) => {
-              const prod = home.products[i];
+            {FEATURED_PRODUCTS.map((media, i) => {
+              const prod = texts[media.id];
               return (
-                <article
-                  key={media.mediaClass}
-                  className="cap-card cap-card--item"
-                  tabIndex={0}
-                  role="button"
-                  data-prod={i}
-                  aria-haspopup="dialog"
-                  onClick={(e) => openModal(i, e.currentTarget)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      openModal(i, e.currentTarget);
-                    }
-                  }}
-                >
-                  <div
-                    className={`corp-ph ${media.mediaClass}`}
-                    role="img"
-                    aria-label={prod.title}
-                  >
-                    {renderProductBadge(i, locale)}
+                <article key={media.id} className="cap-card cap-card--item">
+                  <div className={`corp-ph media-${media.id}`} aria-hidden="true">
+                    <ProductBadge locale={locale} />
                   </div>
                   <div className="cap-body cap-body--simple">
                     <h3>{prod.title}</h3>
@@ -251,6 +151,13 @@ export function ProductPortfolio({ locale }: { locale: Locale }) {
                       ↗
                     </span>
                   </div>
+                  <button
+                    type="button"
+                    className="card-hit"
+                    aria-haspopup="dialog"
+                    aria-label={prod.title}
+                    onClick={(e) => openModal(i, e.currentTarget)}
+                  />
                 </article>
               );
             })}
@@ -290,7 +197,7 @@ export function ProductPortfolio({ locale }: { locale: Locale }) {
                 </svg>
               </div>
               <div className="cap-body">
-                <h3>{home.products[7].title}</h3>
+                <h3>{custom.title}</h3>
                 <a href="#iletisim" className="cap-foot ac-link">
                   {home.prodCardCta} <span aria-hidden="true">→</span>
                 </a>
@@ -340,8 +247,8 @@ export function ProductPortfolio({ locale }: { locale: Locale }) {
                   onClick={() =>
                     setModalIdx(
                       (i) =>
-                        (i - 1 + HOME_PRODUCT_MEDIA.length) %
-                        HOME_PRODUCT_MEDIA.length
+                        (i - 1 + FEATURED_PRODUCTS.length) %
+                        FEATURED_PRODUCTS.length
                     )
                   }
                 >
@@ -353,7 +260,7 @@ export function ProductPortfolio({ locale }: { locale: Locale }) {
                   id="pmNext"
                   aria-label={home.modalNextAria}
                   onClick={() =>
-                    setModalIdx((i) => (i + 1) % HOME_PRODUCT_MEDIA.length)
+                    setModalIdx((i) => (i + 1) % FEATURED_PRODUCTS.length)
                   }
                 >
                   →
@@ -363,18 +270,16 @@ export function ProductPortfolio({ locale }: { locale: Locale }) {
             <div
               className="pm-thumbs"
               id="pmThumbs"
-              role="tablist"
+              role="group"
               aria-label={home.modalGalleryAria}
-              aria-orientation="vertical"
             >
-              {HOME_PRODUCT_MEDIA.map((m, i) => (
+              {FEATURED_PRODUCTS.map((m, i) => (
                 <button
                   key={m.img}
                   type="button"
                   className="pm-thumb"
-                  role="tab"
-                  aria-selected={i === modalIdx}
-                  aria-label={home.products[i].title}
+                  aria-pressed={i === modalIdx}
+                  aria-label={texts[m.id].title}
                   onClick={() => setModalIdx(i)}
                 >
                   <img src={withBasePath(m.img)} alt="" loading="lazy" />
@@ -404,7 +309,7 @@ export function ProductPortfolio({ locale }: { locale: Locale }) {
                     {home.modalMatLabel}
                   </dt>
                   <dd className="mono" id="pmMat">
-                    {currentMedia.mat}
+                    {currentProduct.mat}
                   </dd>
                 </div>
                 <div>

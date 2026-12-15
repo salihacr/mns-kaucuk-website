@@ -17,14 +17,11 @@ export default function BusinessCard() {
       <article className="vc-card" aria-label="Dijital kartvizit">
         {/* ── Üst bölge: Kimlik ve iletişim ── */}
         <header className="vc-identity" aria-labelledby="vc-name">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="vc-watermark" src={withBasePath(d.assets.watermark)} alt="" aria-hidden="true" />
 
           <div className="vc-brand">
             <div className="vc-brand__logo">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="vc-brand__emblem" src={withBasePath(d.assets.emblem)} alt="" width={19} height={30} />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="vc-brand__wordmark" src={withBasePath(d.assets.wordmark)} alt={d.company.name} width={68} height={14} />
             </div>
             <ShareButton />
@@ -96,7 +93,7 @@ export default function BusinessCard() {
         {/* ── Alt bölge: Konum ve harita ── */}
         <section className="vc-map" aria-labelledby="vc-map-label">
           <h2 id="vc-map-label" className="sr-only">Konum</h2>
-          <MapFrame src={ln.mapEmbed} title={`${d.company.name} konumu — harita`} />
+          <MapFrame title={`${d.company.name} konumu — harita`} />
 
           <a className="vc-map__route" href={ln.directions} target="_blank" rel="noopener noreferrer">
             <CardIcon.route />

@@ -1,31 +1,55 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { LOCALES, isLocale } from "@/i18n/config";
+import { LOCALES, isLocale, type Locale } from "@/i18n/config";
 import {
   SECTION_SLUGS,
   getSectionAlternates,
+  getSectionPath,
   resolveSectionKey,
   type SectionKey,
 } from "@/i18n/routes";
 import { TRANSLATIONS } from "@/data/translations";
+import { UI } from "@/data/ui";
+import { MISSING_COMPANY_FIELDS } from "@/data/site";
+import { getImprintPage, getPrivacyPage } from "@/data/legal";
+import { breadcrumbJsonLd, organizationJsonLd, pageMetadata } from "@/lib/seo";
 import { SiteShell } from "@/components/SiteShell";
+import { JsonLd } from "@/components/JsonLd";
 import { AboutView } from "@/components/AboutView";
 import { ProductsView } from "@/components/ProductsView";
 import { ContactView } from "@/components/ContactView";
+import { ArticlesListView } from "@/components/ArticlesListView";
+import { LegalView } from "@/components/LegalView";
 
-const PAGE_SECTIONS: Exclude<SectionKey, "articles">[] = [
-  "about",
-  "products",
-  "contact",
-];
+const SECTIONS = Object.keys(SECTION_SLUGS) as SectionKey[];
 
 export function generateStaticParams() {
   return LOCALES.flatMap((locale) =>
-    PAGE_SECTIONS.map((key) => ({
-      locale,
-      section: SECTION_SLUGS[key][locale],
-    }))
+    SECTIONS.map((key) => ({ locale, section: SECTION_SLUGS[key][locale] }))
   );
+}
+
+function sectionText(locale: Locale, key: SectionKey) {
+  const { meta, common } = TRANSLATIONS[locale];
+  const ui = UI[locale];
+  switch (key) {
+    case "about":
+      return { title: meta.aboutTitle, description: meta.aboutDescription, crumb: common.nav.about };
+    case "products":
+      return { title: meta.productsTitle, description: meta.productsDescription, crumb: common.nav.products };
+    case "contact":
+      return { title: meta.contactTitle, description: meta.contactDescription, crumb: common.nav.contact };
+    case "articles":
+      return { title: ui.articlesPage.title, description: ui.articlesPage.description, crumb: ui.nav.articles };
+    case "privacy": {
+      const p = getPrivacyPage(locale);
+      return { title: `${p.title} | ${meta.siteName}`, description: p.description, crumb: p.title };
+    }
+    case "imprint": {
+      const p = getImprintPage(locale);
+      return { title: `${p.title} | ${meta.siteName}`, description: p.description, crumb: p.title };
+    }
+  }
 }
 
 export async function generateMetadata({
@@ -35,28 +59,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, section } = await params;
   if (!isLocale(locale)) return {};
-  const sectionKey = resolveSectionKey(locale, section);
-  if (!sectionKey || sectionKey === "articles") return {};
-
-  const { meta } = TRANSLATIONS[locale];
-  const titles = {
-    about: { title: meta.aboutTitle, description: meta.aboutDescription },
-    products: {
-      title: meta.productsTitle,
-      description: meta.productsDescription,
-    },
-    contact: {
-      title: meta.contactTitle,
-      description: meta.contactDescription,
-    },
-  };
-
-  return {
-    ...titles[sectionKey],
-    alternates: {
-      languages: getSectionAlternates(sectionKey),
-    },
-  };
+  const key = resolveSectionKey(locale, section);
+  if (!key) return {};
+  const t = sectionText(locale, key);
+  return pageMetadata({
+    locale,
+    title: t.title,
+    description: t.description,
+    alternates: getSectionAlternates(key, locale),
+  });
 }
 
 export default async function LocalizedSectionPage({
@@ -66,35 +77,42 @@ export default async function LocalizedSectionPage({
 }) {
   const { locale, section } = await params;
   if (!isLocale(locale)) notFound();
+  const key = resolveSectionKey(locale, section);
+  if (!key) notFound();
 
-  const sectionKey = resolveSectionKey(locale, section);
-  if (!sectionKey || sectionKey === "articles") notFound();
-
-  if (sectionKey === "about") {
-    return (
-      <SiteShell locale={locale} activeNav="about" bodyClass="page-inner">
-        <AboutView locale={locale} />
-      </SiteShell>
+  if (key === "imprint" && MISSING_COMPANY_FIELDS.length) {
+    console.warn(
+      `[künye] Eksik şirket bilgisi (src/data/site.ts → COMPANY): ${MISSING_COMPANY_FIELDS.join(", ")}`
     );
   }
 
-  if (sectionKey === "products") {
-    return (
-      <SiteShell locale={locale} activeNav="products" bodyClass="page-inner">
-        <ProductsView locale={locale} />
-      </SiteShell>
-    );
-  }
+  const { common } = TRANSLATIONS[locale];
+  const crumbs = breadcrumbJsonLd([
+    { name: common.nav.home, path: `/${locale}/` },
+    { name: sectionText(locale, key).crumb, path: getSectionPath(locale, key) },
+  ]);
 
+  const view = {
+    about: <AboutView locale={locale} />,
+    products: <ProductsView locale={locale} />,
+    contact: <ContactView locale={locale} />,
+    articles: <ArticlesListView locale={locale} />,
+    privacy: <LegalView locale={locale} page="privacy" />,
+    imprint: <LegalView locale={locale} page="imprint" />,
+  }[key];
+
+  const isContact = key === "contact";
   return (
     <SiteShell
       locale={locale}
-      activeNav="contact"
-      bodyClass="page-contact"
-      showCta={false}
-      isContact
+      activeNav={key}
+      bodyClass={isContact ? "page-contact" : "page-inner"}
+      showCta={!isContact}
+      isContact={isContact}
     >
-      <ContactView locale={locale} />
+      <JsonLd data={crumbs} />
+      {isContact && <JsonLd data={organizationJsonLd(locale)} />}
+      {view}
     </SiteShell>
   );
 }

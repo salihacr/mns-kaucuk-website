@@ -3,6 +3,7 @@ import type { Locale } from "@/i18n/config";
 import { getHomePath, getSectionPath } from "@/i18n/routes";
 import { SITE_CONTACT } from "@/data/site";
 import { TRANSLATIONS } from "@/data/translations";
+import { UI } from "@/data/ui";
 import { BrandLogo } from "./BrandLogo";
 import { InstagramIcon, LinkedInIcon } from "./Icons";
 
@@ -15,6 +16,7 @@ export function SiteFooter({
 }) {
   const dict = TRANSLATIONS[locale];
   const homeHref = getHomePath(locale);
+  const ui = UI[locale];
 
   return (
     <footer className="mns-footer">
@@ -57,6 +59,9 @@ export function SiteFooter({
               <Link href={getSectionPath(locale, "products")}>
                 {dict.common.nav.products}
               </Link>
+              <Link href={getSectionPath(locale, "articles")}>
+                {ui.nav.articles}
+              </Link>
               <Link href={getSectionPath(locale, "contact")}>
                 {dict.common.nav.contact}
               </Link>
@@ -73,6 +78,10 @@ export function SiteFooter({
         </div>
         <div className="mns-footer__bottom">
           <span>{dict.footer.copyright}</span>
+          <nav className="mns-footer__legal" aria-label={ui.footerLegal}>
+            <Link href={getSectionPath(locale, "privacy")}>{ui.nav.privacy}</Link>
+            <Link href={getSectionPath(locale, "imprint")}>{ui.nav.imprint}</Link>
+          </nav>
         </div>
       </div>
     </footer>

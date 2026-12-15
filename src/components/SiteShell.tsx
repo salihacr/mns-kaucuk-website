@@ -143,6 +143,9 @@ export function SiteShell({
 
   return (
     <>
+      <a className="skip-link" href="#icerik">
+        {common.skipToContent}
+      </a>
       {topSlot}
       <svg
         width="0"

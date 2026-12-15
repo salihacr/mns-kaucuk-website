@@ -1,54 +1,28 @@
 "use client";
 
-import { useRef, useState } from "react";
+import "maplibre-gl/dist/maplibre-gl.css";
+import { useRef } from "react";
 import type { Locale } from "@/i18n/config";
+import { cardData } from "@/data/card";
+import { UI } from "@/data/ui";
+import { useMapLibre } from "@/lib/useMapLibre";
+import { withBasePath } from "@/lib/assetPath";
+import { MapAttribution } from "./MapAttribution";
 
-const MAP_LAT = 40.8396482;
-const MAP_LNG = 29.2959073;
-const MIN_ZOOM = 13;
-const MAX_ZOOM = 18;
-const TILE_SIZE = 256;
+const ZOOM = 16;
+const POS = cardData.location.coords ?? { lat: 40.8396482, lng: 29.2959073 };
 
-const COPY: Record<
-  Locale,
-  {
-    pinSub: string;
-    zoomIn: string;
-    zoomOut: string;
-    recenter: string;
-    directions: string;
-  }
-> = {
-  tr: {
-    pinSub: "Tuzla Gemi Yan San. Sit. F-Blok No:32",
-    zoomIn: "Yakınlaştır",
-    zoomOut: "Uzaklaştır",
-    recenter: "Konuma dön",
-    directions: "Yol Tarifi",
-  },
-  en: {
-    pinSub: "Tuzla Shipyard Ind. Zone, F-Block No:32",
-    zoomIn: "Zoom in",
-    zoomOut: "Zoom out",
-    recenter: "Recenter map",
-    directions: "Directions",
-  },
-  de: {
-    pinSub: "Tuzla Werft-Industriegebiet, F-Block Nr. 32",
-    zoomIn: "Vergrößern",
-    zoomOut: "Verkleinern",
-    recenter: "Zentrieren",
-    directions: "Route",
-  },
-};
-
-function latLngToTile(lat: number, lng: number, z: number) {
-  const n = Math.pow(2, z);
-  const x = ((lng + 180) / 360) * n;
-  const latRad = (lat * Math.PI) / 180;
-  const y =
-    ((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * n;
-  return { x, y };
+/** MNS konum işaretçisi: altın amblemli koyu rozet, sivri uç tam konumu gösterir; yanında firma etiketi */
+function createPin(pinSub: string): HTMLElement {
+  const el = document.createElement("div");
+  el.className = "ct-omap__pin";
+  el.innerHTML =
+    '<span class="ct-omap__pulse" aria-hidden="true"></span>' +
+    '<span class="ct-omap__badge" aria-hidden="true"><img alt="" /></span>' +
+    '<div class="ct-omap__label"><strong>MNS KAUÇUK</strong><span></span></div>';
+  el.querySelector("img")!.setAttribute("src", withBasePath("/assets/logos/mns/mns-emblem-gold.svg"));
+  el.querySelector(".ct-omap__label span")!.textContent = pinSub;
+  return el;
 }
 
 export function TuzlaMap({
@@ -58,175 +32,51 @@ export function TuzlaMap({
   locale: Locale;
   directionsUrl: string;
 }) {
-  const [zoom, setZoom] = useState(16);
-  const [pan, setPan] = useState({ x: 0, y: 0 });
-  const [dragging, setDragging] = useState(false);
-  const dragStartRef = useRef<{
-    clientX: number;
-    clientY: number;
-    panX: number;
-    panY: number;
-  } | null>(null);
+  const copy = UI[locale].map;
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { mapRef } = useMapLibre(containerRef, {
+    center: POS,
+    zoom: ZOOM,
+    locale,
+    createMarker: () => createPin(copy.pinSub),
+    padding: { right: 220, top: 40 },
+  });
 
-  const copy = COPY[locale];
-  const centerTile = latLngToTile(MAP_LAT, MAP_LNG, zoom);
-  const baseTx = Math.floor(centerTile.x);
-  const baseTy = Math.floor(centerTile.y);
-  const offsetX = (centerTile.x - baseTx) * TILE_SIZE;
-  const offsetY = (centerTile.y - baseTy) * TILE_SIZE;
-
-  const tiles: Array<{ tx: number; ty: number; left: number; top: number; sub: string }> = [];
-  const subs = ["a", "b", "c", "d"];
-  for (let dx = -2; dx <= 2; dx++) {
-    for (let dy = -2; dy <= 2; dy++) {
-      const tx = baseTx + dx;
-      const ty = baseTy + dy;
-      const left = dx * TILE_SIZE - offsetX + pan.x;
-      const top = dy * TILE_SIZE - offsetY + pan.y;
-      const sub = subs[Math.abs(tx + ty) % subs.length];
-      tiles.push({ tx, ty, left, top, sub });
-    }
-  }
-
-  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest("button, a")) return;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    setDragging(true);
-    dragStartRef.current = {
-      clientX: e.clientX,
-      clientY: e.clientY,
-      panX: pan.x,
-      panY: pan.y,
-    };
-  };
-
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const start = dragStartRef.current;
-    if (!start) return;
-    setPan({
-      x: start.panX + (e.clientX - start.clientX),
-      y: start.panY + (e.clientY - start.clientY),
-    });
-  };
-
-  const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragStartRef.current) return;
-    dragStartRef.current = null;
-    setDragging(false);
-    try {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    } catch {
-      /* ignore */
-    }
-  };
-
-  const handleZoom = (delta: number) => {
-    setZoom((z) => {
-      const next = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, z + delta));
-      if (next !== z) {
-        const factor = Math.pow(2, next - z);
-        setPan((p) => ({ x: p.x * factor, y: p.y * factor }));
-      }
-      return next;
-    });
-  };
-
-  const handleRecenter = () => {
-    setPan({ x: 0, y: 0 });
-    setZoom(16);
-  };
-
-  const isMoved = Math.abs(pan.x) > 8 || Math.abs(pan.y) > 8 || zoom !== 16;
+  const zoomBy = (d: number) => mapRef.current?.easeTo({ zoom: mapRef.current.getZoom() + d });
+  const recenter = () => mapRef.current?.easeTo({ center: [POS.lng, POS.lat], zoom: ZOOM });
 
   return (
-    <div
-      className={`ct-omap${dragging ? " is-dragging" : ""}`}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerCancel={onPointerUp}
-      role="region"
-      aria-label="MNS Kauçuk Tuzla Harita"
-    >
-      <div className="ct-omap__canvas" aria-hidden="true">
-        {tiles.map((t) => (
-          <img
-            key={`${zoom}-${t.tx}-${t.ty}`}
-            className="ct-omap__tile"
-            src={`https://${t.sub}.basemaps.cartocdn.com/light_all/${zoom}/${t.tx}/${t.ty}@2x.png`}
-            alt=""
-            draggable={false}
-            style={{
-              transform: `translate3d(${Math.round(t.left)}px, ${Math.round(t.top)}px, 0)`,
-            }}
-          />
-        ))}
-      </div>
+    <div className="ct-omap" role="region" aria-label={copy.regionLabel}>
+      <div ref={containerRef} className="ct-omap__canvas" />
 
-      {/* Custom MNS Gold & Charcoal Architectural Pin */}
-      <div
-        className="ct-omap__pin"
-        style={{
-          transform: `translate3d(${Math.round(pan.x)}px, ${Math.round(pan.y)}px, 0)`,
-        }}
-      >
-        <span className="ct-omap__pulse" aria-hidden="true" />
-        <span className="ct-omap__dot" aria-hidden="true" />
-        <div className="ct-omap__label">
-          <strong>MNS KAUÇUK</strong>
-          <span>{copy.pinSub}</span>
-        </div>
-      </div>
-
-      {/* Top-right minimalist controls */}
       <div className="ct-omap__controls">
-        <button
-          type="button"
-          className="ct-omap__btn"
-          aria-label={copy.zoomIn}
-          onClick={() => handleZoom(1)}
-          disabled={zoom >= MAX_ZOOM}
-        >
+        <button type="button" className="ct-omap__btn" aria-label={copy.zoomIn} onClick={() => zoomBy(1)}>
           +
         </button>
-        <button
-          type="button"
-          className="ct-omap__btn"
-          aria-label={copy.zoomOut}
-          onClick={() => handleZoom(-1)}
-          disabled={zoom <= MIN_ZOOM}
-        >
+        <button type="button" className="ct-omap__btn" aria-label={copy.zoomOut} onClick={() => zoomBy(-1)}>
           −
         </button>
-        {isMoved && (
-          <button
-            type="button"
-            className="ct-omap__btn ct-omap__btn--reset"
-            aria-label={copy.recenter}
-            onClick={handleRecenter}
-            title={copy.recenter}
-          >
-            ⌖
-          </button>
-        )}
+        <button
+          type="button"
+          className="ct-omap__btn ct-omap__btn--reset"
+          aria-label={copy.recenter}
+          title={copy.recenter}
+          onClick={recenter}
+        >
+          ⌖
+        </button>
       </div>
 
-      {/* Bottom coordinate & directions strip */}
       <div className="ct-omap__foot">
         <span className="ct-omap__coords mono">
-          40.8396° N · 29.2959° E
+          {POS.lat.toFixed(4)}° N · {POS.lng.toFixed(4)}° E
         </span>
-        <a
-          href={directionsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="ct-omap__dir mono"
-        >
+        <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="ct-omap__dir mono">
           {copy.directions} →
         </a>
       </div>
 
-      <span className="ct-omap__attr">© OpenStreetMap · CARTO</span>
+      <MapAttribution className="ct-omap__attr" />
     </div>
   );
 }

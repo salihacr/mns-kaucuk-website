@@ -2,33 +2,13 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import { getHomePath } from "@/i18n/routes";
 import { TRANSLATIONS } from "@/data/translations";
+import { UI } from "@/data/ui";
 import { withBasePath } from "@/lib/assetPath";
 import { MnsWordmarkSvg } from "./Icons";
 
-const WATERMARKS: Record<
-  Locale,
-  { brand: string; engineering: string; certs: string }
-> = {
-  tr: {
-    brand: "MNS KAUÇUK",
-    engineering: "MÜHENDİSLİK",
-    certs: "SERTİFİKALAR",
-  },
-  en: {
-    brand: "MNS KAUÇUK",
-    engineering: "ENGINEERING",
-    certs: "CERTIFICATIONS",
-  },
-  de: {
-    brand: "MNS KAUÇUK",
-    engineering: "TECHNIK",
-    certs: "ZERTIFIKATE",
-  },
-};
-
 export function AboutView({ locale }: { locale: Locale }) {
   const { about, common } = TRANSLATIONS[locale];
-  const wm = WATERMARKS[locale];
+  const wm = UI[locale].watermarks;
 
   return (
     <div className="ab-page">
@@ -100,7 +80,7 @@ export function AboutView({ locale }: { locale: Locale }) {
 
           <div className="ab-cap-grid">
             {about.pillars.map((pillar) => (
-              <article key={pillar.kicker} className="ab-cap">
+              <article key={pillar.title} className="ab-cap">
                 <h3>{pillar.title}</h3>
                 <p>{pillar.desc}</p>
               </article>

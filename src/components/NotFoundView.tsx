@@ -6,31 +6,8 @@ import { DEFAULT_LOCALE, isLocale, type Locale } from "@/i18n/config";
 import { getHomePath, getSectionPath } from "@/i18n/routes";
 import { BASE_PATH } from "@/lib/assetPath";
 import { TRANSLATIONS } from "@/data/translations";
+import { UI } from "@/data/ui";
 import { SiteShell } from "./SiteShell";
-
-const COPY: Record<
-  Locale,
-  { kicker: string; title: string; text: string; home: string }
-> = {
-  tr: {
-    kicker: "HATA 404",
-    title: "Aradığınız sayfa bulunamadı.",
-    text: "Bağlantı eski ya da hatalı olabilir. Ana sayfadan devam edebilir, ürünlerimize göz atabilir veya bize doğrudan yazabilirsiniz.",
-    home: "Ana Sayfaya Dön",
-  },
-  en: {
-    kicker: "ERROR 404",
-    title: "The page you are looking for could not be found.",
-    text: "The link may be outdated or mistyped. Continue from the home page, browse our products, or contact us directly.",
-    home: "Back to Home",
-  },
-  de: {
-    kicker: "FEHLER 404",
-    title: "Die gesuchte Seite wurde nicht gefunden.",
-    text: "Der Link ist möglicherweise veraltet oder fehlerhaft. Fahren Sie auf der Startseite fort, sehen Sie sich unsere Produkte an oder kontaktieren Sie uns direkt.",
-    home: "Zur Startseite",
-  },
-};
 
 /** Ziyaretçinin dilini adresten (ör. /en/...) ya da son seçtiği dilden bulur. */
 function detectLocale(): Locale {
@@ -55,7 +32,7 @@ export function NotFoundView() {
     setLocale(detected);
   }, []);
 
-  const copy = COPY[locale];
+  const copy = UI[locale].notFound;
   const { common } = TRANSLATIONS[locale];
 
   return (

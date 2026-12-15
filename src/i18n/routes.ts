@@ -1,6 +1,14 @@
 import { DEFAULT_LOCALE, LOCALES, type Locale, isLocale } from "./config";
+import { SITE_URL } from "@/data/site";
+import { BASE_PATH } from "@/lib/assetPath";
 
-export type SectionKey = "about" | "products" | "contact" | "articles";
+export type SectionKey =
+  | "about"
+  | "products"
+  | "contact"
+  | "articles"
+  | "privacy"
+  | "imprint";
 
 export const SECTION_SLUGS: Record<SectionKey, Record<Locale, string>> = {
   about: {
@@ -19,9 +27,19 @@ export const SECTION_SLUGS: Record<SectionKey, Record<Locale, string>> = {
     de: "kontakt",
   },
   articles: {
-    tr: "bloglar",
+    tr: "makaleler",
     en: "articles",
     de: "beitraege",
+  },
+  privacy: {
+    tr: "gizlilik",
+    en: "privacy",
+    de: "datenschutz",
+  },
+  imprint: {
+    tr: "kunye",
+    en: "imprint",
+    de: "impressum",
   },
 };
 
@@ -90,25 +108,28 @@ export function resolveArticleId(
   return null;
 }
 
-export function getHomeAlternates(): Record<string, string> {
-  const langs: Record<string, string> = {};
-  for (const l of LOCALES) langs[l] = getHomePath(l);
-  langs["x-default"] = getHomePath(DEFAULT_LOCALE);
-  return langs;
+/** Sitenin tam adresi + alt yol (ör. https://mnskaucuk.com/tr/) */
+export function absoluteUrl(path: string): string {
+  return `${SITE_URL}${BASE_PATH}${path}`;
 }
 
-export function getSectionAlternates(section: SectionKey): Record<string, string> {
-  const langs: Record<string, string> = {};
-  for (const l of LOCALES) langs[l] = getSectionPath(l, section);
-  langs["x-default"] = getSectionPath(DEFAULT_LOCALE, section);
-  return langs;
+function alternatesFor(pathFor: (l: Locale) => string, current: Locale) {
+  const languages: Record<string, string> = {};
+  for (const l of LOCALES) languages[l] = absoluteUrl(pathFor(l));
+  languages["x-default"] = absoluteUrl(pathFor(DEFAULT_LOCALE));
+  return { canonical: absoluteUrl(pathFor(current)), languages };
 }
 
-export function getArticleAlternates(articleId: ArticleId): Record<string, string> {
-  const langs: Record<string, string> = {};
-  for (const l of LOCALES) langs[l] = getArticlePath(l, articleId);
-  langs["x-default"] = getArticlePath(DEFAULT_LOCALE, articleId);
-  return langs;
+export function getHomeAlternates(locale: Locale) {
+  return alternatesFor(getHomePath, locale);
+}
+
+export function getSectionAlternates(section: SectionKey, locale: Locale) {
+  return alternatesFor((l) => getSectionPath(l, section), locale);
+}
+
+export function getArticleAlternates(articleId: ArticleId, locale: Locale) {
+  return alternatesFor((l) => getArticlePath(l, articleId), locale);
 }
 
 export function switchLocalePath(pathname: string, targetLocale: Locale): string {

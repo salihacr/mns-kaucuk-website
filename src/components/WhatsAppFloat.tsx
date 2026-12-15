@@ -1,23 +1,9 @@
 import type { Locale } from "@/i18n/config";
 import { SITE_CONTACT } from "@/data/site";
-
-const WA_COPY: Record<Locale, { aria: string; prefill: string }> = {
-  tr: {
-    aria: "WhatsApp ile iletişime geçin",
-    prefill: "Merhaba, MNS Kauçuk web sitesinden ulaşıyorum.",
-  },
-  en: {
-    aria: "Contact us on WhatsApp",
-    prefill: "Hello, I am reaching out from the MNS Kauçuk website.",
-  },
-  de: {
-    aria: "Kontakt per WhatsApp",
-    prefill: "Hallo, ich melde mich über die MNS Kauçuk Website.",
-  },
-};
+import { UI } from "@/data/ui";
 
 export function WhatsAppFloat({ locale }: { locale: Locale }) {
-  const copy = WA_COPY[locale];
+  const copy = UI[locale].whatsapp;
   const digits = SITE_CONTACT.mobileHref.replace(/\D/g, "");
   const href = `https://wa.me/${digits}?text=${encodeURIComponent(copy.prefill)}`;
 

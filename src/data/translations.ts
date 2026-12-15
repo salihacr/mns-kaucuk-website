@@ -1,6 +1,5 @@
 import type { Locale } from "@/i18n/config";
-
-export type ProductCategory = "all" | "seal" | "vib" | "profile" | "pu";
+import type { ProductFilter } from "./products";
 
 export interface ProcessStepItem {
   code: string;
@@ -9,14 +8,6 @@ export interface ProcessStepItem {
   description: string;
   output: string;
   gate: string;
-}
-
-export interface ProductCatalogItem {
-  cat: Exclude<ProductCategory, "all">;
-  img: string;
-  mat: string;
-  title: string;
-  desc: string;
 }
 
 export interface SiteDictionary {
@@ -47,10 +38,6 @@ export interface SiteDictionary {
     langButtonAriaLabel: string;
     langMenuAriaLabel: string;
     navCta: string;
-    quickContactAriaLabel: string;
-    barCall: string;
-    barMail: string;
-    barQuote: string;
     close: string;
   };
   cta: {
@@ -78,7 +65,6 @@ export interface SiteDictionary {
     heroH1Sub: string;
     heroLead: string;
     heroQuote: string;
-    heroCall: string;
     combAriaLabel: string;
     combCells: [string, string, string, string, string, string];
     certsAriaLabel: string;
@@ -87,8 +73,6 @@ export interface SiteDictionary {
     prodSub: string;
     matTitle: string;
     matList: string[];
-    products: Array<{ title: string; desc: string }>;
-    accentSteps: [string, string, string];
     prodCardCta: string;
     modalMatLabel: string;
     modalScopeLabel: string;
@@ -124,7 +108,6 @@ export interface SiteDictionary {
     breadcrumb: string;
     lead: string;
     founder: {
-      eyebrow: string;
       title: string;
       name: string;
       role: string;
@@ -134,7 +117,7 @@ export interface SiteDictionary {
     storyH2Lead: string;
     storyH2Strong: string;
     storyText: string;
-    pillars: Array<{ kicker: string; title: string; desc: string }>;
+    pillars: Array<{ title: string; desc: string }>;
     isoTitle: string;
     isoSub: string;
     isoCards: Array<{ code: string; name: string }>;
@@ -145,19 +128,16 @@ export interface SiteDictionary {
     h1Strong: string;
     lead: string;
     filterAriaLabel: string;
-    filters: Array<{ key: ProductCategory; label: string }>;
+    filters: Array<{ key: ProductFilter; label: string }>;
     ctaLabel: string;
-    items: ProductCatalogItem[];
     elastomersTitle: string;
     elastomers: Array<{ name: string; temp: string; desc: string }>;
   };
   contactPage: {
     breadcrumb: string;
-    kicker: string;
     h1Lead: string;
     h1Strong: string;
     lead: string;
-    formKicker: string;
     formTitle: string;
     formSub: string;
     lblName: string;
@@ -174,8 +154,6 @@ export interface SiteDictionary {
     phMsg: string;
     sla: string;
     submit: string;
-    directKicker: string;
-    directTitle: string;
     chanMob: string;
     chanPlant: string;
     chanMail: string;
@@ -242,10 +220,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       langButtonAriaLabel: "Dil seçimi",
       langMenuAriaLabel: "Dil seçenekleri",
       navCta: "Teklif Alın",
-      quickContactAriaLabel: "Hızlı iletişim",
-      barCall: "Ara",
-      barMail: "E-posta",
-      barQuote: "Teklif Al",
       close: "Kapat",
     },
     cta: {
@@ -275,7 +249,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       heroH1Sub: "Özel Elastomerde Çözüm Ortağınız.",
       heroLead: "Kritik noktalarda kusursuz sızdırmazlık.",
       heroQuote: "Teklif Alın",
-      heroCall: "Hemen Ara",
       combAriaLabel: "Sektör seçimi",
       combCells: [
         "Havacılık",
@@ -302,45 +275,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "Neopren (CR)",
         "Poliüretan (PU)",
         "Florosilikon (FVMQ)",
-      ],
-      products: [
-        {
-          title: "Vana Contası & O-Ring",
-          desc: "DN40–DN1200 arası proses ve denizcilik vanaları için Viton (FKM), Silikon (VMQ), EPDM ve NBR esaslı yüksek sızdırmazlık contaları ve O-ringler.",
-        },
-        {
-          title: "Titreşim & Konik Takozlar",
-          desc: "İş makinaları, jeneratörler ve gemi motorları için eksenel ve radyal şok emici vulkanize metal-kauçuk titreşim ve konik takozlar.",
-        },
-        {
-          title: "Silikon & Kauçuk Diyafram",
-          desc: "Regülatör, pompa ve endüstriyel valf sistemleri için yüksek esneklik ve sızdırmazlık sunan özel kalıp silikon ve kauçuk diyaframlar.",
-        },
-        {
-          title: "Pimli, Fıçı & Yıldız Kaplinler",
-          desc: "Pompa, kompresör ve ağır tahrik gruplarında tork aktarımını koruyan aşınmaya dayanıklı pimli, fıçı ve yıldız kaplin lastikleri ile burçlar.",
-        },
-        {
-          title: "NBR & Poliüretan Keçeler",
-          desc: "Yüksek basınçlı hidrolik ve pnömatik sistemler için yırtılma direnci yüksek NBR keçeler, döküm poliüretan keçeler ve özel O-ringler.",
-        },
-        {
-          title: "Tekerlek & Merdane Kaplama",
-          desc: "Ağır yük ve konveyör hatları için çelik/alüminyum göbekli döküm poliüretan tekerlekler ile aşınmaya dayanıklı kauçuk kaplı merdaneler.",
-        },
-        {
-          title: "Metal-Kauçuk Yapıştırma",
-          desc: "Çelik, paslanmaz veya alüminyum insertlerin kumlama ve çift kat primer sonrası elastomerle tek parça vulkanizasyonu.",
-        },
-        {
-          title: "Özel Proje & Tersine Mühendislik",
-          desc: "Katalogda olmayan parçalar için mevcut numunenizden CMM taramasıyla kalıp tasarımı, ilk parça onayı ve seri imalat.",
-        },
-      ],
-      accentSteps: [
-        "Numune / Teknik Resim",
-        "CMM Tarama & CAD",
-        "Kalıp & Seri İmalat",
       ],
       prodCardCta: "Projeniz İçin Teklif Alın",
       modalMatLabel: "ELASTOMER GRUBU",
@@ -467,7 +401,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       breadcrumb: "Hakkımızda",
       lead: "MNS Kauçuk ve Makina olarak; numune analizinden 3D CAD modellemeye, kurum içi CNC kalıphaneden 3D CMM ölçüm onaylı seri üretime kadar tüm süreci tek merkezden yönetiyoruz.",
       founder: {
-        eyebrow: "KURUCU · MNS KAUÇUK",
         title: "40 yıllık üretim birikimi, yeni nesil üretim vizyonu.",
         name: "Munise Aktağ",
         role: "Kurucu / Genel Müdür",
@@ -483,22 +416,18 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "Kalıphanemizi, talaşlı imalat parkurumuzu ve 3D CMM kalite kontrol altyapımızı kendi bünyemizde tutarak tedarik zincirindeki aracı kopuklukları ortadan kaldırıyoruz. Bu sayede teknik resmi bulunmayan aşınmış bir numuneden bile kısa sürede seri üretime hazır parçalar üretiyoruz.",
       pillars: [
         {
-          kicker: "01 · TERSİNE MÜHENDİSLİK",
           title: "CMM Tarama & 3D CAD",
           desc: "Teknik resmi bulunmayan parçalar 3D CMM ile ölçülerek üretime uygun 3D CAD geometrisine dönüştürülür.",
         },
         {
-          kicker: "02 · CNC KALIPHANE",
           title: "Kurum İçi Kalıp İmalatı",
           desc: "Hassas çelik kalıplar ve metal insertler kendi CNC işleme merkezlerimizde tek sorumlulukla işlenir.",
         },
         {
-          kicker: "03 · ELASTOMER ÜRETİM",
           title: "Pres, Döküm & Ekstrüzyon",
           desc: "EPDM, NBR, FKM, VMQ ve poliüretan karışımlarla prototipten yüksek adetli seri üretime esnek hatlar.",
         },
         {
-          kicker: "04 · KALİTE GÜVENCE",
           title: "İzlenebilir Ölçüm Raporu",
           desc: "İlk parça onayı (FAI), Shore A sertlik testi ve periyodik CMM kontrolüyle tutarlı sevkiyat.",
         },
@@ -528,78 +457,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         { key: "profile", label: "Profil & Kablo" },
       ],
       ctaLabel: "Teklif isteyin →",
-      items: [
-        {
-          cat: "seal",
-          img: "/assets/products/white-background/oring.webp",
-          mat: "FKM · VMQ · EPDM · NBR",
-          title: "Vana Contaları, O-Ring ve Sızdırmazlık",
-          desc: "Hidrolik, pnömatik ve proses hatları için Viton (FKM), Silikon (VMQ), EPDM ve NBR esaslı yüksek dayanımlı vana contaları ve O-ringler.",
-        },
-        {
-          cat: "vib",
-          img: "/assets/products/white-background/vibration.webp",
-          mat: "NR · CR · SBR",
-          title: "Titreşim & Konik Takozlar",
-          desc: "Ağır makina, jeneratör ve araç şasileri için eksenel ve radyal dinamik yük sönümleyici titreşim ve konik takozlar.",
-        },
-        {
-          cat: "seal",
-          img: "/assets/products/white-background/diaphragm.webp",
-          mat: "VMQ · EPDM · NBR",
-          title: "Silikon & Kauçuk Diyaframlar",
-          desc: "Regülatör, pompa ve endüstriyel valf sistemleri için yüksek esneklik ve sızdırmazlık sunan özel kalıp silikon ve kauçuk diyaframlar.",
-        },
-        {
-          cat: "vib",
-          img: "/assets/products/white-background/coupling.webp",
-          mat: "NBR · PU · NR",
-          title: "Pimli, Fıçı & Yıldız Kaplinler",
-          desc: "Pompa, kompresör ve ağır tahrik gruplarında tork aktarımını koruyan aşınmaya dayanıklı pimli, fıçı ve yıldız kaplin lastikleri.",
-        },
-        {
-          cat: "seal",
-          img: "/assets/products/white-background/oil-seal.webp",
-          mat: "PU · FKM · NBR",
-          title: "NBR & Poliüretan Keçeler / Yağ Keçeleri",
-          desc: "Döner ve doğrusal hidrolik millerde yüksek aşınma, yırtılma ve ekstrüzyon direnci sunan NBR ve döküm poliüretan keçeler.",
-        },
-        {
-          cat: "pu",
-          img: "/assets/products/white-background/wheel-roller.webp",
-          mat: "PU · NBR · EPDM + Çelik / Al",
-          title: "Tekerlek ve Merdane Kaplama",
-          desc: "Ağır yük, forklift ve konveyör hatları için metal göbekli döküm poliüretan tekerlekler ile yüksek aşınma dirençli kauçuk kaplı merdaneler.",
-        },
-        {
-          cat: "vib",
-          img: "/assets/products/white-background/rubber-metal.webp",
-          mat: "NBR · PU · NR + Çelik / Al",
-          title: "Kauçuk-Metal Bağlı Burç ve Parçalar",
-          desc: "Yüksek yapışma dayanımlı vulkanizasyon ile çelik veya alüminyum çekirdeğe bağlı kompozit burç ve bağlantı parçaları.",
-        },
-        {
-          cat: "profile",
-          img: "/assets/products/white-background/extrusion.webp",
-          mat: "EPDM · CR · VMQ",
-          title: "Ekstrüzyon Profilleri ve Fitiller",
-          desc: "Kabin, kapak, gemi ve endüstriyel muhafazalar için özel kesitli sürekli ekstrüzyon profilleri.",
-        },
-        {
-          cat: "profile",
-          img: "/assets/products/white-background/cable-grommet.webp",
-          mat: "EPDM · NBR · CR · VMQ",
-          title: "Kablo Geçit Lastikleri & Kelepçeleri",
-          desc: "Elektrik panoları, makina gövdeleri ve araç tesisatları için IP sızdırmaz kademeli, çok delikli kablo geçit lastikleri ve kauçuk kablo kelepçeleri.",
-        },
-        {
-          cat: "vib",
-          img: "/assets/products/white-background/rubber-metal-2.webp",
-          mat: "Özel Çelik / Al · Elastomer",
-          title: "Talaşlı İmalat ve Özel Metal-Elastomer Grupları",
-          desc: "CNC işleme ve kauçuk kaplamayı tek süreçte birleştiren montaja hazır mühendislik alt grupları.",
-        },
-      ],
       elastomersTitle: "Kullandığımız Elastomer Grupları",
       elastomers: [
         {
@@ -641,11 +498,9 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
     },
     contactPage: {
       breadcrumb: "İletişim",
-      kicker: "MÜHENDİSLİK & TEKLİF İLETİŞİMİ",
       h1Lead: "Projenizi ",
       h1Strong: "Konuşalım.",
       lead: "Teknik resminizi (PDF, STEP, DXF), çalışma koşullarınızı veya numune bilginizi paylaşın; mühendislik ekibimiz ön değerlendirme ve teklif çalışmasıyla dönüş yapsın.",
-      formKicker: "TEKLİF & BİLGİ TALEBİ",
       formTitle: "Bize Yazın",
       formSub:
         "Sıcaklık, akışkan, basınç, adet veya mevcut parça bilgisini eklemeniz ön değerlendirmeyi hızlandırır.",
@@ -678,8 +533,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "Parça türü, çalışma sıcaklığı, temas eden akışkan, tahmini adet veya sorularınız...",
       sla: "1 iş günü içinde dönüş",
       submit: "Teklif Talebi Gönder",
-      directKicker: "DOĞRUDAN İLETİŞİM",
-      directTitle: "Hızlı Ulaşım",
       chanMob: "MOBİL / WHATSAPP",
       chanPlant: "SABİT HAT",
       chanMail: "E-POSTA (CAD / STEP / PDF)",
@@ -756,10 +609,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       langButtonAriaLabel: "Language selection",
       langMenuAriaLabel: "Language options",
       navCta: "Request Quote",
-      quickContactAriaLabel: "Quick contact",
-      barCall: "Call",
-      barMail: "Email",
-      barQuote: "Get a Quote",
       close: "Close",
     },
     cta: {
@@ -789,7 +638,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       heroH1Sub: "Your Partner in Custom Elastomers.",
       heroLead: "Flawless sealing at critical points.",
       heroQuote: "Get a Quote",
-      heroCall: "Call Now",
       combAriaLabel: "Sector selection",
       combCells: [
         "Aerospace",
@@ -817,41 +665,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "Polyurethane (PU)",
         "Fluorosilicone (FVMQ)",
       ],
-      products: [
-        {
-          title: "Valve Gaskets & O-Rings",
-          desc: "High compression-set recovery Viton (FKM), Silicone (VMQ), EPDM, and NBR valve gaskets and O-rings for DN40–DN1200 process and marine lines.",
-        },
-        {
-          title: "Anti-Vibration & Conical Mounts",
-          desc: "Axial and radial shock-absorbing rubber-to-metal bonded cylindrical and conical mounts for generators, marine engines, and heavy equipment.",
-        },
-        {
-          title: "Silicone & Rubber Diaphragms",
-          desc: "Custom-molded silicone and rubber diaphragms delivering high flexibility and tight sealing for regulators, pumps, and industrial valves.",
-        },
-        {
-          title: "Pin, Barrel & Star Couplings",
-          desc: "Wear-resistant pin, barrel, and star flexible coupling inserts and bushings protecting torque transmission in pumps and heavy drives.",
-        },
-        {
-          title: "NBR & Polyurethane Seals",
-          desc: "High tear-strength NBR seals, cast polyurethane hydraulic seals, and custom O-rings for high-pressure systems.",
-        },
-        {
-          title: "PU Wheels & Rubber Rollers",
-          desc: "Heavy-duty cast polyurethane load wheels with steel/aluminum hubs and wear-resistant rubber-coated industrial rollers.",
-        },
-        {
-          title: "Rubber-to-Metal Bonding",
-          desc: "Single-piece vulcanization of grit-blasted and dual-primed steel, stainless, or aluminum inserts with elastomers.",
-        },
-        {
-          title: "Custom Projects & Reverse Eng.",
-          desc: "CMM scanning from your physical sample, steel mold design, first-article inspection, and repeatable series production.",
-        },
-      ],
-      accentSteps: ["Sample / Drawing", "CMM Scan & CAD", "Tooling & Series"],
       prodCardCta: "Request a Project Quote",
       modalMatLabel: "ELASTOMER FAMILY",
       modalScopeLabel: "MANUFACTURING SCOPE",
@@ -977,7 +790,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       breadcrumb: "About Us",
       lead: "At MNS Kauçuk ve Makina, we control every stage from sample analysis and 3D CAD reconstruction to in-house CNC tooling and 3D CMM-verified series production.",
       founder: {
-        eyebrow: "FOUNDER · MNS KAUÇUK",
         title: "40 years of manufacturing heritage, next-generation vision.",
         name: "Munise Aktağ",
         role: "Founder / General Manager",
@@ -993,22 +805,18 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "By keeping our CNC mold shop, metal machining, and 3D CMM inspection in-house, we eliminate multi-vendor handoffs and tolerance drift — taking even worn, undocumented samples cleanly into series production.",
       pillars: [
         {
-          kicker: "01 · REVERSE ENGINEERING",
           title: "CMM Scanning & 3D CAD",
           desc: "Undocumented or worn parts are scanned via 3D CMM and reconstructed into production-ready 3D CAD.",
         },
         {
-          kicker: "02 · CNC TOOLING",
           title: "In-House Mold Making",
           desc: "Precision steel molds and bonded metal inserts are machined in-house with full tolerance accountability.",
         },
         {
-          kicker: "03 · ELASTOMER MOLDING",
           title: "Compression, PU & Extrusion",
           desc: "Flexible lines across EPDM, NBR, FKM, VMQ, and polyurethane from first prototype to series volumes.",
         },
         {
-          kicker: "04 · QUALITY ASSURANCE",
           title: "Traceable Inspection",
           desc: "First-article inspection, Shore A hardness verification, and periodic CMM checks on every batch.",
         },
@@ -1038,78 +846,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         { key: "profile", label: "Profiles & Cables" },
       ],
       ctaLabel: "Request quote →",
-      items: [
-        {
-          cat: "seal",
-          img: "/assets/products/white-background/oring.webp",
-          mat: "FKM · VMQ · EPDM · NBR",
-          title: "Valve Gaskets, O-Rings & Seals",
-          desc: "Precision-molded Viton (FKM), Silicone (VMQ), EPDM, and NBR valve gaskets and seals for hydraulic, pneumatic, and process lines.",
-        },
-        {
-          cat: "vib",
-          img: "/assets/products/white-background/vibration.webp",
-          mat: "NR · CR · SBR",
-          title: "Anti-Vibration & Conical Mounts",
-          desc: "Dynamic axial and radial load-damping cylindrical and conical mounts for heavy machinery, generators, and industrial frames.",
-        },
-        {
-          cat: "seal",
-          img: "/assets/products/white-background/diaphragm.webp",
-          mat: "VMQ · EPDM · NBR",
-          title: "Silicone & Rubber Diaphragms",
-          desc: "Custom-molded silicone and rubber diaphragms delivering high flexibility and tight sealing for regulators, pumps, and industrial valves.",
-        },
-        {
-          cat: "vib",
-          img: "/assets/products/white-background/coupling.webp",
-          mat: "NBR · PU · NR",
-          title: "Pin, Barrel & Star Couplings",
-          desc: "Wear-resistant pin, barrel, and spider flexible coupling inserts protecting torque transmission in pumps, compressors, and heavy drives.",
-        },
-        {
-          cat: "seal",
-          img: "/assets/products/white-background/oil-seal.webp",
-          mat: "PU · FKM · NBR",
-          title: "NBR & Polyurethane Oil Seals",
-          desc: "High-wear, tear- and extrusion-resistant NBR and cast polyurethane sealing elements for rotary and reciprocating hydraulic shafts.",
-        },
-        {
-          cat: "pu",
-          img: "/assets/products/white-background/wheel-roller.webp",
-          mat: "PU · NBR · EPDM + Steel / Al",
-          title: "PU Wheels & Rubber-Coated Rollers",
-          desc: "Heavy-duty cast polyurethane load wheels with metal hubs and wear-resistant rubber-coated industrial rollers for conveyor and handling lines.",
-        },
-        {
-          cat: "vib",
-          img: "/assets/products/white-background/rubber-metal.webp",
-          mat: "NBR · PU · NR + Steel / Al",
-          title: "Rubber-to-Metal Bonded Components",
-          desc: "High-adhesion vulcanized assemblies bonded to precision-machined steel or aluminum inserts.",
-        },
-        {
-          cat: "profile",
-          img: "/assets/products/white-background/extrusion.webp",
-          mat: "EPDM · CR · VMQ",
-          title: "Extruded Profiles & Sealing Strips",
-          desc: "Continuous custom-section profiles for enclosures, marine hatches, cabins, and industrial doors.",
-        },
-        {
-          cat: "profile",
-          img: "/assets/products/white-background/cable-grommet.webp",
-          mat: "EPDM · NBR · CR · VMQ",
-          title: "Cable Grommets & Rubber Clamps",
-          desc: "Stepped membrane grommets, multi-hole cable entry seals, and heavy-duty rubber cable clamps providing tight IP protection for panels and machinery.",
-        },
-        {
-          cat: "vib",
-          img: "/assets/products/white-background/rubber-metal-2.webp",
-          mat: "Custom Steel / Al · Elastomer",
-          title: "Machined Metal-Elastomer Assemblies",
-          desc: "Ready-to-install sub-assemblies combining in-house CNC metal machining and elastomer overmolding.",
-        },
-      ],
       elastomersTitle: "Elastomer Families We Process",
       elastomers: [
         {
@@ -1151,11 +887,9 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
     },
     contactPage: {
       breadcrumb: "Contact",
-      kicker: "ENGINEERING & RFQ CONTACT",
       h1Lead: "Let’s Discuss ",
       h1Strong: "Your Project.",
       lead: "Share your technical drawing (PDF, STEP, DXF), operating conditions, or sample details; our engineering team will respond with an initial assessment and quote.",
-      formKicker: "QUOTE & INQUIRY FORM",
       formTitle: "Send Us a Message",
       formSub:
         "Including temperature, fluid, pressure, batch size, or existing part details helps us evaluate faster.",
@@ -1188,8 +922,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "Part type, operating temperature, fluid media, estimated quantity, or your questions...",
       sla: "Response within 1 business day",
       submit: "Send Quote Request",
-      directKicker: "DIRECT CHANNELS",
-      directTitle: "Reach Us Directly",
       chanMob: "MOBILE / WHATSAPP",
       chanPlant: "LANDLINE",
       chanMail: "EMAIL (CAD / STEP / PDF)",
@@ -1266,10 +998,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       langButtonAriaLabel: "Sprachauswahl",
       langMenuAriaLabel: "Sprachoptionen",
       navCta: "Angebot anfordern",
-      quickContactAriaLabel: "Schnellkontakt",
-      barCall: "Anrufen",
-      barMail: "E-Mail",
-      barQuote: "Angebot",
       close: "Schließen",
     },
     cta: {
@@ -1300,7 +1028,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       heroH1Sub: "Ihr Partner für Spezial-Elastomere.",
       heroLead: "Perfekte Abdichtung an kritischen Stellen.",
       heroQuote: "Angebot anfordern",
-      heroCall: "Jetzt anrufen",
       combAriaLabel: "Branchenauswahl",
       combCells: [
         "Luftfahrt",
@@ -1327,45 +1054,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "Neopren (CR)",
         "Polyurethan (PU)",
         "Fluorsilikon (FVMQ)",
-      ],
-      products: [
-        {
-          title: "Ventildichtungen & O-Ringe",
-          desc: "Viton- (FKM), Silikon- (VMQ), EPDM- und NBR-Ventildichtungen sowie O-Ringe mit hoher Rückstellkraft für Prozess- und Schiffsarmaturen.",
-        },
-        {
-          title: "Schwingungs- & Konuslager",
-          desc: "Axial und radial schockabsorbierende Gummi-Metall-Verbindungen und Konuslager für Generatoren, Schiffsmotoren und Schwermaschinen.",
-        },
-        {
-          title: "Silikon- & Gummimembranen",
-          desc: "Kundenspezifisch geformte Silikon- und Gummimembranen mit hoher Flexibilität und Dichtheit für Regler, Pumpen und Industrieventile.",
-        },
-        {
-          title: "Bolzen-, Fass- & Sternkupplungen",
-          desc: "Verschleißfeste Bolzen-, Fass- und Sternkupplungselemente sowie Buchsen zur sicheren Drehmomentübertragung in Pumpen und Antrieben.",
-        },
-        {
-          title: "NBR- & Polyurethan-Dichtungen",
-          desc: "Weiterreißfeste NBR-Dichtungen, gegossene Polyurethan-Hydraulikdichtungen und Sonder-O-Ringe für Hochdrucksysteme.",
-        },
-        {
-          title: "PU-Räder & Gummiwalzen",
-          desc: "Schwerlast-Polyurethanräder mit Stahl-/Alu-Kern sowie verschleißfeste gummibeschichtete Industriewalzen für Förder- und Produktionslinien.",
-        },
-        {
-          title: "Gummi-Metall-Verbindungen",
-          desc: "Einstückige Vulkanisation gestrahlter und zweifach grundierter Stahl-, Edelstahl- oder Aluminium-Einlegeteile.",
-        },
-        {
-          title: "Sonderprojekte & Reverse Eng.",
-          desc: "CMM-Vermessung Ihres Musters, Stahlformkonstruktion, Erstmusterprüfung und wiederholbare Serienfertigung.",
-        },
-      ],
-      accentSteps: [
-        "Muster / Zeichnung",
-        "CMM-Scan & CAD",
-        "Werkzeug & Serie",
       ],
       prodCardCta: "Projektangebot anfordern",
       modalMatLabel: "ELASTOMERGRUPPE",
@@ -1492,7 +1180,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       breadcrumb: "Über uns",
       lead: "Bei MNS Kauçuk ve Makina steuern wir den gesamten Weg — von der Musteranalyse über 3D-CAD und eigenen CNC-Formenbau bis zur CMM-geprüften Serienfertigung.",
       founder: {
-        eyebrow: "GRÜNDERIN · MNS KAUÇUK",
         title: "40 Jahre Fertigungserfahrung, moderne Produktionsvision.",
         name: "Munise Aktağ",
         role: "Gründerin / Geschäftsführerin",
@@ -1508,22 +1195,18 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "Da wir Formenbau, Metallbearbeitung und 3D-CMM-Prüfung im eigenen Haus bündeln, vermeiden wir Schnittstellenverluste und überführen selbst zeichnungslose Muster schnell in die Serie.",
       pillars: [
         {
-          kicker: "01 · REVERSE ENGINEERING",
           title: "CMM-Scan & 3D-CAD",
           desc: "Zeichnungslose oder verschlissene Muster werden per 3D CMM erfasst und in fertigungsreife 3D-CAD-Daten überführt.",
         },
         {
-          kicker: "02 · CNC-FORMENBAU",
           title: "Eigener Werkzeugbau",
           desc: "Präzisionsformen und Metall-Einlegeteile fertigen wir auf eigenen CNC-Bearbeitungszentren.",
         },
         {
-          kicker: "03 · ELASTOMERFERTIGUNG",
           title: "Pressen, Guss & Extrusion",
           desc: "Flexible Linien für EPDM, NBR, FKM, VMQ und Polyurethan vom Prototyp bis zur Serienproduktion.",
         },
         {
-          kicker: "04 · QUALITÄTSSICHERUNG",
           title: "Rückverfolgbare Prüfung",
           desc: "Erstmusterprüfung, Shore-A-Härteprüfung und serienbegleitende CMM-Messberichte.",
         },
@@ -1553,78 +1236,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         { key: "profile", label: "Profile & Kabel" },
       ],
       ctaLabel: "Angebot anfordern →",
-      items: [
-        {
-          cat: "seal",
-          img: "/assets/products/white-background/oring.webp",
-          mat: "FKM · VMQ · EPDM · NBR",
-          title: "Ventildichtungen, O-Ringe & Dichtelemente",
-          desc: "Präzisionsdichtungen aus Viton (FKM), Silikon (VMQ), EPDM und NBR für Hydraulik-, Pneumatik- und Prozessanlagen.",
-        },
-        {
-          cat: "vib",
-          img: "/assets/products/white-background/vibration.webp",
-          mat: "NR · CR · SBR",
-          title: "Schwingungs- & Konuslager",
-          desc: "Dynamische Schwingungs-, Stoß- und Konuslager für Schwermaschinen, Aggregate und Fahrzeugrahmen.",
-        },
-        {
-          cat: "seal",
-          img: "/assets/products/white-background/diaphragm.webp",
-          mat: "VMQ · EPDM · NBR",
-          title: "Silikon- & Gummimembranen",
-          desc: "Kundenspezifisch geformte Silikon- und Gummimembranen mit hoher Flexibilität und Dichtheit für Regler, Pumpen und Industrieventile.",
-        },
-        {
-          cat: "vib",
-          img: "/assets/products/white-background/coupling.webp",
-          mat: "NBR · PU · NR",
-          title: "Bolzen-, Fass- & Sternkupplungen",
-          desc: "Verschleißfeste Bolzen-, Fass- und Sternkupplungselemente zur sicheren Drehmomentübertragung in Pumpen und Antrieben.",
-        },
-        {
-          cat: "seal",
-          img: "/assets/products/white-background/oil-seal.webp",
-          mat: "PU · FKM · NBR",
-          title: "NBR- & Polyurethan-Wellendichtringe",
-          desc: "Hochverschleißfeste NBR- und Polyurethan-Dicht- sowie Abstreifelemente für rotierende und lineare Hydraulikwellen.",
-        },
-        {
-          cat: "pu",
-          img: "/assets/products/white-background/wheel-roller.webp",
-          mat: "PU · NBR · EPDM + Stahl / Al",
-          title: "PU-Räder & Gummiwalzen-Beschichtung",
-          desc: "Hochbelastbare Polyurethanräder mit Metallkern sowie verschleißfeste gummibeschichtete Industriewalzen für Förder- und Schwerlastanlagen.",
-        },
-        {
-          cat: "vib",
-          img: "/assets/products/white-background/rubber-metal.webp",
-          mat: "NBR · PU · NR + Stahl / Al",
-          title: "Gummi-Metall-Verbundteile",
-          desc: "Hochfeste Vulkanisationsverbindungen auf präzisionsgefertigten Stahl- oder Aluminiumkernen.",
-        },
-        {
-          cat: "profile",
-          img: "/assets/products/white-background/extrusion.webp",
-          mat: "EPDM · CR · VMQ",
-          title: "Extrusionsprofile & Dichtbänder",
-          desc: "Kundenspezifische Endlosprofile für Kabinen, Luken, Schaltschränke und Industriegehäuse.",
-        },
-        {
-          cat: "profile",
-          img: "/assets/products/white-background/cable-grommet.webp",
-          mat: "EPDM · NBR · CR · VMQ",
-          title: "Kabeldurchführungen & Gummischellen",
-          desc: "Stufen- und Mehrfach-Kabeldurchführungen sowie robuste Gummikabelschellen für zuverlässigen IP-Schutz in Schaltschränken und Maschinen.",
-        },
-        {
-          cat: "vib",
-          img: "/assets/products/white-background/rubber-metal-2.webp",
-          mat: "Sonderstahl / Al · Elastomer",
-          title: "CNC-Metall-Elastomer-Baugruppen",
-          desc: "Einbaufertige Baugruppen aus eigener CNC-Metallbearbeitung und Elastomer-Umspritzung.",
-        },
-      ],
       elastomersTitle: "Verarbeitete Elastomergruppen",
       elastomers: [
         {
@@ -1666,11 +1277,9 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
     },
     contactPage: {
       breadcrumb: "Kontakt",
-      kicker: "TECHNIK & ANGEBOTSANFRAGE",
       h1Lead: "Sprechen wir über ",
       h1Strong: "Ihr Projekt.",
       lead: "Senden Sie uns Ihre Zeichnung (PDF, STEP, DXF), Betriebsbedingungen oder Musterdaten; unser Ingenieurteam meldet sich mit einer ersten Bewertung und einem Angebot.",
-      formKicker: "ANGEBOTS- & KONTAKTFORMULAR",
       formTitle: "Schreiben Sie uns",
       formSub:
         "Angaben zu Temperatur, Medium, Druck, Stückzahl oder Muster beschleunigen die technische Prüfung.",
@@ -1703,8 +1312,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "Bauteilart, Betriebstemperatur, Medium, Stückzahl oder Ihre Fragen...",
       sla: "Rückmeldung innerhalb eines Werktags",
       submit: "Anfrage senden",
-      directKicker: "DIREKTER KONTAKT",
-      directTitle: "Schnell erreichbar",
       chanMob: "MOBIL / WHATSAPP",
       chanPlant: "FESTNETZ",
       chanMail: "E-MAIL (CAD / STEP / PDF)",

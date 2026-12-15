@@ -11,6 +11,25 @@ if (!fs.existsSync(outDir)) {
 // Prevent GitHub Pages Jekyll from ignoring _next/ static files
 fs.writeFileSync(path.join(outDir, ".nojekyll"), "");
 
+// Kök düzen tüm sayfaları lang="tr" ile üretir; İngilizce ve Almanca sayfaların
+// <html lang> değerini arama motorları ve ekran okuyucular için düzelt.
+for (const locale of ["en", "de"]) {
+  const dir = path.join(outDir, locale);
+  if (!fs.existsSync(dir)) continue;
+  const walk = (d) => {
+    for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
+      const full = path.join(d, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.endsWith(".html")) {
+        const html = fs.readFileSync(full, "utf8");
+        const updated = html.replace('<html lang="tr"', `<html lang="${locale}"`);
+        if (updated !== html) fs.writeFileSync(full, updated, "utf8");
+      }
+    }
+  };
+  walk(dir);
+}
+
 if (basePath) {
   const cssDir = path.join(outDir, "_next", "static", "css");
   if (fs.existsSync(cssDir)) {
