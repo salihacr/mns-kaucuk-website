@@ -245,14 +245,11 @@ export function ProductPortfolio({ locale }: { locale: Locale }) {
                   >
                     {renderProductBadge(i, locale)}
                   </div>
-                  <div className="cap-body">
+                  <div className="cap-body cap-body--simple">
                     <h3>{prod.title}</h3>
-                    <div className="cap-foot">
-                      <span className="mono cap-meta">{media.mat}</span>
-                      <span className="cap-go" aria-hidden="true">
-                        ↗
-                      </span>
-                    </div>
+                    <span className="cap-go" aria-hidden="true">
+                      ↗
+                    </span>
                   </div>
                 </article>
               );
@@ -291,14 +288,6 @@ export function ProductPortfolio({ locale }: { locale: Locale }) {
                     A–A
                   </text>
                 </svg>
-                <ol className="ac-steps mono">
-                  {home.accentSteps.map((step, i) => (
-                    <li key={step}>
-                      <span>{String(i + 1).padStart(2, "0")}</span>
-                      {step}
-                    </li>
-                  ))}
-                </ol>
               </div>
               <div className="cap-body">
                 <h3>{home.products[7].title}</h3>

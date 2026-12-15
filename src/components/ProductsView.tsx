@@ -199,16 +199,6 @@ export function ProductsView({ locale }: { locale: Locale }) {
                   </div>
                   <h3>{customProject.title}</h3>
                   <p>{customProject.desc}</p>
-                  <ol className="prd-custom__steps">
-                    {home.accentSteps.map((step, i) => (
-                      <li key={step}>
-                        <span className="mono">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        <span>{step}</span>
-                      </li>
-                    ))}
-                  </ol>
                   <div className="prd-custom__actions">
                     <Link className="btn btn-gold" href={contactHref}>
                       {home.prodCardCta}

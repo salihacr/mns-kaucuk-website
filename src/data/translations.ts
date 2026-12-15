@@ -215,10 +215,10 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       siteName: "MNS Kauçuk ve Makina",
       homeTitle: "MNS Kauçuk ve Makina | Özel Elastomer & Kauçuk Parça Üretimi",
       homeDescription:
-        "Numuneden seri üretime; kendi CNC kalıphanemiz ve Mitutoyo CMM ölçümüyle havacılık, savunma ve ağır sanayi için özel kauçuk ve poliüretan parçalar.",
+        "Numuneden seri üretime; kendi CNC kalıphanemiz ve 3D CMM ölçümüyle havacılık, savunma ve ağır sanayi için özel kauçuk ve poliüretan parçalar.",
       aboutTitle: "Hakkımızda | MNS Kauçuk ve Makina",
       aboutDescription:
-        "MNS Kauçuk ve Makina — Tuzla / İstanbul tesisinde CNC kalıphane, Mitutoyo CMM ölçüm ve özel elastomer üretimi.",
+        "MNS Kauçuk ve Makina — Tuzla / İstanbul tesisinde CNC kalıphane, 3D CMM ölçüm ve özel elastomer üretimi.",
       productsTitle: "Ürünler | MNS Kauçuk ve Makina",
       productsDescription:
         "Özel kauçuk contalar, O-ringler, titreşim takozları, körükler, kauçuk-metal parçalar, yağ keçeleri ve poliüretan üretimi.",
@@ -292,7 +292,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       prodH2Strong: "Portföyü",
       prodSub:
         "Sekiz ana ürün ailesinde, bünyemizde işlenen çelik kalıplar ve sekiz elastomer malzeme grubuyla numuneden seri üretime özel imalat.",
-      matTitle: "8 Elastomer Malzeme Grubu",
+      matTitle: "9 Elastomer Malzeme Grubu",
       matList: [
         "EPDM",
         "NBR",
@@ -302,6 +302,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "Viton (FKM)",
         "Neopren (CR)",
         "Poliüretan (PU)",
+        "Florosilikon (FVMQ)",
       ],
       products: [
         {
@@ -352,7 +353,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       procH2Lead: "Çalışma ",
       procH2Strong: "Süreci",
       procSub:
-        "Her özel elastomer projesi, CNC kalıphanemizden Mitutoyo CMM ölçüm laboratuvarımıza kadar altı kontrollü adım ve onay noktasıyla ilerler.",
+        "Her özel elastomer projesi, CNC kalıphanemizden 3D CMM ölçüm laboratuvarımıza kadar altı kontrollü adım ve onay noktasıyla ilerler.",
       procAriaLabel: "6 adımlık çalışma süreci",
       procPrevAria: "Önceki adım",
       procNextAria: "Sonraki adım",
@@ -373,7 +374,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           title: "Tersine Mühendislik",
           gateMini: "Ölçü & geometri onayı",
           description:
-            "Teknik resmi bulunmayan fiziksel numuneden Mitutoyo CMM ile hassas ölçü alınır ve üretime hazır 3D CAD geometrisi oluşturulur.",
+            "Teknik resmi bulunmayan fiziksel numuneden 3D CMM ile hassas ölçü alınır ve üretime hazır 3D CAD geometrisi oluşturulur.",
           output: "3D CAD ve ölçüm modeli",
           gate: "Ölçü ve geometri onayı",
         },
@@ -409,7 +410,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           title: "CMM Kontrol & Raporlu Teslim",
           gateMini: "Son kalite & sevk onayı",
           description:
-            "Mitutoyo CMM (MCOSMOS) boyutsal doğrulama, kalibreli Shore sertlik testi ve parti izlenebilirlik kaydıyla raporlu sevkiyat yapılır.",
+            "3D CMM boyutsal doğrulama, kalibreli Shore sertlik testi ve parti izlenebilirlik kaydıyla raporlu sevkiyat yapılır.",
           output: "CMM + Shore ölçüm raporu",
           gate: "Son kalite ve sevk onayı",
         },
@@ -467,7 +468,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       breadcrumb: "Hakkımızda",
       h1Lead: "Tek Çatı Altında ",
       h1Strong: "Elastomer Mühendisliği.",
-      lead: "MNS Kauçuk ve Makina olarak; numune analizinden 3D CAD modellemeye, kurum içi CNC kalıphaneden Mitutoyo CMM ölçüm onaylı seri üretime kadar tüm süreci tek merkezden yönetiyoruz.",
+      lead: "MNS Kauçuk ve Makina olarak; numune analizinden 3D CAD modellemeye, kurum içi CNC kalıphaneden 3D CMM ölçüm onaylı seri üretime kadar tüm süreci tek merkezden yönetiyoruz.",
       founder: {
         eyebrow: "KURUCU · MNS KAUÇUK",
         title: "40 yıllık üretim birikimi, yeni nesil üretim vizyonu.",
@@ -489,13 +490,13 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       storyH2Strong: "Tam Kontrol.",
       storyParagraphs: [
         "Özel kauçuk ve poliüretan parça üretiminde kalite yalnızca pres aşamasında belirlenmez; malzeme seçimi, çekme payı hesabı, CNC kalıp işçiliği ve ölçüm doğrulaması bir bütün olarak yönetildiğinde tekrarlanabilir sonuç alınır.",
-        "Kalıphanemizi, talaşlı imalat parkurumuzu ve Mitutoyo CMM kalite kontrol altyapımızı kendi bünyemizde tutarak tedarik zincirindeki aracı kopuklukları ortadan kaldırıyoruz. Bu sayede teknik resmi bulunmayan aşınmış bir numuneden bile kısa sürede seri üretime hazır parçalar üretiyoruz.",
+        "Kalıphanemizi, talaşlı imalat parkurumuzu ve 3D CMM kalite kontrol altyapımızı kendi bünyemizde tutarak tedarik zincirindeki aracı kopuklukları ortadan kaldırıyoruz. Bu sayede teknik resmi bulunmayan aşınmış bir numuneden bile kısa sürede seri üretime hazır parçalar üretiyoruz.",
       ],
       pillars: [
         {
           kicker: "01 · TERSİNE MÜHENDİSLİK",
           title: "CMM Tarama & 3D CAD",
-          desc: "Teknik resmi bulunmayan parçalar Mitutoyo CMM ile ölçülerek üretime uygun 3D CAD geometrisine dönüştürülür.",
+          desc: "Teknik resmi bulunmayan parçalar 3D CMM ile ölçülerek üretime uygun 3D CAD geometrisine dönüştürülür.",
         },
         {
           kicker: "02 · CNC KALIPHANE",
@@ -637,6 +638,11 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           desc: "Geniş sıcaklık aralığı, ozon direnci ve gıda/medikal uygulamalar.",
         },
         {
+          name: "FVMQ (Florosilikon)",
+          temp: "−60 / +200 °C",
+          desc: "Havacılık yakıtları, yağlar, solventler ve aşırı sıcaklık ortamlarında üstün dayanım.",
+        },
+        {
           name: "PU (Poliüretan)",
           temp: "−30 / +80 °C",
           desc: "Üstün aşınma, yırtılma ve yüksek dinamik basınç dayanımı.",
@@ -724,10 +730,10 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       homeTitle:
         "MNS Rubber & Machinery | Custom Elastomer & Rubber Parts Manufacturing",
       homeDescription:
-        "From sample to series production: custom rubber and polyurethane parts for aerospace, defense and heavy industry, backed by our in-house CNC mold shop and Mitutoyo CMM metrology.",
+        "From sample to series production: custom rubber and polyurethane parts for aerospace, defense and heavy industry, backed by our in-house CNC mold shop and 3D CMM metrology.",
       aboutTitle: "About Us | MNS Rubber & Machinery",
       aboutDescription:
-        "MNS Rubber & Machinery — integrated CNC mold shop, Mitutoyo CMM metrology, and custom elastomer production in Tuzla / Istanbul.",
+        "MNS Rubber & Machinery — integrated CNC mold shop, 3D CMM metrology, and custom elastomer production in Tuzla / Istanbul.",
       productsTitle: "Products | MNS Rubber & Machinery",
       productsDescription:
         "Custom rubber seals, O-rings, anti-vibration mounts, bellows, rubber-to-metal bonded parts, oil seals, and polyurethane components.",
@@ -801,7 +807,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       prodH2Strong: "Portfolio",
       prodSub:
         "Custom manufacturing from prototype to series across eight product families with in-house machined steel molds and eight elastomer compound groups.",
-      matTitle: "8 Elastomer Compound Families",
+      matTitle: "9 Elastomer Compound Families",
       matList: [
         "EPDM",
         "NBR",
@@ -811,6 +817,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "Viton (FKM)",
         "Neoprene (CR)",
         "Polyurethane (PU)",
+        "Fluorosilicone (FVMQ)",
       ],
       products: [
         {
@@ -857,7 +864,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       procH2Lead: "Engineering ",
       procH2Strong: "Process",
       procSub:
-        "Every custom elastomer project progresses through six controlled gates from our CNC toolroom to our Mitutoyo CMM inspection lab.",
+        "Every custom elastomer project progresses through six controlled gates from our CNC toolroom to our 3D CMM system inspection lab.",
       procAriaLabel: "6-step engineering process",
       procPrevAria: "Previous step",
       procNextAria: "Next step",
@@ -878,7 +885,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           title: "Reverse Engineering",
           gateMini: "Geometry approval",
           description:
-            "Physical samples without drawings are accurately scanned on our Mitutoyo CMM to generate production-ready 3D CAD geometry.",
+            "Physical samples without drawings are accurately scanned via 3D CMM to generate production-ready 3D CAD geometry.",
           output: "3D CAD & scan model",
           gate: "Dimensional & geometry approval",
         },
@@ -914,7 +921,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           title: "CMM Inspection & Delivery",
           gateMini: "Final quality release",
           description:
-            "Batch-traceable shipments are delivered with Mitutoyo CMM (MCOSMOS) dimensional reports and calibrated Shore hardness verification.",
+            "Batch-traceable shipments are delivered with 3D CMM dimensional reports and calibrated Shore hardness verification.",
           output: "CMM + Shore test report",
           gate: "Final quality & dispatch release",
         },
@@ -972,7 +979,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       breadcrumb: "About Us",
       h1Lead: "Elastomer Engineering ",
       h1Strong: "Under One Roof.",
-      lead: "At MNS Rubber & Machinery, we control every stage from sample analysis and 3D CAD reconstruction to in-house CNC tooling and Mitutoyo CMM-verified series production.",
+      lead: "At MNS Rubber & Machinery, we control every stage from sample analysis and 3D CAD reconstruction to in-house CNC tooling and 3D CMM-verified series production.",
       founder: {
         eyebrow: "FOUNDER · MNS RUBBER",
         title: "40 years of manufacturing heritage, next-generation vision.",
@@ -994,13 +1001,13 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       storyH2Strong: "Tooling to Series.",
       storyParagraphs: [
         "In custom rubber and polyurethane manufacturing, repeatable precision is never achieved at the press alone. Compound selection, shrinkage compensation, steel mold accuracy, and dimensional inspection must work as one continuous loop.",
-        "By keeping our CNC mold shop, metal machining, and Mitutoyo CMM inspection in-house, we eliminate multi-vendor handoffs and tolerance drift — taking even worn, undocumented samples cleanly into series production.",
+        "By keeping our CNC mold shop, metal machining, and 3D CMM inspection in-house, we eliminate multi-vendor handoffs and tolerance drift — taking even worn, undocumented samples cleanly into series production.",
       ],
       pillars: [
         {
           kicker: "01 · REVERSE ENGINEERING",
           title: "CMM Scanning & 3D CAD",
-          desc: "Undocumented or worn parts are scanned on our Mitutoyo CMM and reconstructed into production-ready 3D CAD.",
+          desc: "Undocumented or worn parts are scanned via 3D CMM and reconstructed into production-ready 3D CAD.",
         },
         {
           kicker: "02 · CNC TOOLING",
@@ -1142,6 +1149,11 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           desc: "Wide thermal range, ozone stability, and food/medical grade options.",
         },
         {
+          name: "FVMQ (Fluorosilicone)",
+          temp: "−60 / +200 °C",
+          desc: "Superior resistance to aviation fuels, oils, solvents, and extreme thermal ranges.",
+        },
+        {
           name: "PU (Polyurethane)",
           temp: "−30 / +80 °C",
           desc: "Superior abrasion, tear resistance, and high dynamic pressure capability.",
@@ -1229,10 +1241,10 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       homeTitle:
         "MNS Kautschuk & Maschinenbau | Spezial-Elastomere & Gummiformteile",
       homeDescription:
-        "Vom Muster zur Serie: kundenspezifische Kautschuk- und Polyurethanteile für Luftfahrt, Verteidigung und Schwerindustrie – mit eigenem CNC-Formenbau und Mitutoyo-CMM-Messtechnik.",
+        "Vom Muster zur Serie: kundenspezifische Kautschuk- und Polyurethanteile für Luftfahrt, Verteidigung und Schwerindustrie – mit eigenem CNC-Formenbau und 3D-CMM-Messtechnik.",
       aboutTitle: "Über uns | MNS Kautschuk & Maschinenbau",
       aboutDescription:
-        "MNS Kautschuk & Maschinenbau — eigener CNC-Formenbau, Mitutoyo CMM Messtechnik und kundenspezifische Elastomerfertigung in Tuzla / Istanbul.",
+        "MNS Kautschuk & Maschinenbau — eigener CNC-Formenbau, 3D CMM Messtechnik und kundenspezifische Elastomerfertigung in Tuzla / Istanbul.",
       productsTitle: "Produkte | MNS Kautschuk & Maschinenbau",
       productsDescription:
         "Kundenspezifische Gummidichtungen, O-Ringe, Schwingungsdämpfer, Faltenbälge, Gummi-Metall-Teile, Wellendichtringe und Polyurethan.",
@@ -1307,7 +1319,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       prodH2Strong: "portfolio",
       prodSub:
         "Sonderfertigung vom Prototyp bis zur Serie in acht Produktfamilien mit eigengefertigten Stahlformen und acht Elastomergruppen.",
-      matTitle: "8 Elastomer-Werkstoffgruppen",
+      matTitle: "9 Elastomer-Werkstoffgruppen",
       matList: [
         "EPDM",
         "NBR",
@@ -1317,6 +1329,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "Viton (FKM)",
         "Neopren (CR)",
         "Polyurethan (PU)",
+        "Fluorsilikon (FVMQ)",
       ],
       products: [
         {
@@ -1367,7 +1380,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       procH2Lead: "Fertigungs",
       procH2Strong: "prozess",
       procSub:
-        "Jedes Sonderprojekt durchläuft sechs definierte Prüfstufen – vom eigenen CNC-Formenbau bis zum Mitutoyo-CMM-Messlabor.",
+        "Jedes Sonderprojekt durchläuft sechs definierte Prüfstufen – vom eigenen CNC-Formenbau bis zum 3D-CMM-Messlabor.",
       procAriaLabel: "6-stufiger Fertigungsprozess",
       procPrevAria: "Vorheriger Schritt",
       procNextAria: "Nächster Schritt",
@@ -1388,7 +1401,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           title: "Reverse Engineering",
           gateMini: "Geometriefreigabe",
           description:
-            "Muster ohne Zeichnung werden per Mitutoyo CMM präzise erfasst und in fertigungsreife 3D-CAD-Daten überführt.",
+            "Muster ohne Zeichnung werden per 3D CMM präzise erfasst und in fertigungsreife 3D-CAD-Daten überführt.",
           output: "3D-CAD- & Messmodell",
           gate: "Maß- & Geometriefreigabe",
         },
@@ -1424,7 +1437,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           title: "CMM-Prüfung & Auslieferung",
           gateMini: "Endfreigabe",
           description:
-            "Chargenrückverfolgbare Lieferung inklusive Mitutoyo-CMM-Messbericht (MCOSMOS) und kalibrierter Shore-Härteprüfung.",
+            "Chargenrückverfolgbare Lieferung inklusive 3D-CMM-Messbericht und kalibrierter Shore-Härteprüfung.",
           output: "CMM- & Shore-Prüfbericht",
           gate: "Endkontrolle & Versandfreigabe",
         },
@@ -1504,13 +1517,13 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       storyH2Strong: "Werkzeug bis zur Serie.",
       storyParagraphs: [
         "Reproduzierbare Maßhaltigkeit bei Gummi- und Polyurethanbauteilen entsteht nicht erst in der Presse — Werkstoffwahl, Schwindungsausgleich, CNC-Formenbau und Messtechnik müssen nahtlos ineinandergreifen.",
-        "Da wir Formenbau, Metallbearbeitung und Mitutoyo-CMM-Prüfung im eigenen Haus bündeln, vermeiden wir Schnittstellenverluste und überführen selbst zeichnungslose Muster schnell in die Serie.",
+        "Da wir Formenbau, Metallbearbeitung und 3D-CMM-Prüfung im eigenen Haus bündeln, vermeiden wir Schnittstellenverluste und überführen selbst zeichnungslose Muster schnell in die Serie.",
       ],
       pillars: [
         {
           kicker: "01 · REVERSE ENGINEERING",
           title: "CMM-Scan & 3D-CAD",
-          desc: "Zeichnungslose oder verschlissene Muster werden per Mitutoyo CMM erfasst und in fertigungsreife 3D-CAD-Daten überführt.",
+          desc: "Zeichnungslose oder verschlissene Muster werden per 3D CMM erfasst und in fertigungsreife 3D-CAD-Daten überführt.",
         },
         {
           kicker: "02 · CNC-FORMENBAU",
@@ -1650,6 +1663,11 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           name: "VMQ (Silikon)",
           temp: "−60 / +200 °C",
           desc: "Weiter Temperaturbereich, Ozonstabilität und Lebensmittel-/Medizintechnik.",
+        },
+        {
+          name: "FVMQ (Fluorsilikon)",
+          temp: "−60 / +200 °C",
+          desc: "Hervorragende Beständigkeit gegen Flugkraftstoffe, Öle, Lösungsmittel und Extremtemperaturen.",
         },
         {
           name: "PU (Polyurethan)",

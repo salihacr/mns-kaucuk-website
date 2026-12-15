@@ -13,7 +13,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "MNS Kauçuk ve Makina | Özel Elastomer & Kauçuk Parça Üretimi",
   description:
-    "Numuneden seri üretime; kendi CNC kalıphanemiz ve Mitutoyo CMM ölçümüyle havacılık, savunma ve ağır sanayi için özel kauçuk ve poliüretan parçalar.",
+    "Numuneden seri üretime; kendi CNC kalıphanemiz ve 3D CMM ölçümüyle havacılık, savunma ve ağır sanayi için özel kauçuk ve poliüretan parçalar.",
   icons: {
     icon: {
       url: withBasePath("/assets/logos/mns/mns-emblem-gold.svg"),

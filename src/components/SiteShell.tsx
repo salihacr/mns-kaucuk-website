@@ -7,7 +7,7 @@ import { TRANSLATIONS } from "@/data/translations";
 import { SiteHeader } from "./SiteHeader";
 import { CtaBand } from "./CtaBand";
 import { SiteFooter } from "./SiteFooter";
-import { MobileBar } from "./MobileBar";
+import { WhatsAppFloat } from "./WhatsAppFloat";
 
 interface SiteShellProps {
   locale: Locale;
@@ -162,10 +162,6 @@ export function SiteShell({
           </linearGradient>
         </defs>
       </svg>
-      <a className="skip-link" href="#icerik">
-        {common.skipToContent}
-      </a>
-
       <SiteHeader
         locale={locale}
         activeNav={activeNav}
@@ -185,7 +181,7 @@ export function SiteShell({
         )}
       </main>
 
-      <MobileBar locale={locale} isContact={isContact} />
+      <WhatsAppFloat locale={locale} />
     </>
   );
 }
