@@ -870,8 +870,8 @@
       text-align: left; background: transparent; border: 0;
       border-bottom: 1px solid var(--bg-line);
       padding: clamp(11px, 2vh, 20px) 16px;
-      display: grid; grid-template-columns: 22px minmax(0, 1fr) auto;
-      align-items: center; gap: 12px; color: var(--ink);
+      display: grid; grid-template-columns: 26px minmax(0, 1fr) auto;
+      align-items: center; gap: 13px; color: var(--ink);
       transition: background 0.16s ease;
     }
     .p-tab:hover { background: var(--white); }
@@ -880,10 +880,10 @@
     }
     .p-ic {
       display: inline-flex; align-items: center; justify-content: center;
-      width: 22px; height: 22px; color: var(--gold-text); flex-shrink: 0;
+      width: 26px; height: 26px; color: var(--gold-text); flex-shrink: 0;
       transition: color 0.16s ease;
     }
-    .p-ic svg { width: 20px; height: 20px; display: block; }
+    .p-ic svg { width: 24px; height: 24px; display: block; }
     .p-tab[aria-selected="true"] .p-ic { color: var(--gold-hover); }
     .p-no { display: none; font-size: 0.72rem; font-weight: 600; color: var(--gold-text); }
     .p-tab[aria-selected="true"] .p-no { color: var(--gold-hover); }
@@ -906,12 +906,12 @@
       margin-bottom: 16px;
     }
     .proc-step__ic {
-      width: 44px; height: 44px; flex-shrink: 0;
+      width: 52px; height: 52px; flex-shrink: 0;
       display: inline-flex; align-items: center; justify-content: center;
       background: var(--paper); border: 1px solid var(--bg-line);
       color: var(--gold-text);
     }
-    .proc-step__ic svg { width: 24px; height: 24px; display: block; }
+    .proc-step__ic svg { width: 30px; height: 30px; display: block; }
     .proc-card h3 { margin: 0; font-size: 2.05rem; line-height: 1.13; }
     .proc-card p { margin: 0 0 28px; font-size: 1.08rem; color: var(--ink-body); line-height: 1.68; }
     /* Adım çıktısı / onay noktası — teknik resim antet tablosu gibi sade satırlar */

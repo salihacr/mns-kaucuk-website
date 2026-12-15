@@ -7,10 +7,10 @@ import { ArrowLeftIcon, ArrowRightIcon } from "./Icons";
 
 function ProcessStepIcon({ index }: { index: number }) {
   const common = {
-    viewBox: "0 0 24 24",
+    viewBox: "0 0 32 32",
     fill: "none",
     stroke: "currentColor",
-    strokeWidth: 1.55,
+    strokeWidth: 1.5,
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
     "aria-hidden": true as const,
@@ -18,65 +18,85 @@ function ProcessStepIcon({ index }: { index: number }) {
 
   switch (index) {
     case 0:
-      // 01: Teknik Resim / Numune İnceleme — teknik çizim + büyüteç/ölçüm
+      // 01: Teknik Resim / Numune İnceleme — antetli teknik çizim + hassas inceleme merceği
       return (
         <svg {...common}>
-          <path d="M5 3.5h9.5L19 8v12.5H5V3.5Z" />
-          <path d="M14.5 3.5V8H19" />
-          <circle cx="11.5" cy="13.5" r="2.75" />
-          <path d="M13.6 15.6 15.8 17.8" />
-          <path d="M8 8.5h4" />
+          <path d="M6 4h13l6 6v18H6V4Z" />
+          <path d="M19 4v6h6" />
+          <path d="M10 10h6M10 14h3.5" opacity="0.65" />
+          <circle
+            cx="16"
+            cy="19"
+            r="4.25"
+            fill="currentColor"
+            fillOpacity="0.14"
+          />
+          <path d="m19.1 22.1 3.1 3.1" strokeWidth="1.8" />
+          <path d="M14.5 19h3M16 17.5v3" strokeWidth="1.2" />
         </svg>
       );
     case 1:
-      // 02: Tersine Mühendislik — 3D CAD tel kafes + tarama ekseni
+      // 02: Tersine Mühendislik — 3D CAD izometrik katı model + tarama köşe kadrajı
       return (
         <svg {...common}>
-          <path d="M12 3.5 19.5 7.75v8.5L12 20.5l-7.5-4.25v-8.5L12 3.5Z" />
-          <path d="M12 12 19.5 7.75M12 12 4.5 7.75M12 12v8.5" />
-          <path d="M2.5 12h2M19.5 12h2" />
+          <path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M23 4h3.5A1.5 1.5 0 0 1 28 5.5V9M28 23v3.5a1.5 1.5 0 0 1-1.5 1.5H23M9 28H5.5A1.5 1.5 0 0 1 4 26.5V23" opacity="0.55" />
+          <path
+            d="M16 7.5 23.5 11.75 16 16 8.5 11.75 16 7.5Z"
+            fill="currentColor"
+            fillOpacity="0.16"
+          />
+          <path d="M16 7.5 23.5 11.75v8.5L16 24.5l-7.5-4.25v-8.5L16 7.5Z" />
+          <path d="M16 16v8.5M16 16l7.5-4.25M16 16l-7.5-4.25" />
         </svg>
       );
     case 2:
-      // 03: Kalıp Tasarımı — ayrım hattı + kalıp boşluğu kesiti
+      // 03: Kalıp Tasarımı — hassas çelik kalıp bloğu, kılavuz pimler ve içi şekilli kalıp gözü (CAD kesit)
       return (
         <svg {...common}>
-          <path d="M3.5 9.5h17v-4a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5.5v4Z" />
-          <path d="M3.5 14.5h17v4a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5v-4Z" />
-          <path d="M2.5 12h3M18.5 12h3M9 9.5v5M15 9.5v5" />
+          <path d="M5 13.5V6.5h22v7h-4.5c0-2.6-2.9-4.5-6.5-4.5s-6.5 1.9-6.5 4.5H5Z" fill="currentColor" fillOpacity="0.12" />
+          <path d="M5 18.5v7h22v-7h-4.5c0 2.6-2.9 4.5-6.5 4.5s-6.5-1.9-6.5-4.5H5Z" fill="currentColor" fillOpacity="0.12" />
+          <path d="M5 13.5V6.5h22v7h-4.5c0-2.6-2.9-4.5-6.5-4.5s-6.5 1.9-6.5 4.5H5Z" />
+          <path d="M5 18.5v7h22v-7h-4.5c0 2.6-2.9 4.5-6.5 4.5s-6.5-1.9-6.5-4.5H5Z" />
+          <ellipse cx="16" cy="16" rx="4.2" ry="2.6" fill="currentColor" fillOpacity="0.28" />
+          <path d="M3 16h3.5M25.5 16H29" strokeDasharray="1.8 1.8" />
+          <path d="M8.5 13.5v5M23.5 13.5v5" strokeWidth="1.7" />
         </svg>
       );
     case 3:
-      // 04: CNC Kalıp İmalatı — CNC freze iş mili & iş parçası
+      // 04: CNC Kalıp İmalatı — CNC iş mili, helisel parmak freze & işlenen çelik blok
       return (
         <svg {...common}>
-          <path d="M9 3h6v3.5H9V3Z" />
-          <path d="M10.5 6.5h3v4.5l-1.5 2-1.5-2V6.5Z" />
-          <path d="M4 16h16v4.5H4V16Z" />
-          <path d="M8.5 16v-1.5h7V16" />
-          <path d="M6.5 18.25h11" />
+          <rect x="11" y="3.5" width="10" height="4.5" rx="0.75" fill="currentColor" fillOpacity="0.14" />
+          <path d="M13 8h6v3h-6V8Z" />
+          <path d="M14 11h4v6.5L16 20l-2-2.5V11Z" />
+          <path d="M14 13.5 18 12.2M14 16 18 14.7" strokeWidth="1.15" />
+          <path d="M5 21.5h6.5v2.2h9v-2.2H27V28H5v-6.5Z" fill="currentColor" fillOpacity="0.14" />
+          <path d="M5 21.5h6.5v2.2h9v-2.2H27V28H5v-6.5Z" />
         </svg>
       );
     case 4:
-      // 05: Malzeme & Pres Üretimi — hidrolik vulkanizasyon presi
+      // 05: Malzeme & Pres Üretimi — kolonlu hidrolik vulkanizasyon presi
       return (
         <svg {...common}>
-          <path d="M4 4h16M12 4v4.5" />
-          <path d="M9.75 6.75 12 9l2.25-2.25" />
-          <rect x="5" y="10.5" width="14" height="3" />
-          <path d="M7 13.5h10v3H7v-3Z" />
-          <path d="M4 16.5h16M5 20h14" />
+          <path d="M5 5h22M7.5 5v22M24.5 5v22M5 27h22" />
+          <path d="M16 5v5.5" strokeWidth="2" />
+          <path d="M13.25 8.5 16 11.25 18.75 8.5" />
+          <rect x="9.5" y="13" width="13" height="3" fill="currentColor" fillOpacity="0.14" />
+          <rect x="11" y="16" width="10" height="4" fill="currentColor" fillOpacity="0.28" />
+          <rect x="9.5" y="20" width="13" height="3" fill="currentColor" fillOpacity="0.14" />
         </svg>
       );
     default:
-      // 06: 3D CMM Kontrol & Raporlu Teslim — CMM prob + doğrulama onayı
+      // 06: 3D CMM Kontrol & Raporlu Teslim — köprü tipi CMM prob + onay mührü
       return (
         <svg {...common}>
-          <path d="M4 5h16M10 5v6.5" />
-          <circle cx="10" cy="13" r="1.5" />
-          <path d="M4 18.5h8.5" />
-          <path d="M6.5 18.5v-3.5h7v1.5" />
-          <path d="m14.5 16.5 2 2 4-4.5" />
+          <path d="M4 7.5h20M7 7.5v16M21 7.5v5.5" opacity="0.65" />
+          <path d="M13.5 7.5v7.5" strokeWidth="1.75" />
+          <circle cx="13.5" cy="16.75" r="1.75" fill="currentColor" />
+          <path d="M4 24.5h11.5" strokeWidth="1.8" />
+          <path d="M9.5 24.5v-4.25h7v1.25" />
+          <circle cx="22.5" cy="21.5" r="5.5" fill="currentColor" fillOpacity="0.16" />
+          <path d="m19.8 21.6 1.8 1.9 3.6-4" strokeWidth="1.7" />
         </svg>
       );
   }
