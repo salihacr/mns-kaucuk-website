@@ -56,10 +56,6 @@ export interface SiteDictionary {
     copyright: string;
   };
   home: {
-    heroVersionLabel: string;
-    sealingEyebrow: string;
-    sealingTitle: [string, string];
-    sealingLead: string;
     sealingProducts: string;
     heroH1Top: string;
     heroH1Sub: string;
@@ -240,10 +236,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       copyright: "© 2026 MNS Kauçuk ve Makina · Tüm hakları saklıdır.",
     },
     home: {
-      heroVersionLabel: "Hero sürümü",
-      sealingEyebrow: "Numuneden Seri Üretime",
-      sealingTitle: ["Kritik Noktalarda", "Kusursuz Sızdırmazlık"],
-      sealingLead: "Çizime özel kauçuk parçalar, conta ve sızdırmazlık elemanları.",
       sealingProducts: "Ürünleri İnceleyin",
       heroH1Top: "Numuneden Seri Üretime.",
       heroH1Sub: "Özel Elastomerde Çözüm Ortağınız.",
@@ -578,10 +570,9 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
   en: {
     meta: {
       siteName: "MNS Kauçuk ve Makina",
-      homeTitle:
-        "MNS Kauçuk ve Makina | Custom Elastomer & Rubber Parts Manufacturing",
+      homeTitle: "MNS Kauçuk ve Makina | Custom Elastomer & Rubber Parts",
       homeDescription:
-        "From sample to series production: custom rubber and polyurethane parts for aerospace, defense and heavy industry, backed by our in-house CNC mold shop and 3D CMM metrology.",
+        "From sample to series: custom rubber and polyurethane parts for aerospace, defense and heavy industry, with in-house CNC tooling and 3D CMM metrology.",
       aboutTitle: "About Us | MNS Kauçuk ve Makina",
       aboutDescription:
         "MNS Kauçuk ve Makina — integrated CNC mold shop, 3D CMM metrology, and custom elastomer production in Tuzla / Istanbul.",
@@ -629,10 +620,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       copyright: "© 2026 MNS Kauçuk ve Makina · All rights reserved.",
     },
     home: {
-      heroVersionLabel: "Hero version",
-      sealingEyebrow: "From Sample to Series Production",
-      sealingTitle: ["Flawless Sealing", "at Critical Points"],
-      sealingLead: "Custom-engineered rubber parts, gaskets, and sealing elements.",
       sealingProducts: "Explore Products",
       heroH1Top: "From Sample to Series Production.",
       heroH1Sub: "Your Partner in Custom Elastomers.",
@@ -970,7 +957,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       homeTitle:
         "MNS Kauçuk ve Makina | Spezial-Elastomere & Gummiformteile",
       homeDescription:
-        "Vom Muster zur Serie: kundenspezifische Kautschuk- und Polyurethanteile für Luftfahrt, Verteidigung und Schwerindustrie – mit eigenem CNC-Formenbau und 3D-CMM-Messtechnik.",
+        "Vom Muster zur Serie: Gummi- und Polyurethanteile für Luftfahrt, Verteidigung und Schwerindustrie – mit eigenem CNC-Formenbau und 3D-CMM-Messtechnik.",
       aboutTitle: "Über uns | MNS Kauçuk ve Makina",
       aboutDescription:
         "MNS Kauçuk ve Makina — eigener CNC-Formenbau, 3D CMM Messtechnik und kundenspezifische Elastomerfertigung in Tuzla / Istanbul.",
@@ -1019,10 +1006,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "© 2026 MNS Kauçuk ve Makina · Alle Rechte vorbehalten.",
     },
     home: {
-      heroVersionLabel: "Hero-Version",
-      sealingEyebrow: "Vom Muster zur Serie",
-      sealingTitle: ["Perfekte Abdichtung", "an kritischen Stellen"],
-      sealingLead: "Zeichnungsspezifische Gummiteile, Dichtungen und Elastomere.",
       sealingProducts: "Produkte ansehen",
       heroH1Top: "Vom Muster zur Serie.",
       heroH1Sub: "Ihr Partner für Spezial-Elastomere.",

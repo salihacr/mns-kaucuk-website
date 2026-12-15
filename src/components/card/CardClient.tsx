@@ -163,7 +163,7 @@ export function MapFrame({ title }: { title: string }) {
     createMarker: () => {
       const el = document.createElement("div");
       el.className = "vc-map__pin";
-      el.innerHTML = '<span class="vc-map__badge"><img alt="" /></span>';
+      el.innerHTML = '<span class="vc-map__badge"><img alt="" width="14" height="22" /></span>';
       el.querySelector("img")!.setAttribute("src", withBasePath(cardData.assets.emblem));
       return el;
     },

@@ -10,7 +10,7 @@
   /* Değişkenler bu sayfaya kapsamlıdır; sitenin :root değişkenlerini etkilemez */
   --ink:#17191C;          /* Kauçuk Siyahı */
   --gold:#BE9842;         /* Altın */
-  --gold-deep:#9A782C;    /* Kâğıt üzerinde okunur altın metin */
+  --gold-deep:#806424;    /* Kâğıt üzerinde okunur altın metin */
   --steel:#5E6268;        /* Çelik Grisi */
   --paper:#F4F4F1;        /* Kâğıt Beyazı */
   --paper-pure:#FBFBF9;
@@ -18,8 +18,8 @@
   --line-dark:rgba(244,244,241,.12);
   --mist:rgba(244,244,241,.72);
 
-  --f-sans:'Barlow',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  --f-cond:'Barlow Condensed','Arial Narrow',sans-serif;
+  --f-sans:'Barlow','Barlow Fallback',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --f-cond:'Barlow Condensed','Barlow Condensed Fallback','Arial Narrow',sans-serif;
 
   --pad:22px;
   --r:6px;

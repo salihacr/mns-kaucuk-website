@@ -33,12 +33,16 @@ npm run lint       # ESLint
 npm run build      # Statik üretim çıktısı (out/)
 ```
 
-## Yayın öncesi yapılacaklar
+## Yayına alma (production)
 
-1. `src/data/site.ts` → `COMPANY` içindeki boş alanları doldurun: ticaret sicili, MERSİS no, vergi dairesi ve numarası (varsa posta kodu ve AB KDV no). Künye / Impressum sayfası bu bilgileri gösterir; eksik alanlar derlemede uyarı verir.
-2. Site kendi alan adında yayınlanacaksa `NEXT_PUBLIC_SITE_URL` (varsayılan `https://mnskaucuk.com`) doğru olmalı; alt yol olmadan yayınlanacaksa iş akışındaki `NEXT_PUBLIC_BASE_PATH` satırını kaldırın.
-3. Barındırma değişirse `COMPANY.hostingProvider` ve gizlilik metnini güncelleyin.
-4. Yasal metinleri (`src/data/legal.ts`) bir hukukçuya kontrol ettirin.
+Site, `master` dalına her gönderimde GitHub Actions ile derlenip GitHub Pages'e yüklenir.
+
+1. **Şirket bilgileri:** `src/data/site.ts` → `COMPANY` içindeki boş alanları doldurun (ticaret sicili, MERSİS no, vergi dairesi ve numarası; varsa posta kodu ve AB KDV no). Künye / Impressum bunları gösterir; eksikse derleme uyarı verir.
+2. **Alan adı:** GitHub'da repo Settings → Pages → Custom domain alanına `mnskaucuk.com` yazın ve alan adı sağlayıcısında (GoDaddy) GitHub Pages'in istediği DNS kayıtlarını ekleyin; "Enforce HTTPS" kutusunu işaretleyin. Site kök adreste yayınlanır; alt yol (`BASE_PATH`) gerekmez.
+3. **Farklı adres:** Site başka bir alan adında yayınlanacaksa repo Settings → Secrets and variables → Actions → Variables altına `SITE_URL` ekleyin (ör. `https://www.mnskaucuk.com`).
+4. **İletişim formu (isteğe bağlı):** aşağıdaki "İletişim formu" bölümüne bakın.
+5. **Yasal metinler:** `src/data/legal.ts` metinlerini bir hukukçuya kontrol ettirin. Barındırma değişirse `COMPANY.hostingProvider` alanını güncelleyin.
+6. **Yayından sonra:** Google Search Console'a `https://mnskaucuk.com/sitemap.xml` adresini gönderin.
 
 ## Yeni makale ekleme
 
@@ -74,8 +78,9 @@ e-posta uygulamasında hazır bir mesaj açar ve "Mesajı kopyala" seçeneği su
 Tüm fontlar kendi sunucumuzdan yüklenir (Google Fonts kullanılmaz):
 
 - Barlow (gövde) ve Barlow Condensed (başlıklar), Instrument Sans (iç sayfa başlıkları), IBM Plex Mono (teknik etiketler): `public/assets/fonts/`, tanımları `src/styles/style.css` başında.
-- Agency FB (logo yazısı ve filigranlar): `src/fonts/agency-fb-bold.ttf`, `src/app/layout.tsx` içinde `next/font/local` ile yüklenir; CSS'te `var(--font-agency)`.
-  Agency FB ticari bir Microsoft/Monotype fontudur; web'de kullanmak için web lisansı gerekir.
+- Saira Extra Condensed 700 (logo yazısı, filigranlar, 404): `public/assets/fonts/`.
+
+Hepsi SIL Open Font License ile lisanslıdır; ticari kullanım ücretsizdir.
 
 ## Harita
 

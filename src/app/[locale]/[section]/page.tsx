@@ -43,11 +43,11 @@ function sectionText(locale: Locale, key: SectionKey) {
       return { title: ui.articlesPage.title, description: ui.articlesPage.description, crumb: ui.nav.articles };
     case "privacy": {
       const p = getPrivacyPage(locale);
-      return { title: `${p.title} | ${meta.siteName}`, description: p.description, crumb: p.title };
+      return { title: `${p.title} | MNS Kauçuk`, description: p.description, crumb: p.title };
     }
     case "imprint": {
       const p = getImprintPage(locale);
-      return { title: `${p.title} | ${meta.siteName}`, description: p.description, crumb: p.title };
+      return { title: `${p.title} | MNS Kauçuk`, description: p.description, crumb: p.title };
     }
   }
 }

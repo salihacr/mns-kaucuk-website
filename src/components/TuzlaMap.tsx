@@ -18,7 +18,7 @@ function createPin(pinSub: string): HTMLElement {
   el.className = "ct-omap__pin";
   el.innerHTML =
     '<span class="ct-omap__pulse" aria-hidden="true"></span>' +
-    '<span class="ct-omap__badge" aria-hidden="true"><img alt="" /></span>' +
+    '<span class="ct-omap__badge" aria-hidden="true"><img alt="" width="15" height="24" /></span>' +
     '<div class="ct-omap__label"><strong>MNS KAUÇUK</strong><span></span></div>';
   el.querySelector("img")!.setAttribute("src", withBasePath("/assets/logos/mns/mns-emblem-gold.svg"));
   el.querySelector(".ct-omap__label span")!.textContent = pinSub;

@@ -51,6 +51,8 @@ export function AboutView({ locale }: { locale: Locale }) {
               <img
                 src={withBasePath("/assets/about/munise-aktag.webp")}
                 alt={about.founder.photoAlt}
+                width={576}
+                height={482}
               />
             </div>
           </div>

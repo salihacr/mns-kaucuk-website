@@ -237,6 +237,7 @@ export function ProductPortfolio({ locale }: { locale: Locale }) {
                 id="pmImg"
                 src={withBasePath(currentMedia.img)}
                 alt={currentProduct.title}
+                loading="lazy"
               />
               <div className="pm-nav">
                 <button
@@ -282,7 +283,7 @@ export function ProductPortfolio({ locale }: { locale: Locale }) {
                   aria-label={texts[m.id].title}
                   onClick={() => setModalIdx(i)}
                 >
-                  <img src={withBasePath(m.img)} alt="" loading="lazy" />
+                  <img src={withBasePath(m.img.replace(".webp", "-768.webp"))} alt="" loading="lazy" />
                 </button>
               ))}
             </div>

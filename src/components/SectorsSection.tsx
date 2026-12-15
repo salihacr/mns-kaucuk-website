@@ -213,6 +213,7 @@ export function SectorsSection({ locale }: { locale: Locale }) {
               id="smImg"
               src={withBasePath(currentMedia.img1920)}
               alt={currentSector.ariaLabel}
+              loading="lazy"
             />
             <span className="sm-count" id="smCount">
               {`${String(modalIdx + 1).padStart(2, "0")} / ${String(

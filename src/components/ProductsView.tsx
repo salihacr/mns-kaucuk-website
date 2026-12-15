@@ -117,6 +117,7 @@ export function ProductsView({ locale }: { locale: Locale }) {
             </div>
           </div>
 
+          <h2 className="sr-only">{ui.productsHeading}</h2>
           <div className="prd-grid">
             {items.map((item, idx) => {
               const hidden = filter !== "all" && item.cat !== filter;
@@ -134,9 +135,14 @@ export function ProductsView({ locale }: { locale: Locale }) {
                     aria-label={item.title}
                   >
                     <img
-                      src={withBasePath(item.img)}
+                      src={withBasePath(item.img.replace(".webp", "-768.webp"))}
+                      srcSet={`${withBasePath(item.img.replace(".webp", "-768.webp"))} 768w, ${withBasePath(item.img)} 1536w`}
+                      sizes="(max-width: 820px) 100vw, (max-width: 1180px) 33vw, 25vw"
                       alt={item.title}
+                      width={1536}
+                      height={1024}
                       loading="lazy"
+                      decoding="async"
                     />
                     <ProductBadge locale={locale} />
                   </button>
@@ -227,6 +233,7 @@ export function ProductsView({ locale }: { locale: Locale }) {
                 <img
                   src={withBasePath(activeItem.img)}
                   alt={activeItem.title}
+                  loading="lazy"
                 />
                 <div className="pm-nav">
                   <button
@@ -269,7 +276,7 @@ export function ProductsView({ locale }: { locale: Locale }) {
                     aria-label={it.title}
                     onClick={() => setModalIdx(i)}
                   >
-                    <img src={withBasePath(it.img)} alt="" loading="lazy" />
+                    <img src={withBasePath(it.img.replace(".webp", "-768.webp"))} alt="" loading="lazy" />
                   </button>
                 ))}
               </div>

@@ -27,6 +27,8 @@ export function HeroHoneycomb({
   const [activeBg, setActiveBg] = useState<string>("default");
   const [selectedSlug, setSelectedSlug] = useState<SectorSlug | null>(null);
   const [isFast, setIsFast] = useState(false);
+  // Sektör arka planları ilk açılışta indirilmez; masaüstünde döngü başlamadan kısa süre önce yüklenir
+  const [loadSectorBgs, setLoadSectorBgs] = useState(false);
 
   const backgroundRef = useRef<HTMLDivElement>(null);
   const cellRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -86,11 +88,16 @@ export function HeroHoneycomb({
       );
       obs.observe(heroEl);
     }
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) scheduleCycle(4500);
+    // Arka plan döngüsü yalnızca petek görünen masaüstünde çalışır (≤1080 px'te tek görsel sabit kalır)
+    const desktop = window.matchMedia("(min-width: 1081px)").matches;
+    let bgTimer: ReturnType<typeof setTimeout> | undefined;
+    if (desktop) bgTimer = setTimeout(() => setLoadSectorBgs(true), 2500);
+    if (desktop && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) scheduleCycle(4500);
     return () => {
       obs?.disconnect();
       if (timerRef.current) clearTimeout(timerRef.current);
       if (fastTimerRef.current) clearTimeout(fastTimerRef.current);
+      if (bgTimer) clearTimeout(bgTimer);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -104,6 +111,7 @@ export function HeroHoneycomb({
             className={`bg${activeBg === bg.id ? " is-on" : ""}`}
             data-bg={bg.id}
           >
+            {(bg.priority || loadSectorBgs || activeBg === bg.id) && (
             <img
               src={withBasePath(bg.src)}
               srcSet={`${withBasePath(bg.src960)} 960w, ${withBasePath(bg.src)} 1920w`}
@@ -116,6 +124,7 @@ export function HeroHoneycomb({
               decoding="async"
               style={{ objectPosition: bg.objectPosition }}
             />
+            )}
           </div>
         ))}
       </div>
@@ -211,8 +220,7 @@ export function HeroHoneycomb({
                 width={cell.width}
                 height={cell.height}
                 alt=""
-                loading={cell.priority ? undefined : "lazy"}
-                fetchPriority={cell.priority ? "high" : undefined}
+                loading="lazy"
                 decoding="async"
                 style={{ objectPosition: cell.objectPosition }}
               />

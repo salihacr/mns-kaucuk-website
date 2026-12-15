@@ -1,7 +1,8 @@
+/* Logo yazısı ve filigranlar: Saira Extra Condensed (SIL Open Font License, ücretsiz) */
+@font-face{font-family:'Saira Extra Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/saira-extra-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Saira Extra Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/saira-extra-condensed-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url(/assets/fonts/instrument-sans-latin-standard-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url(/assets/fonts/instrument-sans-latin-ext-standard-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/barlow-condensed-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/barlow-condensed-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/barlow-condensed-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/barlow-condensed-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/barlow-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -16,10 +17,16 @@
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/barlow-condensed-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+
+/* Yedek yazı tipleri: web fontu yüklenene kadar sistem fontu aynı genişlik ve satır yüksekliğiyle gösterilir;
+   böylece font değişiminde sayfa kaymaz (CLS). Değerler ölçülerek hesaplandı. */
+@font-face{font-family:'Barlow Fallback';src:local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');size-adjust:94.92%;ascent-override:105.35%;descent-override:21.07%;line-gap-override:0%}
+@font-face{font-family:'Barlow Condensed Fallback';src:local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');size-adjust:75.8%;ascent-override:131.93%;descent-override:26.39%;line-gap-override:0%}
+@font-face{font-family:'Instrument Sans Fallback';src:local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');size-adjust:97.86%;ascent-override:99.12%;descent-override:25.55%;line-gap-override:0%}
+@font-face{font-family:'IBM Plex Mono Fallback';src:local('Courier New'), local('CourierNewPSMT'), local('Liberation Mono');size-adjust:99.83%;ascent-override:103.17%;descent-override:28.05%;line-gap-override:0%}
+@font-face{font-family:'Saira Extra Condensed Fallback';src:local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');size-adjust:64.72%;ascent-override:176.15%;descent-override:67.99%;line-gap-override:0%}
 
 :root {
       /* Kurumsal kimlik renkleri (kılavuz): Kauçuk Siyahı #17191C, Altın #BE9842, Çelik Grisi #5E6268, Kâğıt Beyazı #F4F4F1 */
@@ -48,7 +55,7 @@
       --gold-rgb: 190, 152, 66;
       --gold-hover: #C8A54E;
       /* Açık zeminde okunur koyu altın metin ve koyu zeminde açık altın vurgu */
-      --gold-deep: #9A782C;
+      --gold-deep: #806424;
       --gold-light: #E6C979;
       --gold-text: #5E6268;
       --gold-tint: rgba(190, 152, 66, 0.12);
@@ -57,12 +64,12 @@
       --gold-metal: linear-gradient(117deg, #C9A24E 0%, #E6C979 15%, #B48B37 100%);
       /* Logo altını: kartvizitteki varak amblemden ölçülen geçiş */
       --logo-gold: var(--gold-metal);
-      --font-logo: var(--font-agency), 'Barlow Condensed', 'Arial Narrow', sans-serif;
-      --font-heading: 'Instrument Sans', 'Barlow', sans-serif;
-      --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      --font-logo: 'Saira Extra Condensed', 'Saira Extra Condensed Fallback', 'Arial Narrow', sans-serif;
+      --font-heading: 'Instrument Sans', 'Instrument Sans Fallback', sans-serif;
+      --font-display: 'Barlow Condensed', 'Barlow Condensed Fallback', 'Arial Narrow', sans-serif;
       --font-body: var(--font-sans);
-      --font-sans: 'Barlow', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --font-sans: 'Barlow', 'Barlow Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, monospace;
       --wrap: 1320px;
       --r-sm: 4px;   /* buton, kontrol, küçük kutu, modal */
       --r-md: 6px;   /* kart ve paneller */
@@ -588,15 +595,13 @@
     .media-aerospace { background: url('/assets/sectors/aerospace-960.webp') center / cover; }
     .media-logistics { background: url('/assets/sectors/logistics-960.webp') center / cover; }
     .media-steel { background: url('/assets/sectors/steel-960.webp') center / cover; }
-    .media-oring { background: url('/assets/products/white-background/oring.webp') center / cover; }
-    .media-rubber-metal { background: url('/assets/products/white-background/rubber-metal.webp') center / cover; }
-    .media-coupling { background: url('/assets/products/white-background/coupling.webp') center / cover; }
-    .media-vibration { background: url('/assets/products/white-background/vibration.webp') center / cover; }
-    .media-bellows { background: url('/assets/products/white-background/bellows.webp') center / cover; }
-    .media-diaphragm { background: url('/assets/products/white-background/diaphragm.webp') center / cover; }
-    .media-wheel-roller { background: url('/assets/products/white-background/wheel-roller.webp') center / cover; }
-    .media-extrusion { background: url('/assets/products/white-background/extrusion.webp') center / cover; }
-    .media-oil-seal { background: url('/assets/products/white-background/oil-seal.webp') center / cover; }
+    .media-oring { background: url('/assets/products/white-background/oring-768.webp') center / cover; }
+    .media-rubber-metal { background: url('/assets/products/white-background/rubber-metal-768.webp') center / cover; }
+    .media-coupling { background: url('/assets/products/white-background/coupling-768.webp') center / cover; }
+    .media-vibration { background: url('/assets/products/white-background/vibration-768.webp') center / cover; }
+    .media-diaphragm { background: url('/assets/products/white-background/diaphragm-768.webp') center / cover; }
+    .media-wheel-roller { background: url('/assets/products/white-background/wheel-roller-768.webp') center / cover; }
+    .media-oil-seal { background: url('/assets/products/white-background/oil-seal-768.webp') center / cover; }
     .media-defense { background: url('/assets/sectors/defense-960.webp') center / cover; }
     .media-machinery { background: url('/assets/sectors/heavy-industry-960.webp') center / cover; }
     .corp-ph[class*="media-"] { color: transparent; }
@@ -995,10 +1000,11 @@
     }
     @keyframes coMqL { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-25%, 0, 0); } }
     @keyframes coMqR { from { transform: translate3d(-25%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+    /* Referans logoları her koşulda kayar; "hareketi azalt" tercihi olan cihazlarda durmak yerine yavaşlar */
     @media (prefers-reduced-motion: reduce) {
-      .co-ref-row.dir-l .co-ref-track, .co-ref-row.dir-r .co-ref-track, .co-ref-row.dir-s .co-ref-track { animation: none; }
-      .co-ref-row { overflow-x: auto; }
-      .co-ref-group[aria-hidden="true"] { display: none; }
+      .co-ref-row.dir-l .co-ref-track { animation-duration: 60s; }
+      .co-ref-row.dir-r .co-ref-track { animation-duration: 66s; }
+      .co-ref-row.dir-s .co-ref-track { animation-duration: 72s; }
     }
 
     .co-logo-tile {
@@ -1390,7 +1396,6 @@
         background: linear-gradient(95deg, rgba(var(--dark-rgb), .82), rgba(var(--dark-rgb), .46) 70%, rgba(var(--dark-rgb), .28));
       }
       .hero-grid { padding-top: 152px; padding-bottom: 24px; }
-      .hero-comb-m { padding-top: 20px; }
     }
 
     /* ===================== MOBİL HEADER ===================== */
@@ -1509,24 +1514,8 @@
       .mns-footer { padding-bottom: 28px; }
     }
 
-    /* Mobil petek: görselsiz — koyu altıgen, altın ikon ve metin */
-    @media (max-width: 1080px) {
-      .hero-comb-m .cell { background: rgba(255, 255, 255, 0.035); }
-      .hero-comb-m .cell__img, .hero-comb-m .cell__shade { display: none; }
-      .hero-comb-m .cell__stack { top: 50%; bottom: auto; transform: translateY(-50%); gap: 7px; }
-      .hero-comb-m .hx-ring { stroke: rgba(255, 255, 255, 0.16); stroke-width: 1.2; }
-      .hero-comb-m .cell__ic { filter: none; }
-      .hero-comb-m .cell__name { text-shadow: none; color: var(--mist); transition: color .3s ease; }
-      .hero-comb-m .cell[aria-selected="true"] { background: rgba(var(--gold-rgb), 0.13); }
-      .hero-comb-m .cell[aria-selected="true"] .hx-ring { stroke: var(--gold); stroke-width: 2.4; }
-      .hero-comb-m .cell[aria-selected="true"] .cell__name { color: var(--white); }
-      .hero-comb-m { filter: none; }
-      .hero-comb-m .cell.cell--certs { background: transparent; }
-    }
-
     /* Mobil hero: petek yok — içerik kadar yükseklik, sade ve ferah */
     @media (max-width: 1080px) {
-      .hero-comb-m { display: none !important; }
       .hero { min-height: 0; }
       .hero-grid { padding-bottom: 56px; }
     }
@@ -1770,18 +1759,6 @@
   .blog-grid--list .blog-card { flex: none; max-width: none; }
 }
 
-/* Referans logoları: durdur / oynat */
-.marquee-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
-.mq-toggle {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
-  border: 1px solid var(--bg-line); background: transparent; color: var(--ink-muted);
-  font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
-}
-.mq-toggle:hover { border-color: var(--gold); color: var(--ink); }
-.co-ref-stack.is-paused .co-ref-track,
-.co-ref-stack:hover .co-ref-track,
-.co-ref-stack:focus-within .co-ref-track { animation-play-state: paused; }
-
 /* Yasal sayfalar */
 .legal { max-width: 860px; }
 .legal__rows { margin: 0 0 40px; border-top: 1px solid var(--bg-line); }
@@ -1812,4 +1789,15 @@
 .top-ribbon__links a { padding-block: 4px; margin-block: -4px; }
 @media (min-width: 821px) {
   .nav-links a { padding-block: 12px; margin-block: -12px; }
+}
+
+/* Tablet ve dar masaüstü (821–1180 px): 5 menü öğesi + dil + teklif düğmesi tek satıra sığsın.
+   Logo zaten ana sayfaya gittiği için "Ana Sayfa" bu aralıkta gizlenir. */
+.nav-links a,
+.nav-right .btn-gold { white-space: nowrap; }
+@media (min-width: 821px) and (max-width: 1180px) {
+  .nav-bar { gap: 16px; }
+  .nav-links { gap: 18px; font-size: 0.9375rem; }
+  .nav-links li:first-child { display: none; }
+  .nav-right .btn-gold { padding: 0 12px; }
 }

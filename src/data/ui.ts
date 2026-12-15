@@ -9,6 +9,7 @@ export interface UiDictionary {
   footerLegal: string;
   productBadge: string;
   productCount: string;
+  productsHeading: string;
   watermarks: { engineering: string; certs: string };
   whatsapp: { aria: string; prefill: string };
   map: {
@@ -26,7 +27,6 @@ export interface UiDictionary {
     errConsent: string;
     notice: string;
   };
-  marquee: { pause: string; play: string };
   notFound: { kicker: string; title: string; text: string; home: string };
   articlesPage: {
     title: string;
@@ -44,6 +44,7 @@ export const UI: Record<Locale, UiDictionary> = {
     footerLegal: "Yasal",
     productBadge: "Size Özel Çözümler",
     productCount: "ürün grubu",
+    productsHeading: "Ürün grupları",
     watermarks: { engineering: "MÜHENDİSLİK", certs: "SERTİFİKALAR" },
     whatsapp: {
       aria: "WhatsApp ile iletişime geçin",
@@ -66,7 +67,6 @@ export const UI: Record<Locale, UiDictionary> = {
         "Formla göndermek için onay kutusunu işaretleyin ya da bize doğrudan e-posta gönderin.",
       notice: "Kişisel verilerinizin nasıl işlendiğini öğrenmek için",
     },
-    marquee: { pause: "Logoları durdur", play: "Logoları oynat" },
     notFound: {
       kicker: "HATA 404",
       title: "Aradığınız sayfa bulunamadı.",
@@ -88,6 +88,7 @@ export const UI: Record<Locale, UiDictionary> = {
     footerLegal: "Legal",
     productBadge: "Tailored Solutions",
     productCount: "product lines",
+    productsHeading: "Product lines",
     watermarks: { engineering: "ENGINEERING", certs: "CERTIFICATIONS" },
     whatsapp: {
       aria: "Contact us on WhatsApp",
@@ -110,7 +111,6 @@ export const UI: Record<Locale, UiDictionary> = {
         "Please tick the consent box to send the form, or email us directly.",
       notice: "To learn how we process your personal data, see our",
     },
-    marquee: { pause: "Pause logos", play: "Play logos" },
     notFound: {
       kicker: "ERROR 404",
       title: "The page you are looking for could not be found.",
@@ -132,6 +132,7 @@ export const UI: Record<Locale, UiDictionary> = {
     footerLegal: "Rechtliches",
     productBadge: "Maßgeschneidert",
     productCount: "Produktgruppen",
+    productsHeading: "Produktgruppen",
     watermarks: { engineering: "TECHNIK", certs: "ZERTIFIKATE" },
     whatsapp: {
       aria: "Kontakt per WhatsApp",
@@ -154,7 +155,6 @@ export const UI: Record<Locale, UiDictionary> = {
         "Bitte setzen Sie das Häkchen zur Einwilligung oder schreiben Sie uns direkt per E-Mail.",
       notice: "Informationen zur Verarbeitung Ihrer Daten finden Sie in unserer",
     },
-    marquee: { pause: "Logos anhalten", play: "Logos abspielen" },
     notFound: {
       kicker: "FEHLER 404",
       title: "Die gesuchte Seite wurde nicht gefunden.",

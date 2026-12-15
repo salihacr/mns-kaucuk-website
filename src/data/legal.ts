@@ -281,7 +281,7 @@ const IMPRINT_COPY: Record<
 > = {
   tr: {
     title: "Künye",
-    description: "MNS Kauçuk ve Makina şirket bilgileri, iletişim ve yasal bilgiler.",
+    description: "MNS Kauçuk ve Makina künyesi: şirket unvanı, adres, iletişim bilgileri, sorumlu kişi ve yasal açıklamalar.",
     lead: "Bu web sitesinin sahibi ve içerikten sorumlu şirkete ait bilgiler.",
     labels: {
       company: "Unvan",
@@ -347,7 +347,7 @@ const IMPRINT_COPY: Record<
   },
   de: {
     title: "Impressum",
-    description: "Angaben gemäß § 5 DDG zu MNS Kauçuk ve Makina.",
+    description: "Impressum der MNS Kauçuk ve Makina: Anbieterkennzeichnung gemäß § 5 DDG, Kontakt, Vertretung und rechtliche Hinweise.",
     lead: "Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG).",
     labels: {
       company: "Firma",

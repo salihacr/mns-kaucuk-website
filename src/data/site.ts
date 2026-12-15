@@ -130,7 +130,6 @@ export interface HoneycombCellConfig {
   width: number;
   height: number;
   objectPosition: string;
-  priority?: boolean;
   l: string;
   t: string;
 }
@@ -142,7 +141,6 @@ export const HONEYCOMB_CELLS: HoneycombCellConfig[] = [
     width: 960,
     height: 640,
     objectPosition: "44% 52%",
-    priority: true,
     l: "18.3466%",
     t: "31.9108%",
   },
@@ -152,7 +150,6 @@ export const HONEYCOMB_CELLS: HoneycombCellConfig[] = [
     width: 960,
     height: 640,
     objectPosition: "60% 46%",
-    priority: true,
     l: "36.6932%",
     t: "31.9108%",
   },
@@ -162,7 +159,6 @@ export const HONEYCOMB_CELLS: HoneycombCellConfig[] = [
     width: 960,
     height: 640,
     objectPosition: "50% 56%",
-    priority: true,
     l: "9.1733%",
     t: "47.8662%",
   },
