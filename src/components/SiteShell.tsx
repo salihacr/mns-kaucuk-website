@@ -17,6 +17,8 @@ interface SiteShellProps {
   isHome?: boolean;
   isContact?: boolean;
   topSlot?: ReactNode;
+  /** false: dil tercihini kaydetme (404 gibi dili tahmin edilen sayfalar) */
+  persistLocale?: boolean;
   children: ReactNode;
 }
 
@@ -28,18 +30,20 @@ export function SiteShell({
   isHome = false,
   isContact = false,
   topSlot,
+  persistLocale = true,
   children,
 }: SiteShellProps) {
   const { common } = TRANSLATIONS[locale];
 
   useEffect(() => {
     document.documentElement.lang = locale;
+    if (!persistLocale) return;
     try {
       localStorage.setItem("mns_v1_lang", locale);
     } catch {
       // ignore storage errors
     }
-  }, [locale]);
+  }, [locale, persistLocale]);
 
   useEffect(() => {
     const classes = ["page-inner", "page-contact", "page-post"];

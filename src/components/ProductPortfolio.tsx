@@ -274,7 +274,7 @@ export function ProductPortfolio({ locale }: { locale: Locale }) {
                     <path d="M120 22V36M114 29H126" className="ac-axis" />
                   </g>
                   <text x="120" y="141" className="ac-txt">
-                    Ø116 ±0.05
+                    Ø116 · ISO 3302-1 M2
                   </text>
                   <text
                     x="210"

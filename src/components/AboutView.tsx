@@ -15,12 +15,12 @@ const WATERMARKS: Record<
     certs: "SERTİFİKALAR",
   },
   en: {
-    brand: "MNS RUBBER",
+    brand: "MNS KAUÇUK",
     engineering: "ENGINEERING",
     certs: "CERTIFICATIONS",
   },
   de: {
-    brand: "MNS KAUTSCHUK",
+    brand: "MNS KAUÇUK",
     engineering: "TECHNIK",
     certs: "ZERTIFIKATE",
   },
@@ -95,7 +95,7 @@ export function AboutView({ locale }: { locale: Locale }) {
               {about.storyH2Lead}
               <span>{about.storyH2Strong}</span>
             </h2>
-            <p className="ab-copy ab-cap-head__p">{about.storyParagraphs[1]}</p>
+            <p className="ab-copy ab-cap-head__p">{about.storyText}</p>
           </div>
 
           <div className="ab-cap-grid">

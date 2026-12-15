@@ -196,7 +196,7 @@ body:has(.prd-sec, .ab-sec, .ct-section) .top-ribbon__links .social-link {
   position: absolute;
   top: 0;
   left: -2px;
-  font-family: "Agency FB", var(--font-display), sans-serif;
+  font-family: var(--font-agency), var(--font-display), sans-serif;
   font-size: clamp(2.9rem, 5.8vw, 5rem);
   font-weight: 700;
   line-height: 0.9;
@@ -892,4 +892,67 @@ body:has(.prd-sec, .ab-sec, .ct-section) .top-ribbon__links .social-link {
   .prd-bar { flex-direction: column; align-items: flex-start; gap: 10px; }
   .prd-bar__count { padding-bottom: 10px; }
   .prd-tabs { gap: 4px 16px; }
+}
+
+/* ===================== 404 ===================== */
+.nf-sec {
+  position: relative;
+  overflow: hidden;
+  min-height: 72vh;
+  display: flex;
+  align-items: center;
+}
+.nf-wrap {
+  position: relative;
+  max-width: 760px;
+}
+.nf-code {
+  position: absolute;
+  top: -0.42em;
+  right: -0.06em;
+  font-family: var(--font-logo);
+  font-size: clamp(8rem, 22vw, 15rem);
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(var(--gold-rgb), 0.12);
+  pointer-events: none;
+  user-select: none;
+}
+.nf-kicker {
+  position: relative;
+  margin: 0 0 12px;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  color: var(--gold-text);
+}
+.nf-title {
+  position: relative;
+  margin: 0 0 16px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  line-height: 1.15;
+  color: var(--ink);
+}
+.nf-text {
+  position: relative;
+  max-width: 560px;
+}
+.nf-actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 10px;
+}
+.nf-link {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.nf-link:hover {
+  color: var(--gold-text);
 }

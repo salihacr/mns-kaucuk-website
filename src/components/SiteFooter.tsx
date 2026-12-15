@@ -24,7 +24,6 @@ export function SiteFooter({
             <BrandLogo
               href={isHome ? "#ust" : homeHref}
               className="mns-footer__brand-link brand"
-              ariaLabel="MNS Kauçuk"
             />
             <p className="mns-footer__intro">{dict.footer.intro}</p>
             <div className="social-links social-links--footer">

@@ -239,3 +239,18 @@ Kartvizitteki QR kodun açtığı sayfa. Sitenin menü/alt bilgisinden bağıms�
 | Adres, harita koordinatı | `src/data/card.ts` → `location` (`coords` girilirse iğne binaya tam oturur) |
 
 Dosyalar: `src/app/kartvizit/page.tsx` (sayfa + meta), `src/components/card/` (görünüm ve etkileşimler), `src/lib/card.ts` (link ve rehber kaydı üretimi), `src/styles/kartvizit.css` (yalnızca bu sayfanın stili).
+
+## İletişim formu
+
+Form, statik sitede çalışabilmesi için [Web3Forms](https://web3forms.com) üzerinden gönderilir.
+web3forms.com'da `info@mnskaucuk.com` adresiyle ücretsiz bir erişim anahtarı (Access Key) alın ve
+GitHub'da repo Settings → Secrets and variables → Actions → Variables altına `WEB3FORMS_KEY`
+adıyla ekleyin (iş akışı bunu `NEXT_PUBLIC_WEB3FORMS_KEY` olarak derlemeye verir) ya da doğrudan `src/data/site.ts` →
+`SITE_CONTACT.web3formsKey` alanına yazın. Anahtar gizli değildir. Anahtar yoksa form, ziyaretçinin
+e-posta uygulamasında hazır bir mesaj açar ve "Mesajı kopyala" seçeneği sunar.
+
+## Fontlar
+
+Agency FB (logo yazısı ve filigranlar) `src/fonts/agency-fb-bold.ttf` içinde durur ve
+`src/app/layout.tsx` içinde `next/font/local` ile yüklenir; CSS'te `var(--font-agency)` olarak kullanılır.
+Diğer yerel fontlar `public/assets/fonts/` altındadır.

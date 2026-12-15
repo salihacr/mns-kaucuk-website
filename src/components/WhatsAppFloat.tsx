@@ -8,11 +8,11 @@ const WA_COPY: Record<Locale, { aria: string; prefill: string }> = {
   },
   en: {
     aria: "Contact us on WhatsApp",
-    prefill: "Hello, I am reaching out from the MNS Rubber website.",
+    prefill: "Hello, I am reaching out from the MNS Kauçuk website.",
   },
   de: {
     aria: "Kontakt per WhatsApp",
-    prefill: "Hallo, ich melde mich über die MNS Kautschuk Website.",
+    prefill: "Hallo, ich melde mich über die MNS Kauçuk Website.",
   },
 };
 

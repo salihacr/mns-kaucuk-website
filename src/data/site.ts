@@ -7,7 +7,14 @@ export const SITE_CONTACT = {
   emailHref: "mailto:info@mnskaucuk.com",
   instagramHref: "https://www.instagram.com/mnskaucuk",
   linkedinHref: "https://www.linkedin.com/company/mns-kaucuk/",
-  formEndpoint: "",
+  /**
+   * İletişim formu gönderimi — Web3Forms (https://web3forms.com, ücretsiz plan).
+   * web3forms.com'da info@mnskaucuk.com ile "Create Access Key" deyin; gelen anahtarı
+   * buraya yazın ya da derlemede NEXT_PUBLIC_WEB3FORMS_KEY ortam değişkeni olarak verin.
+   * Bu anahtar gizli değildir, tarayıcıda görünmesi normaldir.
+   * Boş kalırsa form, ziyaretçinin e-posta uygulamasında hazır bir mesaj açar.
+   */
+  web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "",
 } as const;
 
 export interface HeroBackground {
@@ -203,7 +210,7 @@ export const HOME_PRODUCT_MEDIA: HomeProductMedia[] = [
     mat: "PU · NBR · EPDM",
   },
   {
-    mediaClass: "media-cable",
+    mediaClass: "media-rubber-metal-2",
     img: "/assets/products/white-background/rubber-metal-2.webp",
     mat: "Çelik / Al · Elastomer",
   },

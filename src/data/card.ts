@@ -24,7 +24,7 @@ export const cardData = {
   person: {
     firstName: "Munise",
     lastName: "Aktağ",
-    title: "Genel Müdür",
+    title: "Kurucu / Genel Müdür",
   },
 
   /* ── İletişim ── */

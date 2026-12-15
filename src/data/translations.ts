@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/config";
 
-export type ProductCategory = "all" | "seal" | "vib" | "bellows" | "pu";
+export type ProductCategory = "all" | "seal" | "vib" | "profile" | "pu";
 
 export interface ProcessStepItem {
   code: string;
@@ -122,8 +122,6 @@ export interface SiteDictionary {
   };
   about: {
     breadcrumb: string;
-    h1Lead: string;
-    h1Strong: string;
     lead: string;
     founder: {
       eyebrow: string;
@@ -133,17 +131,13 @@ export interface SiteDictionary {
       photoAlt: string;
       paragraphs: string[];
     };
-    stats: Array<{ value: string; label: string }>;
     storyH2Lead: string;
     storyH2Strong: string;
-    storyParagraphs: string[];
+    storyText: string;
     pillars: Array<{ kicker: string; title: string; desc: string }>;
     isoTitle: string;
     isoSub: string;
     isoCards: Array<{ code: string; name: string }>;
-    facilityKicker: string;
-    facilityTitle: string;
-    facilityDesc: string;
   };
   productsPage: {
     breadcrumb: string;
@@ -193,6 +187,11 @@ export interface SiteDictionary {
     errReq: string;
     okMail: string;
     okSent: string;
+    errSend: string;
+    filesNote: string;
+    filesLink: string;
+    copyMsg: string;
+    mailLabels: { name: string; company: string; email: string; phone: string; topic: string };
   };
   articleUi: {
     crumbBlog: string;
@@ -291,7 +290,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       prodH2Lead: "Ürün ",
       prodH2Strong: "Portföyü",
       prodSub:
-        "Sekiz ana ürün ailesinde, bünyemizde işlenen çelik kalıplar ve sekiz elastomer malzeme grubuyla numuneden seri üretime özel imalat.",
+        "Bünyemizde işlenen çelik kalıplar ve 9 elastomer malzeme grubuyla numuneden seri üretime özel imalat.",
       matTitle: "9 Elastomer Malzeme Grubu",
       matList: [
         "EPDM",
@@ -318,8 +317,8 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           desc: "Regülatör, pompa ve endüstriyel valf sistemleri için yüksek esneklik ve sızdırmazlık sunan özel kalıp silikon ve kauçuk diyaframlar.",
         },
         {
-          title: "Pimli & Fıçı Kaplinler",
-          desc: "Pompa, kompresör ve ağır tahrik gruplarında tork aktarımını koruyan aşınmaya dayanıklı pimli, fıçı kaplin lastikleri ve burçlar.",
+          title: "Pimli, Fıçı & Yıldız Kaplinler",
+          desc: "Pompa, kompresör ve ağır tahrik gruplarında tork aktarımını koruyan aşınmaya dayanıklı pimli, fıçı ve yıldız kaplin lastikleri ile burçlar.",
         },
         {
           title: "NBR & Poliüretan Keçeler",
@@ -466,32 +465,22 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
     },
     about: {
       breadcrumb: "Hakkımızda",
-      h1Lead: "Tek Çatı Altında ",
-      h1Strong: "Elastomer Mühendisliği.",
       lead: "MNS Kauçuk ve Makina olarak; numune analizinden 3D CAD modellemeye, kurum içi CNC kalıphaneden 3D CMM ölçüm onaylı seri üretime kadar tüm süreci tek merkezden yönetiyoruz.",
       founder: {
         eyebrow: "KURUCU · MNS KAUÇUK",
         title: "40 yıllık üretim birikimi, yeni nesil üretim vizyonu.",
         name: "Munise Aktağ",
-        role: "Kurucu / Firma Sahibi",
+        role: "Kurucu / Genel Müdür",
         photoAlt: "MNS Kauçuk Kurucusu Munise Aktağ",
         paragraphs: [
           "2026 yılında Munise Aktağ tarafından kurulan MNS Kauçuk, yaklaşık 40 yıllık aile üretim birikimini modern üretim yaklaşımıyla geleceğe taşıyor. Üretimin temel aşamalarından başlayarak 7 yıl boyunca sahada yetişen Aktağ; makina kullanımı, üretim süreçleri ve işletme yönetiminde doğrudan deneyim kazandı.",
           "Aile işletmesindeki çalışma döneminde atölye anlayışından daha sistemli ve kapasite odaklı bir üretim yapısına geçişte aktif rol üstlendi; üretim kapasitesinin ve müşteri portföyünün geliştirilmesine katkı sağladı. 2026 itibarıyla kendi vizyonunu üretime doğrudan yansıtmak amacıyla MNS Kauçuk’u kurdu.",
         ],
       },
-      stats: [
-        { value: "1.200 m²", label: "Toplam Üretim Alanı" },
-        { value: "3", label: "Üretim Birimi" },
-        { value: "17", label: "Kişilik Uzman Ekip" },
-        { value: "7–10 Ton", label: "Aylık Üretim Kapasitesi" },
-      ],
       storyH2Lead: "Kalıptan Seri Üretime ",
       storyH2Strong: "Tam Kontrol.",
-      storyParagraphs: [
-        "Özel kauçuk ve poliüretan parça üretiminde kalite yalnızca pres aşamasında belirlenmez; malzeme seçimi, çekme payı hesabı, CNC kalıp işçiliği ve ölçüm doğrulaması bir bütün olarak yönetildiğinde tekrarlanabilir sonuç alınır.",
+      storyText:
         "Kalıphanemizi, talaşlı imalat parkurumuzu ve 3D CMM kalite kontrol altyapımızı kendi bünyemizde tutarak tedarik zincirindeki aracı kopuklukları ortadan kaldırıyoruz. Bu sayede teknik resmi bulunmayan aşınmış bir numuneden bile kısa sürede seri üretime hazır parçalar üretiyoruz.",
-      ],
       pillars: [
         {
           kicker: "01 · TERSİNE MÜHENDİSLİK",
@@ -524,10 +513,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         { code: "ISO 27001:2022", name: "Bilgi Güvenliği Yönetimi" },
         { code: "ISO 10002:2018", name: "Müşteri Memnuniyeti" },
       ],
-      facilityKicker: "ADRES & MÜHENDİSLİK",
-      facilityTitle: "Tuzla / İstanbul",
-      facilityDesc:
-        "Proje yönetimi, mühendislik görüşmeleri, numune kabul ve lojistik koordinasyon merkezi.",
     },
     productsPage: {
       breadcrumb: "Ürünler",
@@ -539,8 +524,8 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         { key: "all", label: "Tümü" },
         { key: "seal", label: "Sızdırmazlık" },
         { key: "vib", label: "Titreşim & Kaplin" },
-        { key: "pu", label: "Tekerlek & Keçe" },
-        { key: "bellows", label: "Profil & Kablo" },
+        { key: "pu", label: "Tekerlek & Merdane" },
+        { key: "profile", label: "Profil & Kablo" },
       ],
       ctaLabel: "Teklif isteyin →",
       items: [
@@ -573,7 +558,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           desc: "Pompa, kompresör ve ağır tahrik gruplarında tork aktarımını koruyan aşınmaya dayanıklı pimli, fıçı ve yıldız kaplin lastikleri.",
         },
         {
-          cat: "pu",
+          cat: "seal",
           img: "/assets/products/white-background/oil-seal.webp",
           mat: "PU · FKM · NBR",
           title: "NBR & Poliüretan Keçeler / Yağ Keçeleri",
@@ -594,14 +579,14 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           desc: "Yüksek yapışma dayanımlı vulkanizasyon ile çelik veya alüminyum çekirdeğe bağlı kompozit burç ve bağlantı parçaları.",
         },
         {
-          cat: "bellows",
+          cat: "profile",
           img: "/assets/products/white-background/extrusion.webp",
           mat: "EPDM · CR · VMQ",
           title: "Ekstrüzyon Profilleri ve Fitiller",
           desc: "Kabin, kapak, gemi ve endüstriyel muhafazalar için özel kesitli sürekli ekstrüzyon profilleri.",
         },
         {
-          cat: "bellows",
+          cat: "profile",
           img: "/assets/products/white-background/cable-grommet.webp",
           mat: "EPDM · NBR · CR · VMQ",
           title: "Kablo Geçit Lastikleri & Kelepçeleri",
@@ -691,7 +676,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       lblMsg: "Proje Detayları / Mesajınız *",
       phMsg:
         "Parça türü, çalışma sıcaklığı, temas eden akışkan, tahmini adet veya sorularınız...",
-      sla: "Çalışma saatleri içinde aynı gün dönüş",
+      sla: "1 iş günü içinde dönüş",
       submit: "Teklif Talebi Gönder",
       directKicker: "DOĞRUDAN İLETİŞİM",
       directTitle: "Hızlı Ulaşım",
@@ -706,9 +691,22 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       errReq:
         "Lütfen zorunlu alanları (*) eksiksiz ve geçerli bir e-posta adresiyle doldurun.",
       okMail:
-        "E-posta uygulamanız hazır mesajla açıldı. Açılmadıysa doğrudan info@mnskaucuk.com adresine yazabilirsiniz.",
+        "Mesajınız e-posta uygulamanızda hazırlandı; göndermek için uygulamada Gönder'e basın. Uygulama açılmadıysa mesajı kopyalayıp info@mnskaucuk.com adresine gönderebilirsiniz.",
       okSent:
-        "Talebiniz alındı. Mühendislik ekibimiz en kısa sürede dönüş yapacaktır.",
+        "Talebiniz alındı. Mühendislik ekibimiz 1 iş günü içinde dönüş yapacaktır.",
+      errSend:
+        "Mesajınız şu an gönderilemedi. Lütfen tekrar deneyin ya da mesajı kopyalayıp info@mnskaucuk.com adresine gönderin.",
+      filesNote:
+        "Teknik resim veya CAD dosyası (PDF, STEP, DXF) eklemek için dosyalarınızı e-posta ekiyle gönderin:",
+      filesLink: "Dosyaları e-postayla gönder",
+      copyMsg: "Mesajı kopyala",
+      mailLabels: {
+        name: "Ad Soyad",
+        company: "Firma",
+        email: "E-posta",
+        phone: "Telefon",
+        topic: "Konu",
+      },
     },
     articleUi: {
       crumbBlog: "Makaleler",
@@ -726,20 +724,20 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
   },
   en: {
     meta: {
-      siteName: "MNS Rubber & Machinery",
+      siteName: "MNS Kauçuk ve Makina",
       homeTitle:
-        "MNS Rubber & Machinery | Custom Elastomer & Rubber Parts Manufacturing",
+        "MNS Kauçuk ve Makina | Custom Elastomer & Rubber Parts Manufacturing",
       homeDescription:
         "From sample to series production: custom rubber and polyurethane parts for aerospace, defense and heavy industry, backed by our in-house CNC mold shop and 3D CMM metrology.",
-      aboutTitle: "About Us | MNS Rubber & Machinery",
+      aboutTitle: "About Us | MNS Kauçuk ve Makina",
       aboutDescription:
-        "MNS Rubber & Machinery — integrated CNC mold shop, 3D CMM metrology, and custom elastomer production in Tuzla / Istanbul.",
-      productsTitle: "Products | MNS Rubber & Machinery",
+        "MNS Kauçuk ve Makina — integrated CNC mold shop, 3D CMM metrology, and custom elastomer production in Tuzla / Istanbul.",
+      productsTitle: "Products | MNS Kauçuk ve Makina",
       productsDescription:
         "Custom rubber seals, O-rings, anti-vibration mounts, bellows, rubber-to-metal bonded parts, oil seals, and polyurethane components.",
-      contactTitle: "Contact & Request a Quote | MNS Rubber & Machinery",
+      contactTitle: "Contact & Request a Quote | MNS Kauçuk ve Makina",
       contactDescription:
-        "MNS Rubber & Machinery contact details, Tuzla / Istanbul address, and technical RFQ form.",
+        "MNS Kauçuk ve Makina contact details, Tuzla / Istanbul address, and technical RFQ form.",
     },
     common: {
       skipToContent: "Skip to main content",
@@ -779,7 +777,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "Single-roof engineering solutions for custom rubber, polyurethane, CNC mold making, and precision machining.",
       quickLinks: "Quick links",
       contact: "Contact",
-      copyright: "© 2026 MNS Rubber & Machinery · All rights reserved.",
+      copyright: "© 2026 MNS Kauçuk ve Makina · All rights reserved.",
     },
     home: {
       heroVersionLabel: "Hero version",
@@ -806,7 +804,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       prodH2Lead: "Product ",
       prodH2Strong: "Portfolio",
       prodSub:
-        "Custom manufacturing from prototype to series across eight product families with in-house machined steel molds and eight elastomer compound groups.",
+        "Custom manufacturing from prototype to series with in-house machined steel molds and 9 elastomer compound families.",
       matTitle: "9 Elastomer Compound Families",
       matList: [
         "EPDM",
@@ -833,8 +831,8 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           desc: "Custom-molded silicone and rubber diaphragms delivering high flexibility and tight sealing for regulators, pumps, and industrial valves.",
         },
         {
-          title: "Pin & Barrel Couplings",
-          desc: "Wear-resistant pin and barrel flexible coupling inserts and bushings protecting torque transmission in pumps and heavy drives.",
+          title: "Pin, Barrel & Star Couplings",
+          desc: "Wear-resistant pin, barrel, and star flexible coupling inserts and bushings protecting torque transmission in pumps and heavy drives.",
         },
         {
           title: "NBR & Polyurethane Seals",
@@ -967,7 +965,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       refH2Strong: "References",
       refH2Rest: " & Industrial Partners",
       refSub:
-        "Custom elastomer and tooling partner for leading aerospace, defense, shipyard, automotive, and industrial manufacturers.",
+        "Custom elastomer and tooling partner for leading aerospace, defense, shipyard, and industrial manufacturers.",
       refAriaLabel: "Reference companies",
       blogH2Lead: "Articles & ",
       blogH2Strong: "Technical Notes",
@@ -977,32 +975,22 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
     },
     about: {
       breadcrumb: "About Us",
-      h1Lead: "Elastomer Engineering ",
-      h1Strong: "Under One Roof.",
-      lead: "At MNS Rubber & Machinery, we control every stage from sample analysis and 3D CAD reconstruction to in-house CNC tooling and 3D CMM-verified series production.",
+      lead: "At MNS Kauçuk ve Makina, we control every stage from sample analysis and 3D CAD reconstruction to in-house CNC tooling and 3D CMM-verified series production.",
       founder: {
-        eyebrow: "FOUNDER · MNS RUBBER",
+        eyebrow: "FOUNDER · MNS KAUÇUK",
         title: "40 years of manufacturing heritage, next-generation vision.",
         name: "Munise Aktağ",
-        role: "Founder / Owner",
-        photoAlt: "MNS Rubber Founder Munise Aktağ",
+        role: "Founder / General Manager",
+        photoAlt: "MNS Kauçuk Founder Munise Aktağ",
         paragraphs: [
-          "Founded in 2026 by Munise Aktağ, MNS Rubber carries nearly 40 years of family manufacturing heritage forward with a modern industrial approach. Having trained hands-on on the shop floor for 7 years from the fundamentals upward, Aktağ gained direct expertise in machine operation, production workflows, and plant management.",
-          "During her years in the family business, she played an active role in transitioning from a traditional workshop model to a systematic, capacity-driven manufacturing structure—expanding both production output and the industrial client portfolio. In 2026, she established MNS Rubber to bring her own engineering and quality vision directly to production.",
+          "Founded in 2026 by Munise Aktağ, MNS Kauçuk carries nearly 40 years of family manufacturing heritage forward with a modern industrial approach. Having trained hands-on on the shop floor for 7 years from the fundamentals upward, Aktağ gained direct expertise in machine operation, production workflows, and plant management.",
+          "During her years in the family business, she played an active role in transitioning from a traditional workshop model to a systematic, capacity-driven manufacturing structure—expanding both production output and the industrial client portfolio. In 2026, she established MNS Kauçuk to bring her own vision directly to production.",
         ],
       },
-      stats: [
-        { value: "1,200 m²", label: "Total Production Area" },
-        { value: "3", label: "Production Units" },
-        { value: "17", label: "Specialists on Team" },
-        { value: "7–10 Tons", label: "Monthly Capacity" },
-      ],
       storyH2Lead: "Full Control from ",
       storyH2Strong: "Tooling to Series.",
-      storyParagraphs: [
-        "In custom rubber and polyurethane manufacturing, repeatable precision is never achieved at the press alone. Compound selection, shrinkage compensation, steel mold accuracy, and dimensional inspection must work as one continuous loop.",
+      storyText:
         "By keeping our CNC mold shop, metal machining, and 3D CMM inspection in-house, we eliminate multi-vendor handoffs and tolerance drift — taking even worn, undocumented samples cleanly into series production.",
-      ],
       pillars: [
         {
           kicker: "01 · REVERSE ENGINEERING",
@@ -1035,10 +1023,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         { code: "ISO 27001:2022", name: "Information Security" },
         { code: "ISO 10002:2018", name: "Customer Satisfaction" },
       ],
-      facilityKicker: "HEADQUARTERS & PLANT · ISTANBUL",
-      facilityTitle: "Tuzla / Istanbul",
-      facilityDesc:
-        "Project engineering, sample intake, technical consultations, and logistics coordination.",
     },
     productsPage: {
       breadcrumb: "Products",
@@ -1050,8 +1034,8 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         { key: "all", label: "All" },
         { key: "seal", label: "Sealing" },
         { key: "vib", label: "Vibration & Couplings" },
-        { key: "pu", label: "Wheels & Seals" },
-        { key: "bellows", label: "Profiles & Cables" },
+        { key: "pu", label: "Wheels & Rollers" },
+        { key: "profile", label: "Profiles & Cables" },
       ],
       ctaLabel: "Request quote →",
       items: [
@@ -1084,7 +1068,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           desc: "Wear-resistant pin, barrel, and spider flexible coupling inserts protecting torque transmission in pumps, compressors, and heavy drives.",
         },
         {
-          cat: "pu",
+          cat: "seal",
           img: "/assets/products/white-background/oil-seal.webp",
           mat: "PU · FKM · NBR",
           title: "NBR & Polyurethane Oil Seals",
@@ -1105,14 +1089,14 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           desc: "High-adhesion vulcanized assemblies bonded to precision-machined steel or aluminum inserts.",
         },
         {
-          cat: "bellows",
+          cat: "profile",
           img: "/assets/products/white-background/extrusion.webp",
           mat: "EPDM · CR · VMQ",
           title: "Extruded Profiles & Sealing Strips",
           desc: "Continuous custom-section profiles for enclosures, marine hatches, cabins, and industrial doors.",
         },
         {
-          cat: "bellows",
+          cat: "profile",
           img: "/assets/products/white-background/cable-grommet.webp",
           mat: "EPDM · NBR · CR · VMQ",
           title: "Cable Grommets & Rubber Clamps",
@@ -1202,7 +1186,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       lblMsg: "Project Details / Message *",
       phMsg:
         "Part type, operating temperature, fluid media, estimated quantity, or your questions...",
-      sla: "Same-day response during business hours",
+      sla: "Response within 1 business day",
       submit: "Send Quote Request",
       directKicker: "DIRECT CHANNELS",
       directTitle: "Reach Us Directly",
@@ -1217,9 +1201,22 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       errReq:
         "Please fill in all required fields (*) with a valid email address.",
       okMail:
-        "Your email client has opened with a pre-filled message. If it did not open, email info@mnskaucuk.com directly.",
+        "Your message is ready in your email app; press Send there to deliver it. If no app opened, copy the message and send it to info@mnskaucuk.com.",
       okSent:
-        "Your request has been sent. Our engineering team will get back to you shortly.",
+        "Your request has been received. Our engineering team will reply within 1 business day.",
+      errSend:
+        "Your message could not be sent right now. Please try again, or copy the message and send it to info@mnskaucuk.com.",
+      filesNote:
+        "To share drawings or CAD files (PDF, STEP, DXF), send them as email attachments:",
+      filesLink: "Send files by email",
+      copyMsg: "Copy message",
+      mailLabels: {
+        name: "Full name",
+        company: "Company",
+        email: "Email",
+        phone: "Phone",
+        topic: "Inquiry type",
+      },
     },
     articleUi: {
       crumbBlog: "Articles",
@@ -1237,20 +1234,20 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
   },
   de: {
     meta: {
-      siteName: "MNS Kautschuk & Maschinenbau",
+      siteName: "MNS Kauçuk ve Makina",
       homeTitle:
-        "MNS Kautschuk & Maschinenbau | Spezial-Elastomere & Gummiformteile",
+        "MNS Kauçuk ve Makina | Spezial-Elastomere & Gummiformteile",
       homeDescription:
         "Vom Muster zur Serie: kundenspezifische Kautschuk- und Polyurethanteile für Luftfahrt, Verteidigung und Schwerindustrie – mit eigenem CNC-Formenbau und 3D-CMM-Messtechnik.",
-      aboutTitle: "Über uns | MNS Kautschuk & Maschinenbau",
+      aboutTitle: "Über uns | MNS Kauçuk ve Makina",
       aboutDescription:
-        "MNS Kautschuk & Maschinenbau — eigener CNC-Formenbau, 3D CMM Messtechnik und kundenspezifische Elastomerfertigung in Tuzla / Istanbul.",
-      productsTitle: "Produkte | MNS Kautschuk & Maschinenbau",
+        "MNS Kauçuk ve Makina — eigener CNC-Formenbau, 3D CMM Messtechnik und kundenspezifische Elastomerfertigung in Tuzla / Istanbul.",
+      productsTitle: "Produkte | MNS Kauçuk ve Makina",
       productsDescription:
         "Kundenspezifische Gummidichtungen, O-Ringe, Schwingungsdämpfer, Faltenbälge, Gummi-Metall-Teile, Wellendichtringe und Polyurethan.",
-      contactTitle: "Kontakt & Angebotsanfrage | MNS Kautschuk & Maschinenbau",
+      contactTitle: "Kontakt & Angebotsanfrage | MNS Kauçuk ve Makina",
       contactDescription:
-        "Kontaktinformationen, Standort Tuzla / Istanbul und technisches Angebotsformular von MNS Kautschuk & Maschinenbau.",
+        "Kontaktinformationen, Standort Tuzla / Istanbul und technisches Angebotsformular von MNS Kauçuk ve Makina.",
     },
     common: {
       skipToContent: "Zum Hauptinhalt springen",
@@ -1291,7 +1288,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       quickLinks: "Schnellzugriff",
       contact: "Kontakt",
       copyright:
-        "© 2026 MNS Kautschuk & Maschinenbau · Alle Rechte vorbehalten.",
+        "© 2026 MNS Kauçuk ve Makina · Alle Rechte vorbehalten.",
     },
     home: {
       heroVersionLabel: "Hero-Version",
@@ -1318,7 +1315,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       prodH2Lead: "Produkt",
       prodH2Strong: "portfolio",
       prodSub:
-        "Sonderfertigung vom Prototyp bis zur Serie in acht Produktfamilien mit eigengefertigten Stahlformen und acht Elastomergruppen.",
+        "Sonderfertigung vom Prototyp bis zur Serie mit eigengefertigten Stahlformen und 9 Elastomer-Werkstoffgruppen.",
       matTitle: "9 Elastomer-Werkstoffgruppen",
       matList: [
         "EPDM",
@@ -1345,8 +1342,8 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           desc: "Kundenspezifisch geformte Silikon- und Gummimembranen mit hoher Flexibilität und Dichtheit für Regler, Pumpen und Industrieventile.",
         },
         {
-          title: "Bolzen- & Fasskupplungen",
-          desc: "Verschleißfeste Bolzen- und Fasskupplungselemente sowie Buchsen zur sicheren Drehmomentübertragung in Pumpen und Antrieben.",
+          title: "Bolzen-, Fass- & Sternkupplungen",
+          desc: "Verschleißfeste Bolzen-, Fass- und Sternkupplungselemente sowie Buchsen zur sicheren Drehmomentübertragung in Pumpen und Antrieben.",
         },
         {
           title: "NBR- & Polyurethan-Dichtungen",
@@ -1454,7 +1451,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         },
         {
           title: "Verteidigungsindustrie",
-          desc: "Klappendichtungen, Schockisolatoren und vertrauliches Werkzeugmanagement für extreme Klima- und Einsatzbedingungen.",
+          desc: "Lukendichtungen, Schockisolatoren und vertrauliches Werkzeugmanagement für extreme Klima- und Einsatzbedingungen.",
           ariaLabel: "Verteidigungsindustrie-Anwendung",
         },
         {
@@ -1474,7 +1471,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         },
         {
           title: "Schwerindustrie",
-          desc: "Hochdruck-Polyurethan-Hydraulikdichtungen, schwere Konuslager und staubgeschützte Mehrwellen-Faltenbälge.",
+          desc: "Hochdruck-Polyurethan-Hydraulikdichtungen, schwere Konuslager und mehrfaltige Schutzbälge gegen Staub und Schlamm.",
           ariaLabel: "Schwerindustrie-Anwendung",
         },
       ],
@@ -1483,7 +1480,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       refH2Strong: "Referenzen",
       refH2Rest: " & Industriepartner",
       refSub:
-        "Lösungspartner für Spezial-Elastomere und Formenbau für führende Unternehmen aus Luftfahrt, Werften, Automotive und Industrie.",
+        "Lösungspartner für Spezial-Elastomere und Formenbau für führende Unternehmen aus Luftfahrt, Verteidigung, Werften und Industrie.",
       refAriaLabel: "Referenzunternehmen",
       blogH2Lead: "Fachbeiträge & ",
       blogH2Strong: "Technik-Notizen",
@@ -1493,32 +1490,22 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
     },
     about: {
       breadcrumb: "Über uns",
-      h1Lead: "Elastomertechnik ",
-      h1Strong: "unter einem Dach.",
-      lead: "Bei MNS Kautschuk & Maschinenbau steuern wir den gesamten Weg — von der Musteranalyse über 3D-CAD und eigenen CNC-Formenbau bis zur CMM-geprüften Serienfertigung.",
+      lead: "Bei MNS Kauçuk ve Makina steuern wir den gesamten Weg — von der Musteranalyse über 3D-CAD und eigenen CNC-Formenbau bis zur CMM-geprüften Serienfertigung.",
       founder: {
-        eyebrow: "GRÜNDERIN · MNS KAUTSCHUK",
+        eyebrow: "GRÜNDERIN · MNS KAUÇUK",
         title: "40 Jahre Fertigungserfahrung, moderne Produktionsvision.",
         name: "Munise Aktağ",
-        role: "Gründerin / Inhaberin",
-        photoAlt: "MNS Kautschuk Gründerin Munise Aktağ",
+        role: "Gründerin / Geschäftsführerin",
+        photoAlt: "MNS Kauçuk Gründerin Munise Aktağ",
         paragraphs: [
-          "Das 2026 von Munise Aktağ gegründete Unternehmen MNS Kautschuk führt rund 40 Jahre familiäre Fertigungstradition mit einem modernen Produktionsansatz in die Zukunft. Über 7 Jahre hinweg wuchs Aktağ von den Grundlagen an direkt in der Fertigung auf und sammelte praxisnahe Erfahrung in Maschinenbedienung, Produktionsprozessen und Betriebsführung.",
-          "Im Familienbetrieb gestaltete sie den Übergang von einer handwerklichen Werkstatt hin zu einer systematischen, kapazitätsorientierten Industriestruktur aktiv mit und baute Produktionsleistung sowie Kundenportfolio aus. 2026 gründete sie MNS Kautschuk, um ihre eigene Qualitäts- und Fertigungsvision unmittelbar umzusetzen.",
+          "Das 2026 von Munise Aktağ gegründete Unternehmen MNS Kauçuk führt rund 40 Jahre familiäre Fertigungstradition mit einem modernen Produktionsansatz in die Zukunft. Über 7 Jahre hinweg wuchs Aktağ von den Grundlagen an direkt in der Fertigung auf und sammelte praxisnahe Erfahrung in Maschinenbedienung, Produktionsprozessen und Betriebsführung.",
+          "Im Familienbetrieb gestaltete sie den Übergang von einer handwerklichen Werkstatt hin zu einer systematischen, kapazitätsorientierten Industriestruktur aktiv mit und baute Produktionsleistung sowie Kundenportfolio aus. 2026 gründete sie MNS Kauçuk, um ihre eigene Vision unmittelbar in die Produktion einzubringen.",
         ],
       },
-      stats: [
-        { value: "1.200 m²", label: "Gesamtproduktionsfläche" },
-        { value: "3", label: "Fertigungsbereiche" },
-        { value: "17", label: "Fachkräfte im Team" },
-        { value: "7–10 t", label: "Monatskapazität" },
-      ],
       storyH2Lead: "Volle Kontrolle vom ",
       storyH2Strong: "Werkzeug bis zur Serie.",
-      storyParagraphs: [
-        "Reproduzierbare Maßhaltigkeit bei Gummi- und Polyurethanbauteilen entsteht nicht erst in der Presse — Werkstoffwahl, Schwindungsausgleich, CNC-Formenbau und Messtechnik müssen nahtlos ineinandergreifen.",
+      storyText:
         "Da wir Formenbau, Metallbearbeitung und 3D-CMM-Prüfung im eigenen Haus bündeln, vermeiden wir Schnittstellenverluste und überführen selbst zeichnungslose Muster schnell in die Serie.",
-      ],
       pillars: [
         {
           kicker: "01 · REVERSE ENGINEERING",
@@ -1543,7 +1530,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       ],
       isoTitle: "Qualitäts- & Managementzertifikate",
       isoSub:
-        "Unsere Prozesse in Qualität, Umwelt, Arbeitssicherheit, Informationssicherheit und Kundenzufriedenheit sind nach ISO zertifiziert.",
+        "Unsere Prozesse in Qualität, Umwelt, Arbeitssicherheit, Informationssicherheit und Kundenzufriedenheit sind im Rahmen von UAC International Certification zertifiziert.",
       isoCards: [
         { code: "ISO 9001:2015", name: "Qualitätsmanagement" },
         { code: "ISO 14001:2015", name: "Umweltmanagement" },
@@ -1551,10 +1538,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         { code: "ISO 27001:2022", name: "Informationssicherheit" },
         { code: "ISO 10002:2018", name: "Kundenzufriedenheit" },
       ],
-      facilityKicker: "HAUPTSITZ & WERK · ISTANBUL",
-      facilityTitle: "Tuzla / Istanbul",
-      facilityDesc:
-        "Projektierung, Musterannahme, technische Beratung und Logistikkoordination.",
     },
     productsPage: {
       breadcrumb: "Produkte",
@@ -1566,8 +1549,8 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         { key: "all", label: "Alle" },
         { key: "seal", label: "Dichtungen" },
         { key: "vib", label: "Schwingung & Kupplung" },
-        { key: "pu", label: "Räder & Ringe" },
-        { key: "bellows", label: "Profile & Kabel" },
+        { key: "pu", label: "Räder & Walzen" },
+        { key: "profile", label: "Profile & Kabel" },
       ],
       ctaLabel: "Angebot anfordern →",
       items: [
@@ -1600,7 +1583,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           desc: "Verschleißfeste Bolzen-, Fass- und Sternkupplungselemente zur sicheren Drehmomentübertragung in Pumpen und Antrieben.",
         },
         {
-          cat: "pu",
+          cat: "seal",
           img: "/assets/products/white-background/oil-seal.webp",
           mat: "PU · FKM · NBR",
           title: "NBR- & Polyurethan-Wellendichtringe",
@@ -1621,14 +1604,14 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           desc: "Hochfeste Vulkanisationsverbindungen auf präzisionsgefertigten Stahl- oder Aluminiumkernen.",
         },
         {
-          cat: "bellows",
+          cat: "profile",
           img: "/assets/products/white-background/extrusion.webp",
           mat: "EPDM · CR · VMQ",
           title: "Extrusionsprofile & Dichtbänder",
           desc: "Kundenspezifische Endlosprofile für Kabinen, Luken, Schaltschränke und Industriegehäuse.",
         },
         {
-          cat: "bellows",
+          cat: "profile",
           img: "/assets/products/white-background/cable-grommet.webp",
           mat: "EPDM · NBR · CR · VMQ",
           title: "Kabeldurchführungen & Gummischellen",
@@ -1718,7 +1701,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       lblMsg: "Projektdetails / Nachricht *",
       phMsg:
         "Bauteilart, Betriebstemperatur, Medium, Stückzahl oder Ihre Fragen...",
-      sla: "Rückmeldung am selben Werktag",
+      sla: "Rückmeldung innerhalb eines Werktags",
       submit: "Anfrage senden",
       directKicker: "DIREKTER KONTAKT",
       directTitle: "Schnell erreichbar",
@@ -1733,9 +1716,22 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       errReq:
         "Bitte füllen Sie alle Pflichtfelder (*) mit einer gültigen E-Mail-Adresse aus.",
       okMail:
-        "Ihr E-Mail-Programm wurde mit einer vorbereiteten Nachricht geöffnet. Alternativ schreiben Sie direkt an info@mnskaucuk.com.",
+        "Ihre Nachricht ist in Ihrem E-Mail-Programm vorbereitet; klicken Sie dort auf Senden. Hat sich kein Programm geöffnet, kopieren Sie die Nachricht und senden Sie sie an info@mnskaucuk.com.",
       okSent:
-        "Ihre Anfrage wurde übermittelt. Unser Ingenieurteam meldet sich in Kürze.",
+        "Ihre Anfrage ist eingegangen. Unser Ingenieurteam meldet sich innerhalb eines Werktags.",
+      errSend:
+        "Ihre Nachricht konnte gerade nicht gesendet werden. Bitte versuchen Sie es erneut oder kopieren Sie die Nachricht und senden Sie sie an info@mnskaucuk.com.",
+      filesNote:
+        "Zeichnungen oder CAD-Dateien (PDF, STEP, DXF) senden Sie bitte als E-Mail-Anhang:",
+      filesLink: "Dateien per E-Mail senden",
+      copyMsg: "Nachricht kopieren",
+      mailLabels: {
+        name: "Name",
+        company: "Unternehmen",
+        email: "E-Mail",
+        phone: "Telefon",
+        topic: "Anliegen",
+      },
     },
     articleUi: {
       crumbBlog: "Fachbeiträge",

@@ -7,10 +7,11 @@ import { getHomePath } from "@/i18n/routes";
 import { SITE_CONTACT } from "@/data/site";
 import { TRANSLATIONS } from "@/data/translations";
 import { TuzlaMap } from "./TuzlaMap";
+import { cardData } from "@/data/card";
+import { buildLinks } from "@/lib/card";
 
-const MAP_LAT = 40.8396482;
-const MAP_LNG = 29.2959073;
-const OSM_DIRECTIONS_URL = `https://www.openstreetmap.org/?mlat=${MAP_LAT}&mlon=${MAP_LNG}#map=17/${MAP_LAT}/${MAP_LNG}`;
+// Yol tarifi kartvizitle aynı Google Maps bağlantısını kullanır (konum: src/data/card.ts → location)
+const DIRECTIONS_URL = buildLinks(cardData).directions;
 
 export function ContactView({ locale }: { locale: Locale }) {
   const { contactPage, common } = TRANSLATIONS[locale];
@@ -23,9 +24,13 @@ export function ContactView({ locale }: { locale: Locale }) {
   const [message, setMessage] = useState("");
 
   const [invalid, setInvalid] = useState<Record<string, boolean>>({});
-  const [status, setStatus] = useState<{ msg: string; isErr: boolean } | null>(
-    null
-  );
+  const [status, setStatus] = useState<{
+    msg: string;
+    isErr: boolean;
+    showCopy: boolean;
+  } | null>(null);
+  const [botcheck, setBotcheck] = useState(false);
+  const [msgCopied, setMsgCopied] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -49,6 +54,52 @@ export function ContactView({ locale }: { locale: Locale }) {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const buildMessage = () => {
+    const L = contactPage.mailLabels;
+    const subject = `${topic} — ${company.trim()}`;
+    const body = [
+      `${L.name}: ${name.trim()}`,
+      `${L.company}: ${company.trim()}`,
+      `${L.email}: ${email.trim()}`,
+      phone.trim() ? `${L.phone}: ${phone.trim()}` : null,
+      `${L.topic}: ${topic}`,
+      "",
+      message.trim(),
+    ]
+      .filter((x): x is string => x !== null)
+      .join("\n");
+    return { subject, body };
+  };
+
+  const copyText = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        // ignore fallback error
+      }
+      ta.remove();
+      return ok;
+    }
+  };
+
+  const handleCopyMessage = async () => {
+    const { subject, body } = buildMessage();
+    if (await copyText(`${subject}\n\n${body}`)) {
+      setMsgCopied(true);
+      setTimeout(() => setMsgCopied(false), 2000);
+    }
+  };
+
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
@@ -61,61 +112,65 @@ export function ContactView({ locale }: { locale: Locale }) {
     setInvalid(nextInvalid);
 
     if (Object.values(nextInvalid).some(Boolean)) {
-      setStatus({ msg: contactPage.errReq, isErr: true });
+      setStatus({ msg: contactPage.errReq, isErr: true, showCopy: false });
       return;
     }
 
-    if (SITE_CONTACT.formEndpoint) {
+    // Bot tuzağı: insanlar bu gizli kutuyu görmez, dolduruluysa gönderme
+    if (botcheck) return;
+
+    const { subject, body } = buildMessage();
+
+    if (SITE_CONTACT.web3formsKey) {
       setSubmitting(true);
       try {
-        const res = await fetch(SITE_CONTACT.formEndpoint, {
+        const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json",
           },
           body: JSON.stringify({
+            access_key: SITE_CONTACT.web3formsKey,
+            subject: `[Web] ${subject}`,
+            from_name: `${name.trim()} (${company.trim()})`,
+            replyto: email.trim(),
             name: name.trim(),
             company: company.trim(),
             email: email.trim(),
             phone: phone.trim(),
             topic,
             message: message.trim(),
+            language: locale,
           }),
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = (await res.json().catch(() => null)) as
+          | { success?: boolean }
+          | null;
+        if (!res.ok || !data?.success) throw new Error(`HTTP ${res.status}`);
         setName("");
         setCompany("");
         setEmail("");
         setPhone("");
         setMessage("");
-        setStatus({ msg: contactPage.okSent, isErr: false });
+        setStatus({ msg: contactPage.okSent, isErr: false, showCopy: false });
       } catch {
-        setStatus({ msg: contactPage.okMail, isErr: false });
+        setStatus({ msg: contactPage.errSend, isErr: true, showCopy: true });
       } finally {
         setSubmitting(false);
       }
       return;
     }
 
-    const subject = `${topic} — ${company.trim()}`;
-    const body = [
-      `Ad Soyad: ${name.trim()}`,
-      `Firma: ${company.trim()}`,
-      `E-posta: ${email.trim()}`,
-      phone.trim() ? `Telefon: ${phone.trim()}` : null,
-      `Konu: ${topic}`,
-      "",
-      message.trim(),
-    ]
-      .filter((x): x is string => x !== null)
-      .join("\n");
-
     window.location.href = `mailto:${SITE_CONTACT.email}?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(body)}`;
-    setStatus({ msg: contactPage.okMail, isErr: false });
+    setStatus({ msg: contactPage.okMail, isErr: false, showCopy: true });
   };
+
+  const filesMailHref = `mailto:${SITE_CONTACT.email}?subject=${encodeURIComponent(
+    `${contactPage.topics[0].value}${company.trim() ? ` — ${company.trim()}` : ""}`
+  )}`;
 
   return (
     <div className="ct-page">
@@ -246,7 +301,35 @@ export function ContactView({ locale }: { locale: Locale }) {
                 hidden={!status}
               >
                 {status?.msg ?? ""}
+                {status?.showCopy && (
+                  <>
+                    {" "}
+                    <button
+                      type="button"
+                      className={`ct-copy mono${msgCopied ? " is-ok" : ""}`}
+                      onClick={handleCopyMessage}
+                    >
+                      {msgCopied ? contactPage.copied : contactPage.copyMsg}
+                    </button>
+                  </>
+                )}
               </p>
+
+              <p className="ct-files">
+                {contactPage.filesNote}{" "}
+                <a href={filesMailHref}>{contactPage.filesLink} →</a>
+              </p>
+
+              <input
+                type="checkbox"
+                name="botcheck"
+                className="ct-botcheck"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                checked={botcheck}
+                onChange={(e) => setBotcheck(e.target.checked)}
+              />
 
               <div className="ct-form-foot">
                 <span className="ct-sla mono">{contactPage.sla}</span>
@@ -266,7 +349,7 @@ export function ContactView({ locale }: { locale: Locale }) {
             className="ct-aside"
             aria-label={contactPage.asideAriaLabel}
           >
-            <TuzlaMap locale={locale} directionsUrl={OSM_DIRECTIONS_URL} />
+            <TuzlaMap locale={locale} directionsUrl={DIRECTIONS_URL} />
 
             <div className="ct-meta">
               <div className="ct-meta__addr">
