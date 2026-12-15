@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import { getHomePath, getSectionPath } from "@/i18n/routes";
-import { SITE_CONTACT } from "@/data/site";
+import { ANALYTICS_ENABLED, SITE_CONTACT } from "@/data/site";
 import { TRANSLATIONS } from "@/data/translations";
 import { UI } from "@/data/ui";
 import { BrandLogo } from "./BrandLogo";
+import { CookieSettingsButton } from "./CookieSettingsButton";
 import { InstagramIcon, LinkedInIcon } from "./Icons";
 
 export function SiteFooter({
@@ -81,6 +82,7 @@ export function SiteFooter({
           <nav className="mns-footer__legal" aria-label={ui.footerLegal}>
             <Link href={getSectionPath(locale, "privacy")}>{ui.nav.privacy}</Link>
             <Link href={getSectionPath(locale, "imprint")}>{ui.nav.imprint}</Link>
+            {ANALYTICS_ENABLED && <CookieSettingsButton label={ui.cookies.settings} />}
           </nav>
         </div>
       </div>

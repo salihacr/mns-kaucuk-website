@@ -147,7 +147,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 16px;
   padding-top: 8px;
 }
@@ -155,13 +155,8 @@
   border: 0;
   border-radius: 0;
 }
-.ct-sla {
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  color: var(--ink-muted);
-}
 
-/* Sağ: Özel Tasarım Swiss-Industrial OpenStreetMap (CARTO Positron) */
+/* Sağ: iletişim kanalları ve OpenFreeMap haritası */
 .ct-aside {
   display: flex;
   flex-direction: column;
@@ -447,9 +442,6 @@
   }
   .ct-form-foot .btn-gold-lg {
     width: 100%;
-  }
-  .ct-sla {
-    text-align: center;
   }
 }
 

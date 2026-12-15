@@ -27,9 +27,9 @@ export const SECTION_SLUGS: Record<SectionKey, Record<Locale, string>> = {
     de: "kontakt",
   },
   articles: {
-    tr: "makaleler",
-    en: "articles",
-    de: "beitraege",
+    tr: "blog",
+    en: "blog",
+    de: "blog",
   },
   privacy: {
     tr: "gizlilik",

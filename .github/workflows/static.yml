@@ -37,6 +37,8 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: ${{ vars.BASE_PATH }}
           NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://mnskaucuk.com' }}
           NEXT_PUBLIC_WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
+          # Google Analytics 4 ölçüm kimliği (G-XXXXXXXXXX). Boşsa analiz ve çerez bildirimi kapalıdır.
+          NEXT_PUBLIC_GA_ID: ${{ vars.GA_ID }}
         run: npm run build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

@@ -6,7 +6,7 @@
  * Bir hizmet sağlayıcı (barındırma, e-posta, form) değişirse ilgili paragrafı güncelleyin.
  */
 import type { Locale } from "@/i18n/config";
-import { COMPANY, SITE_CONTACT } from "./site";
+import { ANALYTICS_ENABLED, COMPANY, SITE_CONTACT } from "./site";
 
 export const LEGAL_UPDATED = "2026-12-15";
 
@@ -33,6 +33,9 @@ const address = (l: Locale) =>
   [C.street, [C.postalCode, C.city].filter(Boolean).join(" "), C.country[l]].join(", ");
 const phones = `${SITE_CONTACT.landlineDisplay} · ${SITE_CONTACT.mobileDisplay}`;
 const mail = SITE_CONTACT.email;
+/** Google Analytics paragrafları yalnızca ölçüm kimliği tanımlıysa metne eklenir. */
+const GA = ANALYTICS_ENABLED;
+const ifGa = (...items: string[]) => (GA ? items : []);
 
 /* ------------------------------------------------------------------ */
 /* GİZLİLİK / KVKK                                                     */
@@ -59,6 +62,9 @@ const PRIVACY: Record<Locale, LegalPage> = {
           "E-posta, telefon ve WhatsApp ile iletişim: paylaştığınız iletişim bilgileri ile teknik resim, numune bilgisi gibi içerikler. Amaç ve hukuki sebep yukarıdakiyle aynıdır.",
           "Sunucu kayıtları: siteyi ziyaret ettiğinizde IP adresiniz, tarih ve saat, istenen sayfa ve tarayıcı bilgisi barındırma hizmeti sağlayıcısı tarafından güvenlik ve sitenin çalışması amacıyla otomatik olarak kaydedilir. Hukuki sebep: meşru menfaat (KVKK m. 5/2-f; GDPR m. 6/1-f).",
           "Harita: İletişim sayfasındaki ve dijital kartvizitteki harita, açık kaynaklı OpenFreeMap hizmetinden yüklenir. Hizmet kayıt ve çerez kullanmaz; haritanın görüntülenebilmesi için tarayıcınız harita sunucusuna bağlanır ve bu sırada IP adresiniz teknik olarak iletilir. Hukuki sebep: konumumuzu ziyaretçilere göstermedeki meşru menfaatimiz (KVKK m. 5/2-f; GDPR m. 6/1-f).",
+          ...ifGa(
+            "Ziyaret istatistikleri (Google Analytics 4): Yalnızca çerez bildiriminde onay vermeniz hâlinde, sitenin nasıl kullanıldığını anlamak ve geliştirmek amacıyla; ziyaret ettiğiniz sayfalar, ziyaret süresi, geldiğiniz site, cihaz, işletim sistemi ve tarayıcı türü, IP adresinden türetilen yaklaşık konum (ülke ve şehir) ile form gönderimi ve telefon, e-posta veya WhatsApp bağlantısına tıklama gibi olaylar, tarayıcınıza atanan rastgele bir kimlikle birlikte işlenir. Google Analytics 4 IP adreslerini kaydetmez; Google sinyalleri ve reklam kişiselleştirme kapalıdır, adınız veya e-posta adresiniz gibi bilgiler Google'a gönderilmez. Hukuki sebep: açık rızanız (KVKK m. 5/1 ve yurt dışına aktarım için m. 9; GDPR m. 6/1-a)."
+          ),
         ],
       },
       {
@@ -70,6 +76,9 @@ const PRIVACY: Record<Locale, LegalPage> = {
           `Barındırma hizmeti sağlayıcısı: ${C.hostingProvider}. Sunucu kayıtları bu sağlayıcı tarafından tutulur ve yurt dışında işlenebilir.`,
           "Form iletim hizmeti (Web3Forms): İletişim formu bu hizmet üzerinden gönderildiğinde form içeriği yurt dışındaki sunucular aracılığıyla e-posta adresimize iletilir. Bu aktarım, formdaki onay kutusunu işaretleyerek verdiğiniz açık rızaya dayanır (KVKK m. 9). Onay vermek istemezseniz bize doğrudan e-posta veya telefonla ulaşabilirsiniz.",
           "Harita hizmeti (OpenFreeMap): Harita görüntülenirken IP adresiniz harita sunucusuna iletilir.",
+          ...ifGa(
+            "Analiz hizmeti (Google Analytics — Google Ireland Limited, İrlanda ve Google LLC, ABD): Onay vermeniz hâlinde yukarıda belirtilen kullanım verileri Google sunucularına aktarılır ve ABD dahil yurt dışında işlenebilir. Bu aktarım açık rızanıza dayanır (KVKK m. 9). Google'ın gizlilik politikası: https://policies.google.com/privacy"
+          ),
           "E-posta altyapı hizmeti sağlayıcımız: Bize gönderdiğiniz e-postalar bu hizmet aracılığıyla saklanır.",
           "Yasal bir zorunluluk olduğunda yetkili kamu kurum ve kuruluşları.",
         ],
@@ -77,21 +86,32 @@ const PRIVACY: Record<Locale, LegalPage> = {
       {
         h: "4. Toplama yöntemi",
         p: [
-          "Veriler; iletişim formu, e-posta, telefon ve WhatsApp yoluyla sizin tarafınızdan, sunucu kayıtları ise siteyi ziyaretiniz sırasında otomatik olarak elektronik ortamda toplanır.",
+          GA
+            ? "Veriler; iletişim formu, e-posta, telefon ve WhatsApp yoluyla sizin tarafınızdan, sunucu kayıtları ile (onay vermeniz hâlinde) ziyaret istatistikleri ise siteyi ziyaretiniz sırasında çerezler aracılığıyla otomatik olarak elektronik ortamda toplanır."
+            : "Veriler; iletişim formu, e-posta, telefon ve WhatsApp yoluyla sizin tarafınızdan, sunucu kayıtları ise siteyi ziyaretiniz sırasında otomatik olarak elektronik ortamda toplanır.",
         ],
       },
       {
         h: "5. Saklama süresi",
         p: [
           "İletişim ve teklif talepleri, talep sonuçlandıktan sonra en fazla 2 yıl saklanır. Talep bir ticari ilişkiye dönüşürse, ilgili kayıtlar Türk Ticaret Kanunu ve vergi mevzuatındaki süreler (genellikle 10 yıl) boyunca saklanır. Süre dolduğunda veriler silinir, yok edilir veya anonim hâle getirilir.",
+          ...ifGa(
+            "Google Analytics'teki ziyaret istatistikleri en fazla 14 ay saklanır ve bu süre sonunda Google tarafından otomatik olarak silinir."
+          ),
         ],
       },
       {
         h: "6. Çerezler ve tarayıcı depolama",
-        p: [
-          "Sitemiz çerez kullanmaz; ziyaretçi istatistiği, reklam veya izleme aracı bulunmaz. Yazı tipleri kendi sunucumuzdan yüklenir.",
-          "Tarayıcınızın yerel depolama alanında yalnızca seçtiğiniz dil saklanır. Bu bilgiler sitenin istediğiniz şekilde çalışması için gereklidir, bize gönderilmez ve tarayıcı ayarlarınızdan silinebilir.",
-        ],
+        p: GA
+          ? [
+              "Sitemiz zorunlu olmayan çerez olarak yalnızca Google Analytics çerezlerini (_ga ve _ga_<kimlik>, saklama süresi en fazla 2 yıl) kullanır ve bunları yalnızca çerez bildiriminde “Kabul et” seçeneğini işaretlemeniz hâlinde yerleştirir. Onay vermezseniz analiz çerezi yerleştirilmez ve Google Analytics'e bağlantı kurulmaz. Reklam veya yeniden pazarlama aracı kullanılmaz. Yazı tipleri kendi sunucumuzdan yüklenir.",
+              "Tercihinizi istediğiniz zaman sayfanın alt bilgisindeki “Çerez tercihleri” bağlantısından değiştirebilir ve onayınızı geri alabilirsiniz; onayınızı geri aldığınızda analiz çerezleri silinir ve ölçüm durdurulur.",
+              "Tarayıcınızın yerel depolama alanında yalnızca seçtiğiniz dil ve çerez tercihiniz saklanır. Bu bilgiler sitenin istediğiniz şekilde çalışması için gereklidir, bize gönderilmez ve tarayıcı ayarlarınızdan silinebilir.",
+            ]
+          : [
+              "Sitemiz çerez kullanmaz; ziyaretçi istatistiği, reklam veya izleme aracı bulunmaz. Yazı tipleri kendi sunucumuzdan yüklenir.",
+              "Tarayıcınızın yerel depolama alanında yalnızca seçtiğiniz dil saklanır. Bu bilgiler sitenin istediğiniz şekilde çalışması için gereklidir, bize gönderilmez ve tarayıcı ayarlarınızdan silinebilir.",
+            ],
       },
       {
         h: "7. Dış bağlantılar",
@@ -141,6 +161,9 @@ const PRIVACY: Record<Locale, LegalPage> = {
           "Email, phone and WhatsApp: the contact details and content you share, such as drawings or sample information. Same purpose and legal basis as above.",
           "Server logs: when you visit the site, your IP address, date and time, requested page and browser information are recorded automatically by our hosting provider for security and operation. Legal basis: legitimate interest (GDPR Art. 6(1)(f)).",
           "Maps: the maps on the contact page and the digital business card are loaded from the open-source OpenFreeMap service, which uses no accounts or cookies. To display the map, your browser connects to the map server and your IP address is transmitted for technical reasons. Legal basis: our legitimate interest in showing visitors our location (GDPR Art. 6(1)(f)).",
+          ...ifGa(
+            "Visit statistics (Google Analytics 4): only if you accept in the cookie notice, we process the pages you visit, visit duration, referring site, device, operating system and browser type, approximate location derived from your IP address (country and city), and events such as form submissions and clicks on phone, email or WhatsApp links, together with a random identifier assigned to your browser. Purpose: to understand and improve how the site is used. Google Analytics 4 does not log IP addresses; Google signals and ad personalisation are disabled, and no names or email addresses are sent to Google. Legal basis: your consent (GDPR Art. 6(1)(a); KVKK Art. 5(1) and Art. 9)."
+          ),
         ],
       },
       {
@@ -150,6 +173,9 @@ const PRIVACY: Record<Locale, LegalPage> = {
           `Hosting provider: ${C.hostingProvider}. Server logs are kept by this provider and may be processed outside Türkiye and the EU.`,
           "Form delivery service (Web3Forms): when the contact form is sent through this service, its content is delivered to our mailbox via servers abroad. This transfer is based on the consent you give by ticking the box in the form. If you prefer not to consent, you can email or call us directly.",
           "Map service (OpenFreeMap): your IP address is sent to the map server when the map is displayed.",
+          ...ifGa(
+            "Analytics service (Google Analytics — Google Ireland Limited, Ireland, and Google LLC, USA): if you consent, the usage data described above is transferred to Google and may be processed in the USA. Google LLC is certified under the EU-U.S. Data Privacy Framework (GDPR Art. 45); for Turkish law the transfer is based on your consent (KVKK Art. 9). Google's privacy policy: https://policies.google.com/privacy"
+          ),
           "Our email service provider, which stores the emails you send us.",
           "Public authorities where we are legally required to disclose data.",
         ],
@@ -158,14 +184,21 @@ const PRIVACY: Record<Locale, LegalPage> = {
         h: "4. Retention",
         p: [
           "Inquiries are kept for up to 2 years after they are closed. If an inquiry leads to a business relationship, records are kept for the periods required by Turkish commercial and tax law (generally 10 years). Data is then deleted or anonymised.",
+          ...ifGa("Visit statistics in Google Analytics are kept for no more than 14 months and are then deleted automatically by Google."),
         ],
       },
       {
         h: "5. Cookies and browser storage",
-        p: [
-          "This site does not use cookies, analytics, advertising or tracking tools. Fonts are served from our own server.",
-          "Your browser's local storage only keeps your language choice. This is needed for the site to work as you asked, is not sent to us and can be deleted in your browser settings.",
-        ],
+        p: GA
+          ? [
+              "The only non-essential cookies on this site are Google Analytics cookies (_ga and _ga_<ID>, kept for up to 2 years), and they are set only if you choose “Accept” in the cookie notice. If you do not consent, no analytics cookies are set and no connection to Google Analytics is made. We use no advertising or remarketing tools. Fonts are served from our own server.",
+              "You can change your choice or withdraw consent at any time via “Cookie settings” in the footer; when you withdraw, the analytics cookies are deleted and measurement stops.",
+              "Your browser's local storage only keeps your language and cookie choices. This is needed for the site to work as you asked, is not sent to us and can be deleted in your browser settings.",
+            ]
+          : [
+              "This site does not use cookies, analytics, advertising or tracking tools. Fonts are served from our own server.",
+              "Your browser's local storage only keeps your language choice. This is needed for the site to work as you asked, is not sent to us and can be deleted in your browser settings.",
+            ],
       },
       {
         h: "6. External links",
@@ -203,6 +236,9 @@ const PRIVACY: Record<Locale, LegalPage> = {
           "E-Mail, Telefon und WhatsApp: die von Ihnen übermittelten Kontaktdaten und Inhalte wie Zeichnungen oder Musterangaben. Zweck und Rechtsgrundlage wie oben.",
           "Server-Logfiles: Beim Besuch der Website erfasst unser Hosting-Anbieter automatisch IP-Adresse, Datum und Uhrzeit, aufgerufene Seite und Browserangaben, um Sicherheit und Betrieb zu gewährleisten. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.",
           "Karten: Die Karten auf der Kontaktseite und der digitalen Visitenkarte werden vom Open-Source-Dienst OpenFreeMap geladen, der ohne Konten und Cookies arbeitet. Zur Anzeige verbindet sich Ihr Browser mit dem Kartenserver; dabei wird Ihre IP-Adresse technisch bedingt übertragen. Rechtsgrundlage: unser berechtigtes Interesse, Besuchern unseren Standort zu zeigen (Art. 6 Abs. 1 lit. f DSGVO).",
+          ...ifGa(
+            "Besuchsstatistik (Google Analytics 4): Nur wenn Sie im Cookie-Hinweis einwilligen, verarbeiten wir aufgerufene Seiten, Verweildauer, verweisende Website, Gerät, Betriebssystem und Browsertyp, den aus Ihrer IP-Adresse abgeleiteten ungefähren Standort (Land und Stadt) sowie Ereignisse wie Formularversand und Klicks auf Telefon-, E-Mail- oder WhatsApp-Links, jeweils zusammen mit einer zufälligen Kennung Ihres Browsers. Zweck: die Nutzung der Website zu verstehen und sie zu verbessern. Google Analytics 4 speichert keine IP-Adressen; Google Signals und Werbepersonalisierung sind deaktiviert, Namen oder E-Mail-Adressen werden nicht an Google übermittelt. Rechtsgrundlage: Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG)."
+          ),
         ],
       },
       {
@@ -212,6 +248,9 @@ const PRIVACY: Record<Locale, LegalPage> = {
           `Hosting-Anbieter: ${C.hostingProvider}. Die Server-Logfiles werden von diesem Anbieter gespeichert und können außerhalb der EU verarbeitet werden.`,
           "Formular-Dienst (Web3Forms): Wird das Kontaktformular über diesen Dienst versendet, wird sein Inhalt über Server im Ausland an unser Postfach übermittelt. Grundlage ist Ihre Einwilligung über das Kontrollkästchen im Formular. Möchten Sie nicht einwilligen, erreichen Sie uns direkt per E-Mail oder Telefon.",
           "Kartendienst (OpenFreeMap): Bei der Anzeige der Karte wird Ihre IP-Adresse an den Kartenserver übertragen.",
+          ...ifGa(
+            "Analysedienst (Google Analytics – Google Ireland Limited, Irland, und Google LLC, USA): Mit Ihrer Einwilligung werden die oben genannten Nutzungsdaten an Google übermittelt und können in den USA verarbeitet werden. Datenschutzerklärung von Google: https://policies.google.com/privacy"
+          ),
           "Unseren E-Mail-Dienstleister, bei dem Ihre E-Mails an uns gespeichert werden.",
           "Behörden, soweit wir gesetzlich zur Herausgabe verpflichtet sind.",
         ],
@@ -220,20 +259,30 @@ const PRIVACY: Record<Locale, LegalPage> = {
         h: "4. Übermittlung in Drittländer",
         p: [
           "Unser Unternehmen hat seinen Sitz in der Türkei. Anfragen aus der EU werden daher in der Türkei verarbeitet; dies ist zur Durchführung vorvertraglicher Maßnahmen auf Ihre Anfrage erforderlich (Art. 49 Abs. 1 lit. b DSGVO).",
+          ...ifGa(
+            "Für Google Analytics: Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert; die Übermittlung in die USA stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO)."
+          ),
         ],
       },
       {
         h: "5. Speicherdauer",
         p: [
           "Anfragen speichern wir bis zu 2 Jahre nach Abschluss. Entsteht daraus eine Geschäftsbeziehung, gelten die handels- und steuerrechtlichen Aufbewahrungsfristen (in der Regel 10 Jahre). Danach werden die Daten gelöscht oder anonymisiert.",
+          ...ifGa("Besuchsstatistiken in Google Analytics werden höchstens 14 Monate gespeichert und danach von Google automatisch gelöscht."),
         ],
       },
       {
         h: "6. Cookies und lokale Speicherung",
-        p: [
-          "Diese Website verwendet keine Cookies, keine Analyse-, Werbe- oder Tracking-Werkzeuge. Schriftarten werden von unserem eigenen Server geladen.",
-          "Im lokalen Speicher Ihres Browsers wird nur Ihre Sprachwahl abgelegt. Dies ist für die von Ihnen gewünschte Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG), wird nicht an uns übertragen und kann in Ihren Browsereinstellungen gelöscht werden.",
-        ],
+        p: GA
+          ? [
+              "Als nicht notwendige Cookies setzen wir ausschließlich Cookies von Google Analytics (_ga und _ga_<ID>, Speicherdauer bis zu 2 Jahre) – und nur, wenn Sie im Cookie-Hinweis „Akzeptieren“ wählen. Ohne Einwilligung werden keine Analyse-Cookies gesetzt und keine Verbindung zu Google Analytics aufgebaut. Werbe- oder Remarketing-Werkzeuge verwenden wir nicht. Schriftarten werden von unserem eigenen Server geladen.",
+              "Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ in der Fußzeile ändern und Ihre Einwilligung mit Wirkung für die Zukunft widerrufen; dabei werden die Analyse-Cookies gelöscht und die Messung beendet.",
+              "Im lokalen Speicher Ihres Browsers werden nur Ihre Sprachwahl und Ihre Cookie-Entscheidung abgelegt. Dies ist für die von Ihnen gewünschte Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG), wird nicht an uns übertragen und kann in Ihren Browsereinstellungen gelöscht werden.",
+            ]
+          : [
+              "Diese Website verwendet keine Cookies, keine Analyse-, Werbe- oder Tracking-Werkzeuge. Schriftarten werden von unserem eigenen Server geladen.",
+              "Im lokalen Speicher Ihres Browsers wird nur Ihre Sprachwahl abgelegt. Dies ist für die von Ihnen gewünschte Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG), wird nicht an uns übertragen und kann in Ihren Browsereinstellungen gelöscht werden.",
+            ],
       },
       {
         h: "7. Externe Links",

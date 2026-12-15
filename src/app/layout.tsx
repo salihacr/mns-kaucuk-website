@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { withBasePath } from "@/lib/assetPath";
 import { SITE_URL } from "@/data/site";
+import { Analytics } from "@/components/Analytics";
 import "@/styles/style.css";
 import "@/styles/pages.css";
 import "@/styles/blog.css";
@@ -31,7 +32,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="tr">
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

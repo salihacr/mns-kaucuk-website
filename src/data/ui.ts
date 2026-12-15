@@ -36,11 +36,21 @@ export interface UiDictionary {
     lead: string;
   };
   legalUpdated: string;
+  cookies: {
+    title: string;
+    text: string;
+    policy: string;
+    accept: string;
+    reject: string;
+    settings: string;
+    stateGranted: string;
+    stateDenied: string;
+  };
 }
 
 export const UI: Record<Locale, UiDictionary> = {
   tr: {
-    nav: { articles: "Makaleler", privacy: "Gizlilik ve KVKK", imprint: "Künye" },
+    nav: { articles: "Blog", privacy: "Gizlilik ve KVKK", imprint: "Künye" },
     footerLegal: "Yasal",
     productBadge: "Size Özel Çözümler",
     productCount: "ürün grubu",
@@ -74,17 +84,27 @@ export const UI: Record<Locale, UiDictionary> = {
       home: "Ana Sayfaya Dön",
     },
     articlesPage: {
-      title: "Makaleler ve Teknik Notlar | MNS Kauçuk ve Makina",
+      title: "Blog ve Teknik Notlar | MNS Kauçuk ve Makina",
       description:
-        "Elastomer seçimi, tersine mühendislik, kalıp toleransı ve ölçüm doğrulaması üzerine teknik makaleler.",
-      h1Lead: "Makaleler ve ",
+        "Elastomer seçimi, tersine mühendislik, kalıp toleransı ve ölçüm doğrulaması üzerine teknik blog yazıları.",
+      h1Lead: "Blog ve ",
       h1Strong: "Teknik Notlar.",
       lead: "Malzeme seçimi, tersine mühendislik, kalıp toleransı ve ölçüm doğrulaması üzerine sahadan teknik paylaşımlar.",
     },
     legalUpdated: "Son güncelleme",
+    cookies: {
+      title: "Çerez tercihi",
+      text: "İzin verirseniz, sitemizin nasıl kullanıldığını görmek için Google Analytics çerezleriyle ziyaret istatistikleri toplarız; bu veriler yurt dışındaki Google sunucularına aktarılır. Reddetmeniz sitenin kullanımını etkilemez ve tercihinizi alt bilgideki “Çerez tercihleri” bağlantısından her zaman değiştirebilirsiniz.",
+      policy: "Ayrıntılar",
+      accept: "Kabul et",
+      reject: "Reddet",
+      settings: "Çerez tercihleri",
+      stateGranted: "Şu anki tercihiniz: kabul edildi.",
+      stateDenied: "Şu anki tercihiniz: reddedildi.",
+    },
   },
   en: {
-    nav: { articles: "Articles", privacy: "Privacy", imprint: "Imprint" },
+    nav: { articles: "Blog", privacy: "Privacy", imprint: "Imprint" },
     footerLegal: "Legal",
     productBadge: "Tailored Solutions",
     productCount: "product lines",
@@ -118,17 +138,27 @@ export const UI: Record<Locale, UiDictionary> = {
       home: "Back to Home",
     },
     articlesPage: {
-      title: "Articles & Technical Notes | MNS Kauçuk ve Makina",
+      title: "Blog & Technical Notes | MNS Kauçuk ve Makina",
       description:
-        "Technical articles on elastomer selection, reverse engineering, mold tolerances and dimensional metrology.",
-      h1Lead: "Articles & ",
+        "Technical blog posts on elastomer selection, reverse engineering, mold tolerances and dimensional metrology.",
+      h1Lead: "Blog & ",
       h1Strong: "Technical Notes.",
       lead: "Field engineering insights on compound selection, reverse engineering, mold tolerances, and dimensional metrology.",
     },
     legalUpdated: "Last updated",
+    cookies: {
+      title: "Cookie preferences",
+      text: "With your permission, we use Google Analytics cookies to collect visit statistics and see how our site is used; this data is transferred to Google servers abroad. Declining does not affect the site, and you can change your choice at any time via “Cookie settings” in the footer.",
+      policy: "Details",
+      accept: "Accept",
+      reject: "Decline",
+      settings: "Cookie settings",
+      stateGranted: "Your current choice: accepted.",
+      stateDenied: "Your current choice: declined.",
+    },
   },
   de: {
-    nav: { articles: "Fachbeiträge", privacy: "Datenschutz", imprint: "Impressum" },
+    nav: { articles: "Blog", privacy: "Datenschutz", imprint: "Impressum" },
     footerLegal: "Rechtliches",
     productBadge: "Maßgeschneidert",
     productCount: "Produktgruppen",
@@ -162,13 +192,23 @@ export const UI: Record<Locale, UiDictionary> = {
       home: "Zur Startseite",
     },
     articlesPage: {
-      title: "Fachbeiträge & Technik-Notizen | MNS Kauçuk ve Makina",
+      title: "Blog & Technik-Notizen | MNS Kauçuk ve Makina",
       description:
-        "Fachbeiträge zu Werkstoffwahl, Reverse Engineering, Formtoleranzen und Koordinatenmesstechnik.",
-      h1Lead: "Fachbeiträge & ",
+        "Blogbeiträge zu Werkstoffwahl, Reverse Engineering, Formtoleranzen und Koordinatenmesstechnik.",
+      h1Lead: "Blog & ",
       h1Strong: "Technik-Notizen.",
       lead: "Praxisnahe Einblicke zu Werkstoffwahl, Reverse Engineering, Formtoleranzen und Koordinatenmesstechnik.",
     },
     legalUpdated: "Stand",
+    cookies: {
+      title: "Cookie-Einstellungen",
+      text: "Mit Ihrer Einwilligung erfassen wir mit Cookies von Google Analytics Besuchsstatistiken, um zu verstehen, wie unsere Website genutzt wird; die Daten werden an Server von Google außerhalb der EU übermittelt. Eine Ablehnung schränkt die Nutzung nicht ein, und Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ in der Fußzeile ändern.",
+      policy: "Details",
+      accept: "Akzeptieren",
+      reject: "Ablehnen",
+      settings: "Cookie-Einstellungen",
+      stateGranted: "Ihre aktuelle Wahl: akzeptiert.",
+      stateDenied: "Ihre aktuelle Wahl: abgelehnt.",
+    },
   },
 };

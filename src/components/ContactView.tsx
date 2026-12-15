@@ -7,6 +7,7 @@ import { getSectionPath } from "@/i18n/routes";
 import { UI } from "@/data/ui";
 import { PageHead } from "./PageHead";
 import { SITE_CONTACT } from "@/data/site";
+import { trackEvent } from "@/lib/analytics";
 import { TRANSLATIONS } from "@/data/translations";
 import { TuzlaMap } from "./TuzlaMap";
 import { cardData } from "@/data/card";
@@ -166,6 +167,7 @@ export function ContactView({ locale }: { locale: Locale }) {
         setPhone("");
         setMessage("");
         setStatus({ msg: contactPage.okSent, isErr: false, showCopy: false });
+        trackEvent("generate_lead", { method: "form", topic });
       } catch {
         setStatus({ msg: contactPage.errSend, isErr: true, showCopy: true });
       } finally {
@@ -178,6 +180,7 @@ export function ContactView({ locale }: { locale: Locale }) {
       subject
     )}&body=${encodeURIComponent(body)}`;
     setStatus({ msg: contactPage.okMail, isErr: false, showCopy: true });
+    trackEvent("generate_lead", { method: "email_app", topic });
   };
 
   const filesMailHref = `mailto:${SITE_CONTACT.email}?subject=${encodeURIComponent(
@@ -369,7 +372,6 @@ export function ContactView({ locale }: { locale: Locale }) {
               />
 
               <div className="ct-form-foot">
-                <span className="ct-sla mono">{contactPage.sla}</span>
                 <button
                   type="submit"
                   className="btn-gold-lg"

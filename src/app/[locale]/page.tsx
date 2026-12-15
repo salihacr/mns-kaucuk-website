@@ -65,7 +65,7 @@ export default async function HomePage({
       <SectorsSection locale={locale} />
       <ReferencesMarquee locale={locale} />
 
-      <section id="makaleler" className="sec" aria-labelledby="blog-h2">
+      <section id="blog" className="sec" aria-labelledby="blog-h2">
         <div className="wrap">
           <div className="sec-head">
             <h2 id="blog-h2" className="sec-h2">

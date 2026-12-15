@@ -148,7 +148,6 @@ export interface SiteDictionary {
     topics: Array<{ value: string; label: string }>;
     lblMsg: string;
     phMsg: string;
-    sla: string;
     submit: string;
     chanMob: string;
     chanPlant: string;
@@ -383,11 +382,11 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       refSub:
         "Havacılıktan tersanelere Türkiye’nin önde gelen sanayi kuruluşları için özel elastomer ve kalıp tedarik ortağı.",
       refAriaLabel: "Referans şirketler",
-      blogH2Lead: "Makaleler ve ",
+      blogH2Lead: "Blog ve ",
       blogH2Strong: "Teknik Notlar",
       blogSub:
         "Malzeme seçimi, tersine mühendislik, kalıp toleransı ve ölçüm doğrulaması üzerine sahadan teknik paylaşımlar.",
-      blogRead: "Makaleyi okuyun →",
+      blogRead: "Yazıyı okuyun →",
     },
     about: {
       breadcrumb: "Hakkımızda",
@@ -523,7 +522,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       lblMsg: "Proje Detayları / Mesajınız *",
       phMsg:
         "Parça türü, çalışma sıcaklığı, temas eden akışkan, tahmini adet veya sorularınız...",
-      sla: "1 iş günü içinde dönüş",
       submit: "Teklif Talebi Gönder",
       chanMob: "MOBİL / WHATSAPP",
       chanPlant: "SABİT HAT",
@@ -538,7 +536,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       okMail:
         "Mesajınız e-posta uygulamanızda hazırlandı; göndermek için uygulamada Gönder'e basın. Uygulama açılmadıysa mesajı kopyalayıp info@mnskaucuk.com adresine gönderebilirsiniz.",
       okSent:
-        "Talebiniz alındı. Mühendislik ekibimiz 1 iş günü içinde dönüş yapacaktır.",
+        "Talebiniz alındı. Mühendislik ekibimiz en kısa sürede size dönüş yapacaktır.",
       errSend:
         "Mesajınız şu an gönderilemedi. Lütfen tekrar deneyin ya da mesajı kopyalayıp info@mnskaucuk.com adresine gönderin.",
       filesNote:
@@ -554,7 +552,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       },
     },
     articleUi: {
-      crumbBlog: "Makaleler",
+      crumbBlog: "Blog",
       minutes: "dk okuma",
       share: "Paylaş",
       shareLinkedinAria: "LinkedIn'de paylaş",
@@ -562,8 +560,8 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       shareCopyAria: "Bağlantıyı kopyala",
       copied: "Kopyalandı",
       moreLead: "Diğer ",
-      moreStrong: "Makaleler",
-      moreAll: "Tüm makaleler →",
+      moreStrong: "Yazılar",
+      moreAll: "Tüm yazılar →",
       tagsAriaLabel: "Etiketler",
     },
   },
@@ -767,11 +765,11 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       refSub:
         "Custom elastomer and tooling partner for leading aerospace, defense, shipyard, and industrial manufacturers.",
       refAriaLabel: "Reference companies",
-      blogH2Lead: "Articles & ",
+      blogH2Lead: "Blog & ",
       blogH2Strong: "Technical Notes",
       blogSub:
         "Field engineering insights on compound selection, reverse engineering, mold tolerances, and dimensional metrology.",
-      blogRead: "Read the article →",
+      blogRead: "Read the post →",
     },
     about: {
       breadcrumb: "About Us",
@@ -907,7 +905,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       lblMsg: "Project Details / Message *",
       phMsg:
         "Part type, operating temperature, fluid media, estimated quantity, or your questions...",
-      sla: "Response within 1 business day",
       submit: "Send Quote Request",
       chanMob: "MOBILE / WHATSAPP",
       chanPlant: "LANDLINE",
@@ -922,7 +919,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       okMail:
         "Your message is ready in your email app; press Send there to deliver it. If no app opened, copy the message and send it to info@mnskaucuk.com.",
       okSent:
-        "Your request has been received. Our engineering team will reply within 1 business day.",
+        "Your request has been received. Our engineering team will get back to you shortly.",
       errSend:
         "Your message could not be sent right now. Please try again, or copy the message and send it to info@mnskaucuk.com.",
       filesNote:
@@ -938,7 +935,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       },
     },
     articleUi: {
-      crumbBlog: "Articles",
+      crumbBlog: "Blog",
       minutes: "min read",
       share: "Share",
       shareLinkedinAria: "Share on LinkedIn",
@@ -946,8 +943,8 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       shareCopyAria: "Copy link",
       copied: "Copied",
       moreLead: "More ",
-      moreStrong: "Articles",
-      moreAll: "All articles →",
+      moreStrong: "Posts",
+      moreAll: "All posts →",
       tagsAriaLabel: "Tags",
     },
   },
@@ -1153,7 +1150,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       refSub:
         "Lösungspartner für Spezial-Elastomere und Formenbau für führende Unternehmen aus Luftfahrt, Verteidigung, Werften und Industrie.",
       refAriaLabel: "Referenzunternehmen",
-      blogH2Lead: "Fachbeiträge & ",
+      blogH2Lead: "Blog & ",
       blogH2Strong: "Technik-Notizen",
       blogSub:
         "Praxisnahe Einblicke zu Werkstoffwahl, Reverse Engineering, Formtoleranzen und Koordinatenmesstechnik.",
@@ -1293,7 +1290,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       lblMsg: "Projektdetails / Nachricht *",
       phMsg:
         "Bauteilart, Betriebstemperatur, Medium, Stückzahl oder Ihre Fragen...",
-      sla: "Rückmeldung innerhalb eines Werktags",
       submit: "Anfrage senden",
       chanMob: "MOBIL / WHATSAPP",
       chanPlant: "FESTNETZ",
@@ -1308,7 +1304,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       okMail:
         "Ihre Nachricht ist in Ihrem E-Mail-Programm vorbereitet; klicken Sie dort auf Senden. Hat sich kein Programm geöffnet, kopieren Sie die Nachricht und senden Sie sie an info@mnskaucuk.com.",
       okSent:
-        "Ihre Anfrage ist eingegangen. Unser Ingenieurteam meldet sich innerhalb eines Werktags.",
+        "Ihre Anfrage ist eingegangen. Unser Ingenieurteam meldet sich in Kürze bei Ihnen.",
       errSend:
         "Ihre Nachricht konnte gerade nicht gesendet werden. Bitte versuchen Sie es erneut oder kopieren Sie die Nachricht und senden Sie sie an info@mnskaucuk.com.",
       filesNote:
@@ -1324,7 +1320,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       },
     },
     articleUi: {
-      crumbBlog: "Fachbeiträge",
+      crumbBlog: "Blog",
       minutes: "Min. Lesezeit",
       share: "Teilen",
       shareLinkedinAria: "Auf LinkedIn teilen",

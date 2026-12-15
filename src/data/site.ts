@@ -60,6 +60,18 @@ export const SITE_CONTACT = {
   web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "",
 } as const;
 
+/**
+ * Google Analytics 4 — ölçüm kimliği (G-XXXXXXXXXX).
+ * Derlemede NEXT_PUBLIC_GA_ID ortam değişkeniyle verilir (GitHub repo Variables → GA_ID).
+ * Boşsa ya da biçimi hatalıysa analiz kodu, çerez bildirimi ve gizlilik metnindeki
+ * Google Analytics paragrafları hiç üretilmez; site çerezsiz çalışır.
+ */
+const rawGaId = (process.env.NEXT_PUBLIC_GA_ID ?? "").trim();
+export const SITE_ANALYTICS = {
+  gaId: /^G-[A-Z0-9]{4,}$/.test(rawGaId) ? rawGaId : "",
+} as const;
+export const ANALYTICS_ENABLED = Boolean(SITE_ANALYTICS.gaId);
+
 export interface HeroBackground {
   id: string;
   src: string;
