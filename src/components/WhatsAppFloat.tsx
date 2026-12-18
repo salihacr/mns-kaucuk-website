@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { SITE_CONTACT } from "@/data/site";
 import { UI } from "@/data/ui";
@@ -6,13 +9,30 @@ export function WhatsAppFloat({ locale }: { locale: Locale }) {
   const copy = UI[locale].whatsapp;
   const digits = SITE_CONTACT.mobileHref.replace(/\D/g, "");
   const href = `https://wa.me/${digits}?text=${encodeURIComponent(copy.prefill)}`;
+  const [pastHero, setPastHero] = useState(false);
+
+  useEffect(() => {
+    const hero = document.querySelector("[data-hero]");
+    if (!hero) {
+      setPastHero(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        setPastHero(!entry.isIntersecting);
+      },
+      { threshold: 0.85 }
+    );
+    io.observe(hero);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="wa-float"
+      className={`wa-float${pastHero ? " is-visible" : ""}`}
       aria-label={copy.aria}
       title="WhatsApp"
     >

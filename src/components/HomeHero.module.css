@@ -23,7 +23,7 @@
     min-height: 100vh;
     min-height: 100svh;
     align-items: flex-end;
-    padding: clamp(260px, 36svh, 370px) 0 calc(92px + env(safe-area-inset-bottom, 0px));
+    padding: clamp(320px, 44svh, 430px) 0 max(30px, env(safe-area-inset-bottom, 0px) + 26px);
   }
   .honeycomb :global(.hero__wrap) { width: 100%; }
   .honeycomb :global(.hero-grid) { padding: 0; }
