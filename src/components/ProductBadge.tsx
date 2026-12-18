@@ -10,8 +10,8 @@ export function ProductBadge({ locale }: { locale: Locale }) {
       <img
         src={withBasePath("/assets/logos/mns/mns-emblem-gold-gradient.svg")}
         alt=""
-        width={15}
-        height={24}
+        width={13}
+        height={20}
         className="cap-badge__emblem cap-badge__emblem--lg"
       />
       <span className="cap-badge__rule" />

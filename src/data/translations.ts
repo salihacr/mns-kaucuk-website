@@ -59,7 +59,6 @@ export interface SiteDictionary {
     sealingProducts: string;
     heroH1Top: string;
     heroH1Sub: string;
-    heroLead: string;
     heroQuote: string;
     combAriaLabel: string;
     combCells: [string, string, string, string, string, string];
@@ -67,8 +66,6 @@ export interface SiteDictionary {
     prodH2Lead: string;
     prodH2Strong: string;
     prodSub: string;
-    matTitle: string;
-    matList: string[];
     prodCardCta: string;
     modalMatLabel: string;
     modalScopeLabel: string;
@@ -238,7 +235,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       sealingProducts: "Ürünleri İnceleyin",
       heroH1Top: "Numuneden Seri Üretime.",
       heroH1Sub: "Özel Elastomerde Çözüm Ortağınız.",
-      heroLead: "Kritik noktalarda kusursuz sızdırmazlık.",
       heroQuote: "Teklif Alın",
       combAriaLabel: "Sektör seçimi",
       combCells: [
@@ -255,18 +251,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       prodH2Strong: "Portföyü",
       prodSub:
         "Bünyemizde işlenen çelik kalıplar ve 9 elastomer malzeme grubuyla numuneden seri üretime özel imalat.",
-      matTitle: "9 Elastomer Malzeme Grubu",
-      matList: [
-        "EPDM",
-        "NBR",
-        "NR",
-        "SBR",
-        "Silikon (VMQ)",
-        "Viton (FKM)",
-        "Neopren (CR)",
-        "Poliüretan (PU)",
-        "Florosilikon (FVMQ)",
-      ],
       prodCardCta: "Projeniz İçin Teklif Alın",
       modalMatLabel: "ELASTOMER GRUBU",
       modalScopeLabel: "ÜRETİM KAPSAMI",
@@ -621,7 +605,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       sealingProducts: "Explore Products",
       heroH1Top: "From Sample to Series Production.",
       heroH1Sub: "Your Partner in Custom Elastomers.",
-      heroLead: "Flawless sealing at critical points.",
       heroQuote: "Get a Quote",
       combAriaLabel: "Sector selection",
       combCells: [
@@ -638,18 +621,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       prodH2Strong: "Portfolio",
       prodSub:
         "Custom manufacturing from prototype to series with in-house machined steel molds and 9 elastomer compound families.",
-      matTitle: "9 Elastomer Compound Families",
-      matList: [
-        "EPDM",
-        "NBR",
-        "NR",
-        "SBR",
-        "Silicone (VMQ)",
-        "Viton (FKM)",
-        "Neoprene (CR)",
-        "Polyurethane (PU)",
-        "Fluorosilicone (FVMQ)",
-      ],
       prodCardCta: "Request a Project Quote",
       modalMatLabel: "ELASTOMER FAMILY",
       modalScopeLabel: "MANUFACTURING SCOPE",
@@ -1006,7 +977,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       sealingProducts: "Produkte ansehen",
       heroH1Top: "Vom Muster zur Serie.",
       heroH1Sub: "Ihr Partner für Spezial-Elastomere.",
-      heroLead: "Perfekte Abdichtung an kritischen Stellen.",
       heroQuote: "Angebot anfordern",
       combAriaLabel: "Branchenauswahl",
       combCells: [
@@ -1023,18 +993,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       prodH2Strong: "portfolio",
       prodSub:
         "Sonderfertigung vom Prototyp bis zur Serie mit eigengefertigten Stahlformen und 9 Elastomer-Werkstoffgruppen.",
-      matTitle: "9 Elastomer-Werkstoffgruppen",
-      matList: [
-        "EPDM",
-        "NBR",
-        "NR",
-        "SBR",
-        "Silikon (VMQ)",
-        "Viton (FKM)",
-        "Neopren (CR)",
-        "Polyurethan (PU)",
-        "Fluorsilikon (FVMQ)",
-      ],
       prodCardCta: "Projektangebot anfordern",
       modalMatLabel: "ELASTOMERGRUPPE",
       modalScopeLabel: "FERTIGUNGSUMFANG",

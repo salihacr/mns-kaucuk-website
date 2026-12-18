@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import { getHomePath, getSectionPath } from "@/i18n/routes";
-import { ANALYTICS_ENABLED, SITE_CONTACT } from "@/data/site";
+import { ANALYTICS_ENABLED, IMPRINT_ENABLED, SITE_CONTACT } from "@/data/site";
 import { TRANSLATIONS } from "@/data/translations";
 import { UI } from "@/data/ui";
 import { BrandLogo } from "./BrandLogo";
@@ -73,6 +73,7 @@ export function SiteFooter({
             <div className="mns-footer__contact">
               <address>{dict.common.address}</address>
               <a href={SITE_CONTACT.mobileHref}>{SITE_CONTACT.mobileDisplay}</a>
+              <a href={SITE_CONTACT.landlineHref}>{SITE_CONTACT.landlineDisplay}</a>
               <a href={SITE_CONTACT.emailHref}>{SITE_CONTACT.email}</a>
             </div>
           </div>
@@ -81,7 +82,9 @@ export function SiteFooter({
           <span>{dict.footer.copyright}</span>
           <nav className="mns-footer__legal" aria-label={ui.footerLegal}>
             <Link href={getSectionPath(locale, "privacy")}>{ui.nav.privacy}</Link>
-            <Link href={getSectionPath(locale, "imprint")}>{ui.nav.imprint}</Link>
+            {IMPRINT_ENABLED && (
+              <Link href={getSectionPath(locale, "imprint")}>{ui.nav.imprint}</Link>
+            )}
             {ANALYTICS_ENABLED && <CookieSettingsButton label={ui.cookies.settings} />}
           </nav>
         </div>

@@ -119,22 +119,12 @@ export function ProductPortfolio({ locale }: { locale: Locale }) {
     <>
       <section id="urunler" className="sec" aria-labelledby="cap-h2">
         <div className="wrap">
-          <div className="portfolio-intro">
-            <div className="sec-head">
-              <h2 id="cap-h2" className="sec-h2">
-                {home.prodH2Lead}
-                <strong>{home.prodH2Strong}</strong>
-              </h2>
-              <p className="sec-p">{home.prodSub}</p>
-            </div>
-            <div className="mat-strip">
-              <h3>{home.matTitle}</h3>
-              <ul className="mono">
-                {home.matList.map((mat) => (
-                  <li key={mat}>{mat}</li>
-                ))}
-              </ul>
-            </div>
+          <div className="sec-head">
+            <h2 id="cap-h2" className="sec-h2">
+              {home.prodH2Lead}
+              <strong>{home.prodH2Strong}</strong>
+            </h2>
+            <p className="sec-p">{home.prodSub}</p>
           </div>
 
           <div className="cap-grid" ref={trackRef}>

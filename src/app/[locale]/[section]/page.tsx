@@ -10,7 +10,7 @@ import {
 } from "@/i18n/routes";
 import { TRANSLATIONS } from "@/data/translations";
 import { UI } from "@/data/ui";
-import { MISSING_COMPANY_FIELDS } from "@/data/site";
+import { IMPRINT_ENABLED, MISSING_COMPANY_FIELDS } from "@/data/site";
 import { getImprintPage, getPrivacyPage } from "@/data/legal";
 import { breadcrumbJsonLd, organizationJsonLd, pageMetadata } from "@/lib/seo";
 import { SiteShell } from "@/components/SiteShell";
@@ -21,7 +21,9 @@ import { ContactView } from "@/components/ContactView";
 import { ArticlesListView } from "@/components/ArticlesListView";
 import { LegalView } from "@/components/LegalView";
 
-const SECTIONS = Object.keys(SECTION_SLUGS) as SectionKey[];
+const SECTIONS = (Object.keys(SECTION_SLUGS) as SectionKey[]).filter(
+  (key) => IMPRINT_ENABLED || key !== "imprint"
+);
 
 export function generateStaticParams() {
   return LOCALES.flatMap((locale) =>
@@ -60,7 +62,7 @@ export async function generateMetadata({
   const { locale, section } = await params;
   if (!isLocale(locale)) return {};
   const key = resolveSectionKey(locale, section);
-  if (!key) return {};
+  if (!key || (key === "imprint" && !IMPRINT_ENABLED)) return {};
   const t = sectionText(locale, key);
   return pageMetadata({
     locale,
@@ -78,7 +80,7 @@ export default async function LocalizedSectionPage({
   const { locale, section } = await params;
   if (!isLocale(locale)) notFound();
   const key = resolveSectionKey(locale, section);
-  if (!key) notFound();
+  if (!key || (key === "imprint" && !IMPRINT_ENABLED)) notFound();
 
   if (key === "imprint" && MISSING_COMPANY_FIELDS.length) {
     console.warn(

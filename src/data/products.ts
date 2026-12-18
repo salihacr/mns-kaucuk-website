@@ -35,9 +35,9 @@ export const PRODUCTS: Product[] = [
   { id: "oil-seal", cat: "seal", img: "/assets/products/white-background/oil-seal.webp", featured: true },
   { id: "wheel-roller", cat: "pu", img: "/assets/products/white-background/wheel-roller.webp", featured: true },
   { id: "rubber-metal", cat: "vib", img: "/assets/products/white-background/rubber-metal.webp", featured: true },
-  { id: "extrusion", cat: "profile", img: "/assets/products/white-background/extrusion.webp" },
   { id: "cable-grommet", cat: "profile", img: "/assets/products/white-background/cable-grommet.webp" },
   { id: "machined-assembly", cat: "vib", img: "/assets/products/white-background/rubber-metal-2.webp" },
+  { id: "extrusion", cat: "profile", img: "/assets/products/white-background/extrusion.webp" },
 ];
 
 export interface ProductText {

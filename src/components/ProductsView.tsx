@@ -16,6 +16,25 @@ import { withBasePath } from "@/lib/assetPath";
 import { PageHead } from "./PageHead";
 import { ProductBadge } from "./ProductBadge";
 
+function splitElastomerName(name: string): { code: string; sub?: string } {
+  const m = name.match(/^([^(]+?)\s*\(([^)]+)\)\s*$/);
+  if (!m) return { code: name };
+  return { code: m[1].trim(), sub: m[2].trim() };
+}
+
+function parseTempBar(temp: string): { left: number; width: number } | null {
+  const normalized = temp.replace(/−/g, "-");
+  const m = normalized.match(/(-?\d+)\s*\/\s*\+?(-?\d+)/);
+  if (!m) return null;
+  const min = Number(m[1]);
+  const max = Number(m[2]);
+  const scaleMin = -60;
+  const scaleSpan = 260; // -60 °C .. +200 °C
+  const left = Math.max(0, Math.min(100, ((min - scaleMin) / scaleSpan) * 100));
+  const right = Math.max(left, Math.min(100, ((max - scaleMin) / scaleSpan) * 100));
+  return { left, width: Math.max(4, right - left) };
+}
+
 export function ProductsView({ locale }: { locale: Locale }) {
   const { productsPage, home, common } = TRANSLATIONS[locale];
   const [filter, setFilter] = useState<ProductFilter>("all");
@@ -26,15 +45,6 @@ export function ProductsView({ locale }: { locale: Locale }) {
   const contactHref = getSectionPath(locale, "contact");
   const ui = UI[locale];
   const items = PRODUCTS.map((p) => ({ ...p, ...PRODUCT_TEXT[locale][p.id] }));
-
-  const visibleItems = items
-    .map((item, idx) => ({ item, idx }))
-    .filter(({ item }) => filter === "all" || item.cat === filter);
-
-  const countFor = (key: ProductFilter) =>
-    key === "all"
-      ? items.length
-      : items.filter((it) => it.cat === key).length;
 
   const openModal = (idx: number, trigger: HTMLElement | null) => {
     lastTriggerRef.current = trigger;
@@ -105,15 +115,8 @@ export function ProductsView({ locale }: { locale: Locale }) {
                   onClick={() => setFilter(f.key)}
                 >
                   <span>{f.label}</span>
-                  <span className="prd-tab__cnt mono">
-                    {String(countFor(f.key)).padStart(2, "0")}
-                  </span>
                 </button>
               ))}
-            </div>
-            <div className="prd-bar__count mono" aria-live="polite">
-              <strong>{String(visibleItems.length).padStart(2, "0")}</strong>{" "}
-              {ui.productCount}
             </div>
           </div>
 
@@ -148,7 +151,6 @@ export function ProductsView({ locale }: { locale: Locale }) {
                   </button>
 
                   <div className="prd-card__body">
-                    <span className="mono prd-card__mat">{item.mat}</span>
                     <h3>{item.title}</h3>
                     <p>{item.desc}</p>
                     <div className="prd-card__foot">
@@ -205,14 +207,31 @@ export function ProductsView({ locale }: { locale: Locale }) {
             <h2 className="ab-h2">{productsPage.elastomersTitle}</h2>
           </div>
 
-          <ul className="prd-el-ledger">
-            {productsPage.elastomers.map((el) => (
-              <li key={el.name} className="prd-el-row">
-                <strong className="mono">{el.name}</strong>
-                <span className="prd-el-temp mono">{el.temp}</span>
-                <p>{el.desc}</p>
-              </li>
-            ))}
+          <ul className="prd-el-grid">
+            {productsPage.elastomers.map((el) => {
+              const { code, sub } = splitElastomerName(el.name);
+              const bar = parseTempBar(el.temp);
+              return (
+                <li key={el.name} className="prd-el-card">
+                  <div className="prd-el-card__top">
+                    <div className="prd-el-card__id">
+                      <strong className="prd-el-code mono">{code}</strong>
+                      {sub && <span className="prd-el-sub">{sub}</span>}
+                    </div>
+                    <span className="prd-el-temp mono">{el.temp}</span>
+                  </div>
+                  {bar && (
+                    <div className="prd-el-gauge" aria-hidden="true">
+                      <span
+                        className="prd-el-gauge__fill"
+                        style={{ left: `${bar.left}%`, width: `${bar.width}%` }}
+                      />
+                    </div>
+                  )}
+                  <p className="prd-el-desc">{el.desc}</p>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>

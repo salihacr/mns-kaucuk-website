@@ -16,11 +16,9 @@ const HEX_POINTS = "86.6,0.9 172.4,50.5 172.4,149.5 86.6,199.1 0.8,149.5 0.8,50.
 
 export function HeroHoneycomb({
   locale,
-  lead,
   actions,
 }: {
   locale: Locale;
-  lead: ReactNode;
   actions: ReactNode;
 }) {
   const { home } = TRANSLATIONS[locale];
@@ -418,7 +416,6 @@ export function HeroHoneycomb({
             <h1 id="hero-h1">
               {home.heroH1Top} <strong>{home.heroH1Sub}</strong>
             </h1>
-            {lead}
             {actions}
           </div>
         </div>

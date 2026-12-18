@@ -20,7 +20,6 @@ export function HomeHero({ locale }: { locale: Locale }) {
     >
       <HeroHoneycomb
         locale={locale}
-        lead={<p className={styles.lead}>{home.heroLead}</p>}
         actions={
           <div className={styles.actions}>
             <Link className="btn-gold" href={getSectionPath(locale, "contact")}>

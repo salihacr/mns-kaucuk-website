@@ -41,6 +41,9 @@ export const MISSING_COMPANY_FIELDS = (
   ["tradeRegistry", "mersisNo", "taxOffice", "taxNo"] as const
 ).filter((k) => !COMPANY[k]);
 
+/** Künye / Imprint / Impressum sayfasının yayında olup olmadığını belirler. */
+export const IMPRINT_ENABLED = false;
+
 export const SITE_CONTACT = {
   mobileDisplay: "+90 541 148 28 41",
   mobileHref: "tel:+905411482841",
