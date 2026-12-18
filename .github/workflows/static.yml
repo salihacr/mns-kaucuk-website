@@ -31,13 +31,9 @@ jobs:
         run: npm ci
       - name: Build static export
         env:
-          # Canlı yayın alan adının kökünde (https://mnskaucuk.com) olduğu için alt yol boş.
-          # Geçici olarak <kullanıcı>.github.io/mns-kaucuk-website altında önizlemek için
-          # repo Variables'a BASE_PATH=/mns-kaucuk-website ekleyin.
-          NEXT_PUBLIC_BASE_PATH: ${{ vars.BASE_PATH }}
-          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://mnskaucuk.com' }}
+          NEXT_PUBLIC_BASE_PATH: /mns-kaucuk-website
+          NEXT_PUBLIC_SITE_URL: https://salihacr.github.io
           NEXT_PUBLIC_WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
-          # Google Analytics 4 ölçüm kimliği (G-XXXXXXXXXX). Boşsa analiz ve çerez bildirimi kapalıdır.
           NEXT_PUBLIC_GA_ID: ${{ vars.GA_ID }}
         run: npm run build
       - name: Upload artifact
