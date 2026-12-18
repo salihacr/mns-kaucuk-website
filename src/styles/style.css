@@ -269,9 +269,9 @@
     .hero__shade {
       position: absolute; inset: 0; z-index: 1; pointer-events: none;
       background:
-        linear-gradient(90deg, rgba(var(--dark-rgb), 0.86) 0%, rgba(var(--dark-rgb), 0.76) 44%, rgba(var(--dark-rgb), 0.48) 64%, rgba(var(--dark-rgb), 0.32) 100%),
-        linear-gradient(180deg, rgba(var(--dark-rgb), 0.62) 0%, rgba(var(--dark-rgb), 0) 24%),
-        linear-gradient(0deg, rgba(var(--dark-rgb), 0.70) 0%, rgba(var(--dark-rgb), 0) 28%);
+        linear-gradient(90deg, rgba(var(--dark-rgb), 0.72) 0%, rgba(var(--dark-rgb), 0.56) 44%, rgba(var(--dark-rgb), 0.28) 64%, rgba(var(--dark-rgb), 0.14) 100%),
+        linear-gradient(180deg, rgba(var(--dark-rgb), 0.45) 0%, rgba(var(--dark-rgb), 0) 24%),
+        linear-gradient(0deg, rgba(var(--dark-rgb), 0.52) 0%, rgba(var(--dark-rgb), 0) 28%);
     }
     /* V6 Honeycomb matrix on the right — cleanly separated from hero text */
     .comb {
@@ -1034,10 +1034,6 @@
       .hero { height: auto; min-height: 100svh; }
       .comb { display: none; }
       .hero-content { max-width: 100%; }
-      .hero__shade {
-        background:
-          linear-gradient(180deg, rgba(var(--dark-rgb), 0.86) 0%, rgba(var(--dark-rgb), 0.78) 55%, rgba(var(--dark-rgb), 0.92) 100%);
-      }
       .hero-grid { padding-top: 104px; padding-bottom: 40px; }
       .hero h1 { font-size: clamp(2.7rem, 7.4vw, 4.2rem); }
     }
@@ -1327,10 +1323,6 @@
     @media (max-width: 1080px) {
       /* Hero: içerik üstte, altında küçük petek */
       .hero-grid { padding-top: 132px; padding-bottom: 40px; }
-      .hero__shade {
-        background:
-          linear-gradient(180deg, rgba(var(--dark-rgb), 0.9) 0%, rgba(var(--dark-rgb), 0.82) 45%, rgba(var(--dark-rgb), 0.55) 75%, rgba(var(--dark-rgb), 0.7) 100%);
-      }
       /* Açılan ekranı doldur: metin üstte, petek altta */
       .hero { min-height: 100vh; min-height: 100svh; align-items: stretch; }
       .hero__wrap { display: flex; flex-direction: column; }
@@ -1366,9 +1358,6 @@
       .hero__bg .bg { display: none; }
       .hero__bg .bg[data-bg="default"] { display: block; opacity: 1; }
       .hero__bg .bg[data-bg="default"] img { animation: none; }
-      .hero__shade {
-        background: linear-gradient(95deg, rgba(var(--dark-rgb), .82), rgba(var(--dark-rgb), .46) 70%, rgba(var(--dark-rgb), .28));
-      }
       .hero-grid { padding-top: 152px; padding-bottom: 24px; }
     }
 
