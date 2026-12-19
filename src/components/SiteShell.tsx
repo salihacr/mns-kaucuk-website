@@ -3,7 +3,6 @@
 import { useEffect, type ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
 import type { SectionKey } from "@/i18n/routes";
-import { TRANSLATIONS } from "@/data/translations";
 import { SiteHeader } from "./SiteHeader";
 import { CtaBand } from "./CtaBand";
 import { SiteFooter } from "./SiteFooter";
@@ -33,8 +32,6 @@ export function SiteShell({
   persistLocale = true,
   children,
 }: SiteShellProps) {
-  const { common } = TRANSLATIONS[locale];
-
   useEffect(() => {
     document.documentElement.lang = locale;
     if (!persistLocale) return;

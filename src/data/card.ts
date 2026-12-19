@@ -43,9 +43,9 @@ export const cardData = {
   /* ── Adres ve harita ── */
   location: {
     // Ekranda görünen satırlar (haritanın altındaki şeride iki satır olarak sığacak kırılım)
-    lines: ["Tuzla Gemi Yan San. Sit. F Blok No:32", "Evliya Çelebi Mh. Cömert Sk. Tuzla / İstanbul"],
+    lines: ["Tuzla Gemi Yan. San. Sit. F Blok No:32", "Evliya Çelebi Mh. Cömert Sk. Tuzla / İstanbul"],
     // Rehber kaydı (vCard) için
-    street: "Evliya Çelebi Mh. Cömert Sk. Tuzla Gemi Yan San. Sit. F Blok No:32",
+    street: "Evliya Çelebi Mh. Cömert Sk. Tuzla Gemi Yan. San. Sit. F Blok No:32",
     district: "Tuzla",
     city: "İstanbul",
     country: "Türkiye",

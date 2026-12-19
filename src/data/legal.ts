@@ -8,7 +8,7 @@
 import type { Locale } from "@/i18n/config";
 import { ANALYTICS_ENABLED, COMPANY, SITE_CONTACT } from "./site";
 
-export const LEGAL_UPDATED = "2026-12-15";
+export const LEGAL_UPDATED = "2026-12-20";
 
 export interface LegalBlock {
   h: string;

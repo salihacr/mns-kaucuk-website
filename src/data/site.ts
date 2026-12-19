@@ -34,7 +34,7 @@ export const COMPANY = {
   /** Varsa AB KDV numarası; yoksa boş kalsın */
   vatId: "",
   /** Sitenin barındırıldığı hizmet (gizlilik metninde adı geçer) */
-  hostingProvider: "GitHub Pages (GitHub, Inc., ABD)",
+  hostingProvider: "Cloudflare Pages / Workers (Cloudflare, Inc., ABD)",
 } as const;
 
 export const MISSING_COMPANY_FIELDS = (
