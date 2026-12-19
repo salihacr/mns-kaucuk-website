@@ -152,7 +152,7 @@ export function ProductPortfolio({ locale }: { locale: Locale }) {
               );
             })}
 
-            <article className="cap-card cap-card--accent">
+            <article className="cap-card cap-card--item cap-card--accent">
               <div className="ac-draw">
                 <svg viewBox="0 0 240 150" fill="none" aria-hidden="true">
                   <g className="ac-grid">
@@ -186,12 +186,17 @@ export function ProductPortfolio({ locale }: { locale: Locale }) {
                   </text>
                 </svg>
               </div>
-              <div className="cap-body">
+              <div className="cap-body cap-body--simple">
                 <h3>{custom.title}</h3>
-                <a href="#iletisim" className="cap-foot ac-link">
-                  {home.prodCardCta} <span aria-hidden="true">→</span>
-                </a>
+                <span className="cap-go" aria-hidden="true">
+                  →
+                </span>
               </div>
+              <a
+                href="#iletisim"
+                className="card-hit"
+                aria-label={`${custom.title} — ${home.prodCardCta}`}
+              />
             </article>
           </div>
 

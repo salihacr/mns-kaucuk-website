@@ -23,7 +23,6 @@ export interface SiteDictionary {
     contactDescription: string;
   };
   common: {
-    skipToContent: string;
     location: string;
     address: string;
     nav: {
@@ -196,7 +195,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "MNS Kauçuk ve Makina iletişim bilgileri, Tuzla / İstanbul adresi, teknik teklif talebi formu.",
     },
     common: {
-      skipToContent: "Ana içeriğe atla",
       location: "Tuzla / İstanbul",
       address:
         "Evliya Çelebi Mh. Cömert Sk. Tuzla Gemi Yan. San. Sit. F-Blok No: 32, Tuzla / İstanbul",
@@ -566,7 +564,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "MNS Kauçuk ve Makina contact details, Tuzla / Istanbul address, and technical RFQ form.",
     },
     common: {
-      skipToContent: "Skip to main content",
       location: "Tuzla / Istanbul",
       address:
         "Evliya Çelebi Mh. Cömert Sk. Tuzla Gemi Yan. San. Sit. F-Blok No: 32, Tuzla / Istanbul",
@@ -937,7 +934,6 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
         "Kontaktinformationen, Standort Tuzla / Istanbul und technisches Angebotsformular von MNS Kauçuk ve Makina.",
     },
     common: {
-      skipToContent: "Zum Hauptinhalt springen",
       location: "Tuzla / Istanbul",
       address:
         "Evliya Çelebi Mh. Cömert Sk. Tuzla Gemi Yan. San. Sit. F-Blok No: 32, Tuzla / Istanbul",
