@@ -38,10 +38,12 @@ export interface UiDictionary {
   legalUpdated: string;
   cookies: {
     title: string;
-    text: string;
-    policy: string;
-    accept: string;
+    textBefore: string;
     reject: string;
+    textMid: string;
+    policy: string;
+    textAfter: string;
+    accept: string;
     settings: string;
     stateGranted: string;
     stateDenied: string;
@@ -93,11 +95,13 @@ export const UI: Record<Locale, UiDictionary> = {
     },
     legalUpdated: "Son güncelleme",
     cookies: {
-      title: "Çerez tercihi",
-      text: "İzin verirseniz, sitemizin nasıl kullanıldığını görmek için Google Analytics çerezleriyle ziyaret istatistikleri toplarız; bu veriler yurt dışındaki Google sunucularına aktarılır. Reddetmeniz sitenin kullanımını etkilemez ve tercihinizi alt bilgideki “Çerez tercihleri” bağlantısından her zaman değiştirebilirsiniz.",
-      policy: "Ayrıntılar",
-      accept: "Kabul et",
-      reject: "Reddet",
+      title: "Çerez Tercihi",
+      textBefore: "Size daha iyi bir deneyim sunmak için anonim ziyaret istatistikleri kullanıyoruz. Dilerseniz ",
+      reject: "reddedebilir",
+      textMid: " veya ",
+      policy: "ayrıntıları inceleyebilirsiniz",
+      textAfter: ".",
+      accept: "Kabul Et",
       settings: "Çerez tercihleri",
       stateGranted: "Şu anki tercihiniz: kabul edildi.",
       stateDenied: "Şu anki tercihiniz: reddedildi.",
@@ -147,11 +151,13 @@ export const UI: Record<Locale, UiDictionary> = {
     },
     legalUpdated: "Last updated",
     cookies: {
-      title: "Cookie preferences",
-      text: "With your permission, we use Google Analytics cookies to collect visit statistics and see how our site is used; this data is transferred to Google servers abroad. Declining does not affect the site, and you can change your choice at any time via “Cookie settings” in the footer.",
-      policy: "Details",
+      title: "Cookie Preferences",
+      textBefore: "We use anonymous visit statistics to improve your experience. You can ",
+      reject: "decline",
+      textMid: " or ",
+      policy: "review the details",
+      textAfter: " at any time.",
       accept: "Accept",
-      reject: "Decline",
       settings: "Cookie settings",
       stateGranted: "Your current choice: accepted.",
       stateDenied: "Your current choice: declined.",
@@ -202,10 +208,12 @@ export const UI: Record<Locale, UiDictionary> = {
     legalUpdated: "Stand",
     cookies: {
       title: "Cookie-Einstellungen",
-      text: "Mit Ihrer Einwilligung erfassen wir mit Cookies von Google Analytics Besuchsstatistiken, um zu verstehen, wie unsere Website genutzt wird; die Daten werden an Server von Google außerhalb der EU übermittelt. Eine Ablehnung schränkt die Nutzung nicht ein, und Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ in der Fußzeile ändern.",
-      policy: "Details",
+      textBefore: "Wir nutzen anonyme Besuchsstatistiken, um Ihr Erlebnis zu verbessern. Sie können dies ",
+      reject: "ablehnen",
+      textMid: " oder ",
+      policy: "Details ansehen",
+      textAfter: ".",
       accept: "Akzeptieren",
-      reject: "Ablehnen",
       settings: "Cookie-Einstellungen",
       stateGranted: "Ihre aktuelle Wahl: akzeptiert.",
       stateDenied: "Ihre aktuelle Wahl: abgelehnt.",

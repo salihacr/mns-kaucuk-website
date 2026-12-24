@@ -30,9 +30,10 @@
   .honeycomb :global(.hero__bg .bg[data-bg="default"]) { height: 55%; }
   .honeycomb :global(.hero__bg .bg[data-bg="default"] img) { object-position: 64% 48% !important; }
   .honeycomb :global(.hero__shade) {
+    opacity: 1;
     background:
-      linear-gradient(180deg, rgba(15, 17, 19, .76) 0%, rgba(15, 17, 19, .54) 11%, rgba(15, 17, 19, .18) 22%, transparent 34%),
-      linear-gradient(0deg, var(--dark-deep) 44%, rgba(23, 25, 28, .78) 52%, rgba(23, 25, 28, .18) 62%, transparent 72%);
+      linear-gradient(180deg, rgba(15, 17, 19, .52) 0%, rgba(15, 17, 19, .24) 14%, transparent 26%),
+      linear-gradient(0deg, var(--dark-deep) 40%, rgba(23, 25, 28, .72) 48%, rgba(23, 25, 28, .12) 58%, transparent 68%);
   }
   .honeycomb h1 {
     line-height: 1.02;

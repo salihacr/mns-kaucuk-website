@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getSectionPath } from "@/i18n/routes";
 import { ANALYTICS_ENABLED } from "@/data/site";
@@ -35,6 +35,7 @@ export function Analytics() {
   const locale: Locale = isLocale(seg) ? seg : "tr";
   const [consent, setConsent] = useState<ConsentValue | null>(null);
   const [open, setOpen] = useState(false);
+  const prevPathRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (!ANALYTICS_ENABLED) return;
@@ -59,6 +60,20 @@ export function Analytics() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!ANALYTICS_ENABLED) return;
+    if (prevPathRef.current === null) {
+      prevPathRef.current = pathname;
+      return;
+    }
+    if (prevPathRef.current !== pathname) {
+      prevPathRef.current = pathname;
+      if (consent === "granted") {
+        trackEvent("page_view", { page_path: pathname });
+      }
+    }
+  }, [pathname, consent]);
+
   if (!ANALYTICS_ENABLED || !open) return null;
 
   const copy = UI[locale].cookies;
@@ -76,8 +91,17 @@ export function Analytics() {
         {copy.title}
       </h2>
       <p className="cookie-bar__text">
-        {copy.text}{" "}
+        {copy.textBefore}
+        <button
+          type="button"
+          className="cookie-bar__reject-inline"
+          onClick={() => choose("denied")}
+        >
+          {copy.reject}
+        </button>
+        {copy.textMid}
         <Link href={getSectionPath(locale, "privacy")}>{copy.policy}</Link>
+        {copy.textAfter}
       </p>
       {consent && (
         <p className="cookie-bar__state">
@@ -85,10 +109,11 @@ export function Analytics() {
         </p>
       )}
       <div className="cookie-bar__actions">
-        <button type="button" className="cookie-bar__btn" onClick={() => choose("denied")}>
-          {copy.reject}
-        </button>
-        <button type="button" className="cookie-bar__btn" onClick={() => choose("granted")}>
+        <button
+          type="button"
+          className="cookie-bar__btn cookie-bar__btn--accept"
+          onClick={() => choose("granted")}
+        >
           {copy.accept}
         </button>
       </div>

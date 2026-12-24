@@ -64,14 +64,14 @@ export const SITE_CONTACT = {
 } as const;
 
 /**
- * Google Analytics 4 — ölçüm kimliği (G-XXXXXXXXXX).
- * Derlemede NEXT_PUBLIC_GA_ID ortam değişkeniyle verilir (GitHub repo Variables → GA_ID).
+ * Google Analytics 4 (G-XXXXXXXXXX) veya Google Tag Manager (GTM-XXXXXXXX).
+ * Derlemede NEXT_PUBLIC_GA_ID ortam değişkeniyle değiştirilebilir.
  * Boşsa ya da biçimi hatalıysa analiz kodu, çerez bildirimi ve gizlilik metnindeki
  * Google Analytics paragrafları hiç üretilmez; site çerezsiz çalışır.
  */
-const rawGaId = (process.env.NEXT_PUBLIC_GA_ID ?? "").trim();
+const rawGaId = (process.env.NEXT_PUBLIC_GA_ID ?? "GTM-MSHST6TM").trim();
 export const SITE_ANALYTICS = {
-  gaId: /^G-[A-Z0-9]{4,}$/.test(rawGaId) ? rawGaId : "",
+  gaId: /^(G|GTM)-[A-Z0-9]{4,}$/.test(rawGaId) ? rawGaId : "",
 } as const;
 export const ANALYTICS_ENABLED = Boolean(SITE_ANALYTICS.gaId);
 

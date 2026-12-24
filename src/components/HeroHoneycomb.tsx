@@ -55,9 +55,17 @@ export function HeroHoneycomb({
         !document.hidden &&
         Date.now() >= pausedUntilRef.current
       ) {
-        idxRef.current = (idxRef.current + 1) % HONEYCOMB_CELLS.length;
-        selectCell(HONEYCOMB_CELLS[idxRef.current].slug, false);
-        scheduleCycle(2500);
+        const nextIdx = idxRef.current + 1;
+        if (nextIdx >= HONEYCOMB_CELLS.length) {
+          idxRef.current = -1;
+          setSelectedSlug(null);
+          setActiveBg("default");
+          scheduleCycle(4500);
+        } else {
+          idxRef.current = nextIdx;
+          selectCell(HONEYCOMB_CELLS[nextIdx].slug, false);
+          scheduleCycle(2500);
+        }
       } else {
         scheduleCycle(1000);
       }
@@ -126,7 +134,10 @@ export function HeroHoneycomb({
           </div>
         ))}
       </div>
-      <div className="hero__shade" aria-hidden="true" />
+      <div
+        className={`hero__shade${activeBg !== "default" ? " is-active" : ""}`}
+        aria-hidden="true"
+      />
 
       <svg
         width="0"

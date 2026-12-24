@@ -47,8 +47,9 @@ export function writeConsent(value: ConsentValue) {
 }
 
 let loaded = false;
+const isGtmId = (id: string) => id.startsWith("GTM-");
 
-/** gtag.js'i yükler. Yalnızca onay verildikten sonra çağrılır. */
+/** GTM veya gtag.js'i yükler. Yalnızca onay verildikten sonra çağrılır. */
 export function loadAnalytics() {
   const id = SITE_ANALYTICS.gaId;
   if (!id || loaded || typeof window === "undefined") return;
@@ -66,14 +67,22 @@ export function loadAnalytics() {
     ad_user_data: "denied",
     ad_personalization: "denied",
   });
-  window.gtag("js", new Date());
-  window.gtag("config", id, {
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-  });
+
   const script = document.createElement("script");
   script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+
+  if (isGtmId(id)) {
+    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(id)}`;
+  } else {
+    window.gtag("js", new Date());
+    window.gtag("config", id, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+  }
+
   document.head.appendChild(script);
 }
 
@@ -101,11 +110,16 @@ export function disableAnalytics() {
   });
 }
 
-/** Ölçüm açıksa bir GA4 olayı gönderir; değilse sessizce hiçbir şey yapmaz. */
+/** Ölçüm açıksa bir GA4/GTM olayı gönderir; değilse sessizce hiçbir şey yapmaz. */
 export function trackEvent(name: string, params: Record<string, string | number> = {}) {
-  if (!loaded || typeof window === "undefined" || !window.gtag) return;
-  if (window[`ga-disable-${SITE_ANALYTICS.gaId}`]) return;
-  window.gtag("event", name, params);
+  const id = SITE_ANALYTICS.gaId;
+  if (!id || !loaded || typeof window === "undefined") return;
+  if (window[`ga-disable-${id}`]) return;
+  if (isGtmId(id)) {
+    window.dataLayer?.push({ event: name, ...params });
+    return;
+  }
+  window.gtag?.("event", name, params);
 }
 
 /** Alt bilgideki "Çerez tercihleri" bağlantısı bildirimi yeniden açar. */
