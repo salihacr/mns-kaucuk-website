@@ -69,7 +69,7 @@ export const SITE_CONTACT = {
  * Boşsa ya da biçimi hatalıysa analiz kodu, çerez bildirimi ve gizlilik metnindeki
  * Google Analytics paragrafları hiç üretilmez; site çerezsiz çalışır.
  */
-const rawGaId = (process.env.NEXT_PUBLIC_GA_ID ?? "GTM-MSHST6TM").trim();
+const rawGaId = (process.env.NEXT_PUBLIC_GA_ID ?? "G-XRTCV2XFVR").trim();
 export const SITE_ANALYTICS = {
   gaId: /^(G|GTM)-[A-Z0-9]{4,}$/.test(rawGaId) ? rawGaId : "",
 } as const;
